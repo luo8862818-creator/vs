@@ -1,0 +1,14 @@
+test_name: BCG time sync test
+steps:
+- ble::connect:
+    mac: 'C4:D1:01:02:03:04'
+    service_uuid: '07830001-8535-b5a0-7140-a304d2495cb7'
+    write_uuid: '07830002-8535-b5a0-7140-a304d2495cb7'
+    notify_uuid: '07830003-8535-b5a0-7140-a304d2495cb7'
+- ble::bcg_time_sync:
+    timeout: 5
+    path: success
+    expected:
+      operator: eq
+      value: true
+- ble::disconnect: {}

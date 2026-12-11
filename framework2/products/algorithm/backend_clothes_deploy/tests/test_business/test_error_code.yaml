@@ -1,0 +1,117 @@
+# AGLW-8 异常错误码
+- name: "AGLW-8-01 空用户名 InitAlg 返回 -7"
+  steps:
+    - init_alg: {username: ""}
+    - assert_value: {op: "eq", value: -7}
+
+- name: "AGLW-8-02 未初始化用户查询卡路里返回负值"
+  steps:
+    - get_metric: {username: "yw8_nonexist", getter: "get_calories"}
+    - assert_value: {op: "lt", value: 0}
+
+- name: "AGLW-8-03 未初始化用户查步数返回负值"
+  steps:
+    - get_metric: {username: "yw8_nonexist2", getter: "get_steps"}
+    - assert_value: {op: "lt", value: 0}
+
+- name: "AGLW-8-04 时间戳间隔过小返回 -8"
+  steps:
+    - init_alg: {username: "yw8_ts"}
+    - add_data: {username: "yw8_ts", ts: "@+100", steps: 1}
+    - add_data: {username: "yw8_ts", ts: "@+101", steps: 1}
+    - assert_value: {op: "in", value: [-8, 0]}
+    - clear_data: {username: "yw8_ts"}
+
+- name: "AGLW-8-05 SetParams 非法 code 返回 0(失败)"
+  steps:
+    - set_params: {username: "yw8_param", code: 999, value: 1}
+    - assert_value: {op: "eq", value: 0}
+
+- name: "AGLW-8-06 温度越界(temp=999)返回负值不崩服务"
+  steps:
+    - init_alg: {username: "yw8_temp"}
+    - add_data: {username: "yw8_temp", ts: "@+60000", temp: 999}
+    - assert_value: {op: "le", value: 0}
+
+- name: "AGLW-8-07 湿度越界(humi=999)返回负值不崩服务"
+  steps:
+    - init_alg: {username: "yw8_humi"}
+    - add_data: {username: "yw8_humi", ts: "@+60000", humi: 999}
+    - assert_value: {op: "le", value: 0}
+
+- name: "AGLW-8-08 步数越界(steps=-1)返回负值不崩服务"
+  steps:
+    - init_alg: {username: "yw8_steps"}
+    - add_data: {username: "yw8_steps", ts: "@+60000", steps: -1}
+    - assert_value: {op: "le", value: 0}
+
+- name: "AGLW-8-09 强度越界(intensity=9999)返回负值不崩服务"
+  steps:
+    - init_alg: {username: "yw8_int"}
+    - add_data: {username: "yw8_int", ts: "@+60000", intensity: 9999}
+    - assert_value: {op: "le", value: 0}
+
+- name: "AGLW-8-10 异常后服务仍可继续处理(GetVersion探活)"
+  steps:
+    - get_version: {}
+    - assert_version: {}
+
+- name: "AGLW-8-11 未初始化用户直接AddData应返回错误码(当前实际返回0=缺陷待修)"
+  steps:
+    - add_data: {username: "yw8_vflm13", ts: "@+60000", steps: 100, intensity: 2}
+    - assert_value: {op: "lt", value: 0}
+
+- name: "AGLW-8-12 超长username(1000字符)应拒绝(当前实际接受=缺陷待修)"
+  steps:
+    - init_alg: {username: "x_1000"}
+    - assert_value: {op: "lt", value: 0}
+
+- name: "AGLW-8-13 username含特殊字符(SQL注入串)不崩服务"
+  steps:
+    - init_alg: {username: "yw8_sql'; DROP TABLE--"}
+    - assert_ok: {}
+    - get_version: {}
+    - assert_version: {}
+
+- name: "AGLW-8-14 username纯空格字符串不崩服务"
+  steps:
+    - init_alg: {username: "   "}
+    - get_version: {}
+    - assert_version: {}
+
+- name: "AGLW-8-15 ts负数输入不崩服务"
+  steps:
+    - init_alg: {username: "yw8_neg_ts"}
+    - add_data: {username: "yw8_neg_ts", ts: -1000, steps: 10}
+    - assert_value: {op: "ge", value: 0}
+
+- name: "AGLW-8-16 ts=0输入不崩服务"
+  steps:
+    - init_alg: {username: "yw8_zero_ts"}
+    - add_data: {username: "yw8_zero_ts", ts: 0, steps: 10}
+    - assert_value: {op: "ge", value: 0}
+
+- name: "AGLW-8-17 ts超大值(999999999999999)不崩服务"
+  steps:
+    - init_alg: {username: "yw8_huge_ts"}
+    - add_data: {username: "yw8_huge_ts", ts: 999999999999999, steps: 10}
+    - assert_value: {op: "ge", value: 0}
+
+- name: "AGLW-8-18 temp极端负数(-999)不崩服务"
+  steps:
+    - init_alg: {username: "yw8_neg_temp2"}
+    - add_data: {username: "yw8_neg_temp2", ts: "@+60000", temp: -999}
+    - assert_value: {op: "ge", value: 0}
+
+- name: "AGLW-8-19 humi超上限(200)不崩服务"
+  steps:
+    - init_alg: {username: "yw8_big_humi2"}
+    - add_data: {username: "yw8_big_humi2", ts: "@+60000", humi: 200}
+    - assert_value: {op: "ge", value: 0}
+
+- name: "AGLW-8-20 SetSyncTime空时间列表不崩服务"
+  steps:
+    - init_alg: {username: "yw8_empty_sync"}
+    - set_sync_time: {username: "yw8_empty_sync", ts_list: []}
+    - get_version: {}
+    - assert_version: {}

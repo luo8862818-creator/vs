@@ -1,0 +1,66 @@
+# https://devops.aliyun.com/testhub/case/RFQE-509# 《59 配置HTTP_PORT》 
+
+name: mm
+mark:
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+    - parametrize:
+        - i, http_port,     check_log, e,   check_http
+        - [
+            [i1,  -1,       1, 1,           0], # ×
+            [i2,  0,        1, 1,           0], # ×
+            [i31, 1,        0, 0,           1], 
+            [i32, 2,        0, 0,           1], 
+
+            [i4,  8228,     0, 0,           1], # √
+            [i5,  8229,     0, 0,           1], # √ 默认/非默认
+
+            [i6,  65534,    0, 0,           1], 
+            [i7,  65535,    1, 0,           1], # √
+            [i8,  65536,    1, 1,           0], # ×
+
+            [i9,  a,        1, 1,           0], # √
+        ]
+steps:
+    - common::ssh: # HTTP_PORT
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: HTTP_PORT
+        value: ${http_port}
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh: # log.filter_u
+        step: location_engine.src.log::log.filter_u
+        debug: 1
+        run: ${check_log}
+    - data::type_to:
+        type: has_err
+        expected:
+            operator: eq
+            value: ${e}
+        debug: 1
+        run: ${check_log}
+
+    - http::gets_pre: # ${url_ip()}:${http_port}
+        url: ${url_ip()}:${http_port}
+        interval: 5
+        timeout: 10
+        run: ${check_http}
+        #
+    - http::gets:
+        url: ${url_ip()}:${http_port}
+        timeout: 0
+        debug: 1
+        run: ${check_http}
+        #
+    - data::type_to:
+        type: str
+        expected:
+            operator: in
+            value: ${E.VER}
+        debug: 1
+        run: ${check_http}

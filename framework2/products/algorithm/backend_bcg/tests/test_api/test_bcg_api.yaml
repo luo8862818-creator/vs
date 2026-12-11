@@ -1,0 +1,401 @@
+# BCG gRPC 服务提测用例（YAML 数据驱动版，对应 VFLM-1~4，与 test_bcg_api.py 等价）
+# 每条用例 = name + steps；步骤分业务动作与断言动作，零代码。
+# 步骤词汇表见根目录 conftest.py 顶部文档。
+
+# ==================== VFLM-1 BCG-02 SetFs ====================
+
+- name: y-setfs-正常设置64Hz
+  steps:
+    - set_fs: {user_id: y-setfs-ok, fs: 64.0}
+    - assert_value: {op: eq, value: true}
+
+- name: y-setfs-浮点采样率64.6
+  steps:
+    - set_fs: {user_id: y-setfs-float, fs: 64.6}
+    - assert_value: {op: eq, value: true}
+
+- name: y-setfs-空user_id抛INVALID_ARGUMENT
+  steps:
+    - set_fs_invalid: {user_id: "", fs: 64.0}
+
+- name: y-setfs-fs为0抛INVALID_ARGUMENT
+  steps:
+    - set_fs_invalid: {user_id: y-setfs-zero, fs: 0.0}
+
+- name: y-setfs-fs为负抛INVALID_ARGUMENT
+  steps:
+    - set_fs_invalid: {user_id: y-setfs-neg, fs: -1.0}
+
+- name: y-setfs-重复设置重建并清空历史
+  steps:
+    - set_fs: {user_id: y-setfs-rebuild}
+    - feed_hr_wave: {user_id: y-setfs-rebuild, target_seconds: 25.0}
+    - get_hrv: {user_id: y-setfs-rebuild}
+    - assert_field: {field: t_end, op: gt, value: 0}
+    - set_fs: {user_id: y-setfs-rebuild}
+    - get_hrv: {user_id: y-setfs-rebuild}
+    - assert_ok: false
+    - assert_field: {field: t_end, op: eq, value: 0}
+
+# ==================== VFLM-2 BCG-08 PushRawData ====================
+
+- name: y-raw-心率包字段解析
+  steps:
+    - set_fs: {user_id: y-raw-hr}
+    - push_raw: {user_id: y-raw-hr, sample: hr_wave}
+    - assert_ok: true
+    - assert_field: {field: n_packets, op: eq, value: 1}
+    - assert_hr_packet: {index: 0}
+    - assert_field: {field: wave_points, op: eq, value: 25}
+
+- name: y-raw-算法包字段解析
+  steps:
+    - set_fs: {user_id: y-raw-algo}
+    - push_raw: {user_id: y-raw-algo, sample: algo}
+    - assert_ok: true
+    - assert_algo_packet: {index: 0}
+    - assert_field: {field: wave_points, op: eq, value: 0}
+
+- name: y-raw-呼吸包不喂心率
+  steps:
+    - set_fs: {user_id: y-raw-resp}
+    - push_raw: {user_id: y-raw-resp, sample: resp_wave}
+    - assert_ok: true
+    - assert_field: {field: packets.0.type, op: eq, value: 4}
+    - assert_field: {field: packets.0.wave, op: len_eq, value: 25}
+    - assert_field: {field: wave_points, op: eq, value: 0}
+
+- name: y-raw-多包拼接解析
+  steps:
+    - set_fs: {user_id: y-raw-multi}
+    - push_raw: {user_id: y-raw-multi, concat: [algo, hr_wave]}
+    - assert_ok: true
+    - assert_field: {field: n_packets, op: eq, value: 2}
+    - assert_field: {field: packets.0.type, op: eq, value: 6}
+    - assert_field: {field: packets.1.type, op: eq, value: 1}
+
+- name: y-raw-截断报文返回false不崩溃
+  steps:
+    - set_fs: {user_id: y-raw-trunc}
+    - push_raw: {user_id: y-raw-trunc, data: "0133"}
+    - assert_ok: false
+    - assert_field: {field: message, op: contains, value: 报文解析失败}
+
+- name: y-raw-空报文返回false
+  steps:
+    - set_fs: {user_id: y-raw-empty}
+    - push_raw: {user_id: y-raw-empty, data: ""}
+    - assert_ok: false
+
+- name: y-raw-奇数hex返回false
+  steps:
+    - set_fs: {user_id: y-raw-odd}
+    - push_raw: {user_id: y-raw-odd, data: "013"}
+    - assert_ok: false
+
+- name: y-raw-未知类型不崩溃
+  steps:
+    - set_fs: {user_id: y-raw-unknown}
+    - push_raw: {user_id: y-raw-unknown, sample: unknown}
+    - assert_ok: true
+    - assert_field: {field: packets.0.type, op: eq, value: 127}
+
+- name: y-raw-未SetFs推心率包
+  steps:
+    - push_raw: {user_id: y-raw-nosetfs, sample: hr_wave}
+    - assert_ok: false
+    - assert_field: {field: message, op: contains, value: SetFs}
+    - assert_field: {field: packets.0.wave, op: len_eq, value: 25}
+
+# ==================== VFLM-3 BCG-04 GetHrvResult ====================
+
+- name: y-hrv-未SetFs取结果
+  steps:
+    - get_hrv: {user_id: y-hrv-nosetfs}
+    - assert_ok: false
+    - assert_field: {field: message, op: contains, value: 未调用 SetFs}
+
+- name: y-hrv-SetFs后无数据
+  steps:
+    - set_fs: {user_id: y-hrv-nodata}
+    - get_hrv: {user_id: y-hrv-nodata}
+    - assert_ok: false
+    - assert_field: {field: message, op: contains, value: 尚无结果}
+    - assert_field: {field: t_end, op: eq, value: 0}
+
+- name: y-hrv-30秒出结果
+  steps:
+    - set_fs: {user_id: y-hrv-30s}
+    - feed_hr_wave: {user_id: y-hrv-30s, target_seconds: 30.0}
+    - get_hrv: {user_id: y-hrv-30s}
+    - assert_field: {field: t_end, op: gt, value: 0}
+    - assert_field: {field: n_beats, op: ge, value: 10}
+    - assert_range: {field: hr_bpm, min: 30, max: 200}
+
+- name: y-hrv-t_end单调递增
+  steps:
+    - set_fs: {user_id: y-hrv-monotonic}
+    - feed_hr_wave: {user_id: y-hrv-monotonic, target_seconds: 30.0}
+    - assert_monotonic: true
+
+- name: y-hrv-预热期独立口径未生效
+  steps:
+    - set_fs: {user_id: y-hrv-preheat}
+    - feed_hr_wave: {user_id: y-hrv-preheat, target_seconds: 40.0}
+    - get_hrv: {user_id: y-hrv-preheat}
+    - assert_ok: true
+    - assert_preheat: true
+
+# ==================== VFLM-4 多 user_id 隔离 ====================
+
+- name: y-iso-双用户互不污染
+  steps:
+    - set_fs: {user_id: y-iso-A}
+    - set_fs: {user_id: y-iso-B}
+    - feed_hr_wave: {user_id: y-iso-A, target_seconds: 30.0}
+    - feed_hr_wave: {user_id: y-iso-B, target_seconds: 8.0}
+    - get_hrv: {user_id: y-iso-A}
+    - assert_field: {field: t_end, op: gt, value: 0}
+    - get_hrv: {user_id: y-iso-B}
+    - assert_field: {field: t_end, op: eq, value: 0}
+
+# ==================== VFLM-5 GetVersion（V1.0.1） ====================
+
+- name: y-ver-GetVersion返回V1.0.1
+  steps:
+    - get_version: {}
+    - assert_version: {expected: "V1.0.1"}
+
+# ==================== VFLM-6 PushRawData 补充包类型与边界（V1.0.1） ====================
+
+- name: y-raw-0x02加速度包识别
+  steps:
+    - set_fs: {user_id: y-raw-accel}
+    - push_raw: {user_id: y-raw-accel, sample: accel}
+    - assert_ok: true
+    - assert_field: {field: packets.0.type, op: eq, value: 2}
+    - assert_field: {field: packets.0.seq, op: eq, value: 155}
+    - assert_field: {field: packets.0.wave, op: len_eq, value: 0}
+    - assert_field: {field: wave_points, op: eq, value: 0}
+
+- name: y-raw-空格大写hex兼容
+  steps:
+    - set_fs: {user_id: y-raw-fmt}
+    - push_raw: {user_id: y-raw-fmt, data: "01 33 3D 25 7F 23 15 1F 64 1D 6A 1D CF 1E 85 1E FE 20 DA 22 1D 21 69 1E E2 1E 36 1D 68 1E 21 1F D2 21 EC 21 ED 22 5F 21 67 1F 4D 1D 05 1C EE 1F 01 1F 1C 1D 53"}
+    - assert_ok: true
+    - assert_field: {field: packets.0.type, op: eq, value: 1}
+    - assert_field: {field: packets.0.seq, op: eq, value: 61}
+    - assert_field: {field: packets.0.wave, op: len_eq, value: 25}
+
+- name: y-raw-空user_id抛INVALID_ARGUMENT
+  steps:
+    - push_raw_invalid: {user_id: "", data: "0133"}
+
+- name: y-raw-声明长度大于实际内容
+  steps:
+    - set_fs: {user_id: y-raw-lenmis}
+    - push_raw: {user_id: y-raw-lenmis, data: "010a01"}
+    - assert_ok: false
+    - assert_field: {field: message, op: contains, value: 报文解析失败}
+
+# ==================== VFLM-7 SetMetrics / GetRespiration / GetState（V1.0.1） ====================
+
+- name: y-met-SetMetrics写入后读回呼吸状态
+  steps:
+    - set_metrics: {user_id: y-met-round, hr: 75, resp: 15, state: 2}
+    - assert_value: {op: eq, value: true}
+    - get_respiration: {user_id: y-met-round}
+    - assert_int_reply: {value: 15}
+    - get_state: {user_id: y-met-round}
+    - assert_int_reply: {value: 2}
+
+- name: y-met-全新user_id无数据
+  steps:
+    - get_respiration: {user_id: y-met-fresh-xxx}
+    - assert_ok: false
+    - get_state: {user_id: y-met-fresh-xxx}
+    - assert_ok: false
+
+- name: y-met-0x06算法包自动写入呼吸状态
+  steps:
+    - set_fs: {user_id: y-met-auto}
+    - push_raw: {user_id: y-met-auto, sample: algo}
+    - assert_ok: true
+    - get_respiration: {user_id: y-met-auto}
+    - assert_int_reply: {value: 20}
+    - get_state: {user_id: y-met-auto}
+    - assert_int_reply: {value: 2}
+
+# ==================== VFLM-8 GetHypertension（V1.0.1 新增） ====================
+
+- name: y-hyp-无数据时ok=false
+  steps:
+    - get_hypertension: {user_id: y-hyp-empty}
+    - assert_ok: false
+
+- name: y-hyp-有效收缩压读回
+  steps:
+    - set_fs: {user_id: y-hyp-valid}
+    - push_raw: {user_id: y-hyp-valid, algo_bp: {sbp: 120, dbp: 80}}
+    - assert_ok: true
+    - get_hypertension: {user_id: y-hyp-valid}
+    - assert_int_reply: {value: 120}
+
+- name: y-hyp-255不覆盖有效值
+  steps:
+    - set_fs: {user_id: y-hyp-255}
+    - push_raw: {user_id: y-hyp-255, algo_bp: {sbp: 120, dbp: 80}}
+    - push_raw: {user_id: y-hyp-255, algo_bp: {sbp: 255, dbp: 255}}
+    - get_hypertension: {user_id: y-hyp-255}
+    - assert_int_reply: {value: 120}
+
+# ==================== VFLM-9 SetParams / GetParams（V1.0.1 新增） ====================
+
+- name: y-params-出厂默认值全部正确
+  steps:
+    - get_params: {}
+    - assert_params: {defaults: true}
+
+- name: y-params-部分更新不影响未传字段
+  steps:
+    - set_params: {consist_gate: "jump"}
+    - assert_ok: true
+    - get_params: {}
+    - assert_field: {field: consist_gate, op: eq, value: "jump"}
+    - assert_field: {field: motion_frac_thr, op: eq, value: 0.1}
+    # 恢复
+    - set_params: {consist_gate: "acf"}
+    - assert_ok: true
+
+- name: y-params-空请求不改任何参数
+  steps:
+    - get_params: {}
+    - assert_params: {defaults: true}
+    - set_params: {}
+    - assert_field: {field: message, op: contains, value: 未传任何字段}
+    - get_params: {}
+    - assert_params: {defaults: true}
+
+- name: y-params-边界校验抛INVALID_ARGUMENT
+  steps:
+    - set_params_invalid: {motion_frac_thr: 0.0}
+    - set_params_invalid: {motion_frac_thr: 1.5}
+    - set_params_invalid: {ok_mark_max_frac: 0.0}
+    - set_params_invalid: {consist_gate: "foo"}
+    - set_params_invalid: {window_s: 10.0, update_s: 5.0}
+    - set_params_invalid: {window_s: 30.0, update_s: 40.0}
+
+- name: y-params-实时参数立即作用不丢缓冲
+  steps:
+    - set_fs: {user_id: y-params-live}
+    - feed_hr_wave: {user_id: y-params-live, target_seconds: 25.0}
+    - get_hrv: {user_id: y-params-live}
+    - assert_field: {field: t_end, op: gt, value: 0}
+    - set_params: {use_dense_span: false, motion_frac_thr: 0.2, ok_mark_max_frac: 0.25, consist_gate: "off"}
+    - assert_ok: true
+    - get_params: {}
+    - assert_field: {field: use_dense_span, op: eq, value: false}
+    - assert_field: {field: consist_gate, op: eq, value: "off"}
+    # 恢复默认
+    - set_params: {motion_frac_thr: 0.10, consist_gate: "acf", ok_mark_max_frac: 0.30, use_dense_span: true}
+    - assert_ok: true
+
+- name: y-params-窗口参数下次SetFs生效
+  steps:
+    - set_params: {window_s: 30.0, update_s: 5.0}
+    - assert_field: {field: message, op: contains, value: 下次 SetFs}
+    - set_fs: {user_id: y-params-win}
+    - feed_hr_wave: {user_id: y-params-win, target_seconds: 35.0}
+    - get_hrv: {user_id: y-params-win}
+    - assert_field: {field: t_end, op: gt, value: 30.0}
+    # 恢复默认
+    - set_params: {window_s: 65.0, update_s: 5.0, window_5m_s: 300.0, update_5m_s: 60.0}
+    - assert_ok: true
+
+- name: y-params-ok_mark_max_frac改变ok判定
+  steps:
+    - load_ecg: {default: true}
+    - extract_hr_wave: {}
+    - set_params: {ok_mark_max_frac: 1.0}
+    - run_segment: {}
+    - assert_ok: true
+    - set_params: {ok_mark_max_frac: 0.001}
+    - run_segment: {}
+    - assert_ok: false
+    # 恢复默认
+    - set_params: {ok_mark_max_frac: 0.30}
+    - assert_ok: true
+
+# ==================== VFLM-10 接口边界与健壮性补充用例 ====================
+# 注意：以下用例在 v1.0.1 当前版本上预期 FAIL（对应缺陷未修），修复后自动转 PASS。
+# autouse fixture _reset_global_params 会在每条用例前重置全局参数，不会污染后续用例。
+
+- name: y-raw-未SetFs推算法包应okFalse
+  steps:
+    - push_raw: {user_id: raw-nofsfail-algo, sample: algo}
+    - assert_ok: false
+    - push_raw: {user_id: raw-nofsfail-unk, sample: unknown}
+    - assert_ok: false
+
+- name: y-seg-okFalse时数值字段应清零
+  steps:
+    - load_ecg: {default: true}
+    - extract_hr_wave: {}
+    - set_params: {ok_mark_max_frac: 0.001}
+    - run_segment: {}
+    - assert_ok: false
+    - assert_field: {field: n_beats, op: eq, value: 0}
+    - assert_field: {field: t_end, op: eq, value: 0}
+    - assert_field: {field: hr_bpm, op: eq, value: 0}
+    # 恢复
+    - set_params: {ok_mark_max_frac: 0.30}
+
+- name: y-params-单独传update_s应校验上限
+  steps:
+    - set_params: {window_s: 65.0, update_s: 5.0}
+    - set_params_invalid: {update_s: 100.0}
+
+- name: y-params-5分钟窗应校验下限
+  steps:
+    - set_params_invalid: {window_5m_s: 10.0, update_5m_s: 5.0}
+
+- name: y-setfs-fs过小应拒
+  steps:
+    - set_fs_invalid: {fs: 0.001}
+    - load_ecg: {default: true}
+    - extract_hr_wave: {}
+    - run_segment_invalid: {fs: 0.001}
+
+- name: y-setfs-超长user_id应拒
+  steps:
+    - set_fs_invalid: {user_id: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", fs: 64.0}
+
+- name: y-met-SetMetrics负数应拒
+  steps:
+    - set_metrics_invalid: {user_id: met-neg, hr: -10, resp: -5, state: -1}
+
+# ---- 健壮性补充（V1.0.1 新发现缺陷对应用例） ----
+
+- name: y-raw-algo包hr0不覆盖已有有效指标
+  steps:
+    - set_fs: {user_id: raw-hr0}
+    - set_metrics: {user_id: raw-hr0, hr: 75, resp: 15, state: 2}
+    - push_raw: {user_id: raw-hr0, algo_bp: {hr: 0, resp: 0, bed_state: 0, sbp: 255, dbp: 255}}
+    - assert_ok: true
+    - get_respiration: {user_id: raw-hr0}
+    - assert_int_reply: {value: 15}
+
+- name: y-raw-未SetFs推算法包不写metrics存储
+  steps:
+    - push_raw: {user_id: raw-nofswrite, algo_bp: {hr: 75, resp: 15, bed_state: 2}}
+    - assert_ok: false
+    - get_state: {user_id: raw-nofswrite}
+    - assert_ok: false
+    - get_respiration: {user_id: raw-nofswrite}
+    - assert_ok: false
+
+- name: y-seg-含NaN波形不崩溃
+  steps:
+    - run_segment_nan: {}
+    - assert_ok: false
+    - assert_field: {field: n_beats, op: ge, value: 0}

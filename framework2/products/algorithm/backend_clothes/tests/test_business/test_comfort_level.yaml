@@ -1,0 +1,31 @@
+# -*- coding: utf-8 -*-
+# 舒适度业务测试用例
+
+---
+name: 获取舒适度等级 - 正常范围
+steps:
+  - get_comfort_level:
+      username: "test_user"
+  - assert_ge: 1
+  - assert_le: 5
+
+---
+name: 通过出汗量获取舒适度等级 - 低出汗量
+steps:
+  - get_comfort_level_by_humi:
+      humi: 20
+  - assert_eq: 1
+
+---
+name: 通过出汗量获取舒适度等级 - 中等出汗量
+steps:
+  - get_comfort_level_by_humi:
+      humi: 50
+  - assert_eq: 3
+
+---
+name: 通过出汗量获取舒适度等级 - 高出汗量
+steps:
+  - get_comfort_level_by_humi:
+      humi: 80
+  - assert_eq: 5

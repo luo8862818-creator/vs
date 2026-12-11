@@ -1,0 +1,16 @@
+test_name: BLE time sync test
+steps:
+- ble::connect:
+    mac: '48:52:00:23:00:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+    notify_uuid: '0000fff9-0000-1000-8000-00805f9b34fb'
+- ble::time_sync:
+    scan_timeout: 10
+    max_scan_attempts: 3
+    max_verify_attempts: 3
+    path: time_synced
+    expected:
+      operator: eq
+      value: true
+- ble::disconnect: {}

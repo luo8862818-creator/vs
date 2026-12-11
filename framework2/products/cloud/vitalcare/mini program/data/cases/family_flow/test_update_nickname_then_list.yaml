@@ -1,0 +1,29 @@
+name: family_flow_update_nickname_then_list
+mark:
+- live
+steps:
+- request:
+    api: family_update_nickname_remark
+    auth: login
+    body:
+      nicknameRemark: 姜姜
+      userId: '$self_user_id'
+      targetId: '$friend_user_id'
+- response:
+    json:
+      success: true
+      message: 更新成功
+      code: 200
+- request:
+    api: family_list_wx
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_family_member_nickname:
+    userId: '$friend_user_id'
+    nickName: 姜姜
+- save_output: {}

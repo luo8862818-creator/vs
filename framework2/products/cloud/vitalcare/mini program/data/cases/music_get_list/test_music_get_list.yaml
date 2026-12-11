@@ -1,0 +1,112 @@
+name: music_get_list_cn_success
+mark:
+- live
+steps:
+- request:
+    api: music_get_list
+    auth: login
+    body:
+      userId: '$self_user_id'
+      lang: CN
+- response:
+    json:
+      success: true
+      code: 200
+- assert_music_list:
+    expected_category_names:
+    - 助眠音乐
+    - 白噪音
+    - 冥想
+- save_output: {}
+---
+name: music_get_list_en_success
+mark:
+- live
+steps:
+- request:
+    api: music_get_list
+    auth: login
+    body:
+      userId: '$self_user_id'
+      lang: EN
+- response:
+    json:
+      success: true
+      code: 200
+- assert_music_list:
+    expected_category_names:
+    - null
+    - null
+    - null
+- save_output: {}
+---
+name: music_get_list_empty_user_id
+mark:
+- live
+steps:
+- request:
+    api: music_get_list
+    auth: login
+    body:
+      userId: ''
+      lang: EN
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: music_get_list_default_cn_without_lang
+mark:
+- live
+steps:
+- request:
+    api: music_get_list
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_music_list:
+    expected_category_names:
+    - 助眠音乐
+    - 白噪音
+    - 冥想
+- save_output: {}
+---
+name: music_get_list_invalid_lang_default_cn
+mark:
+- live
+steps:
+- request:
+    api: music_get_list
+    auth: login
+    body:
+      userId: '$self_user_id'
+      lang: JP
+- response:
+    json:
+      success: true
+      code: 200
+- assert_music_list:
+    expected_category_names:
+    - 助眠音乐
+    - 白噪音
+    - 冥想
+- save_output: {}
+---
+name: music_get_list_no_token
+mark:
+- live
+steps:
+- request:
+    api: music_get_list
+    body:
+      userId: '$self_user_id'
+      lang: CN
+- response:
+    json:
+      success: false
+- save_output: {}

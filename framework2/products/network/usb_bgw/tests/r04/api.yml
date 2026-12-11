@@ -1,0 +1,7 @@
+# https://devops.aliyun.com/projex/req/NVAB-4# 《2.03 支持透传智能床垫、智能服装标签原始数据》
+
+- 透传 (VS/DOWNLINK/GE/CONNECT > VS/UPLINK/GE/CONNECT/RSP > VS/UPLINK/GE/CONNECT/DATA):
+    - 设备: 床垫、标签
+    
+    - 速率: 5 kbps
+    - 丢包:

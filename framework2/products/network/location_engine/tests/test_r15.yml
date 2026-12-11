@@ -1,0 +1,28 @@
+# config_view_by_http
+
+name: mm
+vars:
+    e: 1 # env_run
+mark:
+    # - parametrize:
+        # - push, pull, env_setup_s, svr_init
+        # - [[{'run': 1}, {'run': 0}, {'run': 0}, {'run': 0}]]
+        # - True
+    - full_auto
+steps:
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+        run: ${e}
+    - http::gets_pre: 
+        url: ${url_config()}
+        run: ${e}
+
+    - http::gets:
+        url: ${url_config()}
+    - dct::get:
+        path: SYSTEM.MAX_BS_NUM
+        expected:
+            operator: is not
+            value: None
+        debug: true

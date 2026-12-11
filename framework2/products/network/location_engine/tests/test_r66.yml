@@ -1,0 +1,30 @@
+# https://devops.aliyun.com/testhub/case/RFQE-514# 《beacon接口变更》
+
+name: mm
+mark:
+    - full_auto
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+steps:
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+
+    - http::gets:
+        url: ${url_beacon1()}
+        timeout: 0
+        debug: true
+    - dct::get:
+        path: userData
+        expected:
+            -
+                operator: in
+                value: DataTs
+            -
+                operator: in
+                value: Data
+        debug: true

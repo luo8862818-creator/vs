@@ -1,0 +1,32 @@
+name: c1
+mark:
+    - full_auto
+    - parametrize:
+        - stationMAC, e
+        - [
+            ['${BS.L.MAC.Y}', 1], 
+            ['${BS.R.MAC.Y}',   0],
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.L.MAC.Y}'}
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${stationMAC}'}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh:
+        step: location_engine.src.log::log.filter
+        pattern: .*重复的stationMAC.*
+    - dct::get:
+        path: 'output'
+    - data::type_to:
+        type: has_key
+        expected:
+            value: ${e}

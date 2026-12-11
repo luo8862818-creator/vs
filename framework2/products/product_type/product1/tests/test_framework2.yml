@@ -1,0 +1,63 @@
+name: p
+vars:
+    timeout: 30
+mark:
+    - framework2
+
+    # 一次运行执行一次即可（单用例<含序列化形式>用yml开关,多用例用ini开关）（日常遵循'本地改好再手工提交'原则）
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 1}]]
+        - True
+
+    # steps组合（process tailoring）
+    - parametrize:
+        - some, get, gets, fail
+        - [[1,  0,   0,    0]]
+        # - !include tess.yml
+
+    # steps参数组合（某具体实例化测试路径）
+    - parametrize:
+        - p
+        - [
+            [p1],
+            [p2],
+        ]
+        # - !include tesp.json
+        # - !include tesp.yml
+
+    # 特定场景（具体路径具体参数）
+    - comment:
+        - s2p10: a
+steps:
+    - some:
+        debug: True
+        run: ${some}
+    - common::dcts.get:
+        path: some
+        debug: True
+        run: ${get}
+    - http::gets:
+        url: http://192.168.3.80:8229/
+        timeout: 10
+        debug: True
+        run: ${gets}
+    - fail:
+        run: ${fail}
+
+    # 检查
+    - lst::first:
+        expected:
+            # 有数据
+            -
+                operator: ne
+                value: []
+            # 数据全
+            -
+                operator: in
+                value: rssi
+            -
+                operator: in
+                value: adv
+            # 数据正确
+        debug: true

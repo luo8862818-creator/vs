@@ -1,0 +1,24 @@
+test_name: BCG factory reset test
+steps:
+- ble::connect:
+    mac: 'C4:D1:01:02:03:04'
+    service_uuid: '07830001-8535-b5a0-7140-a304d2495cb7'
+    write_uuid: '07830002-8535-b5a0-7140-a304d2495cb7'
+    notify_uuid: '07830003-8535-b5a0-7140-a304d2495cb7'
+- ble::write:
+    data: 'E20703000000000000'
+    response: false
+- ble::write:
+    data: 'E20702000000000000'
+    response: false
+- ble::disconnect: {}
+- u::sleep:
+    seconds: 15
+- ble::scan:
+    mac: 'C4:D1:01:02:03:04'
+    duration: 10
+    collect: rssi
+    path: samples
+    expected:
+      operator: gt
+      value: 0

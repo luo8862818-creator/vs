@@ -1,0 +1,198 @@
+name: history_stress_tired_day_success
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_series:
+    series_fields:
+    - stress
+    - tired
+    item_fields:
+    - dateTime
+    - value
+    min_length: 1
+- save_output: {}
+---
+name: history_stress_tired_week_success
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: week
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+      dayEnd: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_series:
+    series_fields:
+    - stress
+    - tired
+    item_fields:
+    - dateTime
+    - value
+    min_length: 1
+- save_output: {}
+---
+name: history_stress_tired_month_success
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: month
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_series:
+    series_fields:
+    - stress
+    - tired
+    item_fields:
+    - dateTime
+    - value
+    min_length: 1
+- save_output: {}
+---
+name: history_stress_tired_invalid_duration
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: year
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_stress_tired_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: day
+      zoneId: 8
+      dayStart: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_stress_tired_missing_zone_id
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      dayStart: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_stress_tired_missing_day_start
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_stress_tired_invalid_day_start
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '20260601'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_stress_tired_no_token
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-06-01'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: history_stress_tired_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: history_stress_tired_chart_dress
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-06-01'
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

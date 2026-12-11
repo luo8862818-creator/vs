@@ -1,0 +1,73 @@
+name: c1 validate param
+mark:
+    - usefixtures:
+        - ini_init_m
+    - parametrize:
+        - i, cleanup_time, e
+        - [
+            [i1, 0.1, 0], # 6s
+            [i2, 1,   0],
+
+            [i3, a,   1],
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: POST
+        key: CLEANUP_TIME
+        value: ${cleanup_time}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh:
+        step: location_engine.src.log::log.filter
+    - dct::get:
+        path: 'output'
+    - data::type_to:
+        type: has_key
+        expected:
+            value: ${e}
+        debug: true
+---
+name: c2 validate func
+mark:
+    - half_auto # 考虑esp32或windows模拟方案
+steps:
+    #！！！ 前置：至少需要两个信标，最好多点
+    - u::manual:
+        prompt: "at least 2 beacons, best to more"
+
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.L.MAC.Y}
+        field: beaconMAC
+        value: ${BEACON.1.Y},${BEACON.2.Y},${BEACON.3.Y},${BEACON.4.Y},${BEACON.5.Y}
+
+    # 设置超时时长
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: POST
+        key: CLEANUP_TIME
+        value: 0.1 # 6s
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    # 信标可访问
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+
+    #！！！ 关闭信标1（半自动）
+    - u::manual:
+        prompt: "off beacon"
+
+    - http::gets:
+        url: ${url_beacon1()}
+    - dct::get:
+        path: status_code
+        expected:
+            operator: '!='
+            value: 200

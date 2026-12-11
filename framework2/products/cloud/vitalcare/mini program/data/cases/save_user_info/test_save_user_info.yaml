@@ -1,0 +1,51 @@
+name: save_user_info_invalid_body
+mark:
+- live
+steps:
+- request:
+    api: save_user_info
+    auth: login
+    body:
+      userId: '$self_user_id'
+      tall: -1
+      age: ''
+      weight: -1
+      sex: '-1'
+      zoneId: -8.0
+      nickName: new_nickname
+      avatar: dfrevevedfdfsdfdsfsdfsfdsfsd
+      sleepTime: 18
+      awakeTime: 10
+      sensitivity: 5
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: save_user_info_success
+mark:
+- live
+steps:
+- request:
+    api: save_user_info
+    auth: login
+    body:
+      userId: '$self_user_id'
+      tall: 183
+      age: ''
+      weight: 200
+      sex: '1'
+      zoneId: -8.0
+      nickName: new_nickname
+      avatar: dfrevevedfdfsdfdsfsdfsfdsfsd
+      sleepTime: 18
+      awakeTime: 10
+      sensitivity: 5
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+      result: 保存成功
+- save_output: {}

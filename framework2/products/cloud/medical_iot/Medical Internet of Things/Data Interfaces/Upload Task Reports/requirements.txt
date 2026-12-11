@@ -1,0 +1,5 @@
+Flask
+PyYAML
+pytest
+requests
+allure-pytest

@@ -1,0 +1,240 @@
+# 还是独立出来, 以focus参数化
+    # 框架已基本成熟
+    # to_input: 详细设计文档（业务流程及参数要求）
+
+name: mm # 通过协议接口模拟后台(MP/综合管理平台)建立连接
+mark:
+    - to_input
+steps:
+    - common::ssh: # start # 确保信标已激活
+        step: proc::run
+        name: svr_restart
+        run: 0
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+        run: 0
+    - http::gets:
+        url: ${url_beacon1()}
+        run: 0
+
+    - mqtt::start:
+        #
+    - mqtt::subscribe: # BS/BROADCAST 确保基站已连接broker (有广播数据上报)
+        topic: BS/BROADCAST
+        debug: true
+        run: 0
+        #
+    - mqtt::userdata_set:
+        filter: ${BS.1.Y}.*${BEACON.1.Y}
+    - mqtt::message_loop:
+        timeout: 1
+        stop_on_message: true
+        #
+
+    - mqtt::publish: # MP/CONNECT 建立连接(基站<>信标)
+        topic: MP/CONNECT
+        payload: {
+            "bs_mac": "${BS.1.N}",
+            "device": [
+                {
+                    "mac": "${BEACON.1.N}",
+                    "uuid_type": "02",
+                    "factory_uuid": "b75c49d204a34071a0b5358500008307",
+                    "notifications": [
+                        {
+                            "service_uuid": "0100",
+                            "notify_uuid": "0300"
+                        }
+                    ]
+                }
+            ]
+        }
+        interval: 0 
+        timeout: 0
+
+        debug: true
+        run: 0
+        #
+    - common::sleep:
+        seconds: 60
+        run: 0
+
+    - mqtt::subscribe: # BS/CONNECT/RSP
+        topic: BS/CONNECT/RSP
+        debug: true
+        run: 1
+        #
+    - mqtt::userdata_set:
+    - mqtt::message_loop:
+        timeout: 30 * 1
+        stop_on_message: true
+        debug: true
+        run: 1
+        #
+    - dcts::filter:
+        key: bsmac
+        value: 48:51:ab:05:00:16
+    - dcts::filter:
+        key: result
+        value: 1
+
+    - mqtt::subscribe: # BS/CONNECT/STATUS 查询连接
+        topic: BS/CONNECT/STATUS
+        debug: true
+        run: 0
+        #
+    - mqtt::userdata_set:
+        filter: ${BS.1.Y}
+        debug: true
+        run: 0
+        #
+    - mqtt::message_loop:
+        timeout: 30 * 1
+        stop_on_message: true
+        debug: true
+        run: 0
+        #
+
+    - mqtt::stop:
+---
+name: mm2 # mqtt step 拆分后的方案
+mark:
+    - to_input
+    # - parametrize:
+        # - push, pull, env_setup_s
+        # - [[{'run': 1}, {'run': 0}, {'run': 0}]]
+        # - True
+steps:
+    - mqtt::start:
+        debug: true
+    - mqtt::publish: # MP/CONNECT
+        topic: MP/CONNECT
+        payload: 
+            {
+                "bs_mac": "${BS.1.N}",
+                "device": [
+                    {
+                        "mac": "${BEACON.1.N}",
+                        "uuid_type": "01",
+                        "factory_uuid": "FFF0",
+                        "notifications": [
+                            {
+                                "service_uuid": "FFF0",
+                                "notify_uuid": "FFF9"
+                            }
+                        ]
+                    }
+                ]
+            }
+        comment: # 心电衣
+            {
+                "bs_mac": "4851AB050016",
+                "device": [
+                    {
+                        "mac": "48510000557D",
+                        "uuid_type": "02",
+                        "factory_uuid": "b75c49d204a34071a0b5358500008307",
+                        "notifications": [
+                            {
+                                "service_uuid": "0100",
+                                "notify_uuid": "0300"
+                            }
+                        ]
+                    }
+                ]
+            }
+        comment1: # 二代标签纪委款
+            {
+                "bs_mac": "4851AB050016",
+                "device": [
+                    {
+                        "mac": "48510000557D",
+                        "uuid_type": "01",
+                        "factory_uuid": "FFF0",
+                        "notifications": [
+                            {
+                                "service_uuid": "FFF0",
+                                "notify_uuid": "FFF9"
+                            }
+                        ]
+                    }
+                ]
+            }
+        debug: true
+        #
+    - common::sleep:
+        seconds: 10
+    - mqtt::subscribe: # BS/CONNECT/RSP
+        topic: BS/CONNECT/RSP
+        debug: true
+    - mqtt::subscribe: # BS/CONNECT/STATUS
+        topic: BS/CONNECT/STATUS
+        debug: true
+        run: 0
+    - mqtt::userdata_set:
+        filter: .*${BS.1.Y}.*
+    - mqtt::message_loop:
+        timeout: 5
+        stop_on_message: true
+        debug: true
+---
+name: mm3 # 多线程方案（优化publish，支持多次<单次为其特例>）
+mark:
+    - to_debug # (NBXV-88)
+    # - parametrize:
+        # - push, pull, env_setup_s
+        # - [[{'run': 1}, {'run': 0}, {'run': 0}]]
+        # - True
+steps:
+    - mqtt::start:
+        debug: true
+
+    - thread::start: # MP/CONNECT 每 10s
+        target: mqtt::publish # message_loop
+
+        topic: MP/CONNECT # 与target平级处理（统一单线程和多线程item的处理框架）
+        payload: 
+            {
+                "bs_mac": "${BS.1.N}",
+                "device": [
+                    {
+                        "mac": "${BEACON.1.N}",
+                        "uuid_type": "01",
+                        "factory_uuid": "FFF0",
+                        "notifications": [
+                            {
+                                "service_uuid": "FFF0",
+                                "notify_uuid": "FFF9"
+                            }
+                        ]
+                    }
+                ]
+            }
+        interval: 10 
+        timeout: 10
+        
+        debug: true
+
+    - common::sleep:
+        seconds: 10
+    - mqtt::subscribe: # BS/CONNECT/RSP
+        topic: BS/CONNECT/RSP
+        debug: true
+    - mqtt::userdata_set:
+        filter: ${BS.1.Y}.*result
+        debug: true
+    - mqtt::message_loop:
+        stop_on_message: true
+        timeout: 10
+    
+    - mqtt::subscribe: # BS/CONNECT/STATUS
+        topic: BS/CONNECT/STATUS
+        debug: true
+    - mqtt::userdata_set:
+        filter: ${BS.1.Y}.*"num":\s*[0-9]\d*
+        debug: true
+    - mqtt::message_loop:
+        stop_on_message: true
+        timeout: 10
+    
+    - mqtt::stop:

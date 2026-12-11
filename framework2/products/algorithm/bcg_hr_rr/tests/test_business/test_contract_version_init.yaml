@@ -1,0 +1,32 @@
+# -*- coding: utf-8 -*-
+# API 契约测试：版本号(1.1.1) / 初始化(1.1.7) / 空数据查询返回值
+# 对应旧版 test_vs_getBcgVersion.py / test_initBcgAlg.py / test_get_results.py(空数据分支)
+
+---
+name: 版本号获取成功且格式正确(libBCG Vx.x.x)
+steps:
+  - get_version:
+  - assert_version_ok:
+
+---
+name: 算法重复初始化10次均返回成功
+steps:
+  - init_alg:
+      times: 10
+  - assert_result_field:
+      field: all_zero
+      expected: true
+
+---
+name: 空数据下心率/呼吸/信号质量查询返回无效值-1
+steps:
+  - get_empty_results:
+  - assert_result_field:
+      field: heart_rate
+      expected: -1
+  - assert_result_field:
+      field: resp_rate
+      expected: -1
+  - assert_result_field:
+      field: quality
+      expected: -1

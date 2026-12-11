@@ -1,0 +1,13 @@
+name: 卡路里消耗 - 走路 - 6.25Hz - 20250804
+steps:
+  - get_calorie:
+      sr: 6.25
+      path: "./datas/walk/normal/unknown/sr-6.25-20250804-213741-nqc-walk-step-494.txt"
+  - assert_ge: 0
+---
+name: 卡路里消耗 - 跑步 - 6.25Hz - 20250807
+steps:
+  - get_calorie:
+      sr: 6.25
+      path: "./datas/run/normal/unknown/sr-6.25-20250807-105123-mrh-run-step-481.txt"
+  - assert_ge: 0

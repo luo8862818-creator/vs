@@ -1,0 +1,17 @@
+# https://devops.aliyun.com/projex/Req/b4283a0f11e2e1b53f95a704fb# 《2.02 支持透传智能床垫（MAC 前缀 C4:D1）、智能服装标签（MAC 前缀 48:52）的广播数据》
+
+params:
+    topic_s:
+        - 'VS/UPLINK/GE/BROADCAST/#'
+        - 'VS/UPLINK/GE/BROADCAST/${USB}'
+    mac_pre:
+        1: '48:52'
+        2: 'C4:D1'
+    timeout:
+        1: 10
+    # 上报频率
+
+# 每行：组合 id 直接写（P1/P2），后面的参数值用「组名.键」引用
+combos:
+    - [c1, topic_s.1, mac_pre.1, timeout.1]
+    - [c2, topic_s.2, mac_pre.2, timeout.1]

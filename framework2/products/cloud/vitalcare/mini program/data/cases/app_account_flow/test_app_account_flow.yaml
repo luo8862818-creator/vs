@@ -1,0 +1,62 @@
+﻿name: app_account_flow_register_login_cancel
+mark:
+- live
+steps:
+- request:
+    api: app_sms
+    body:
+      mobile: $flow_phone
+      smsmode: 1
+      type: 'null'
+      lang: CN
+- response:
+    json_any:
+    - success: true
+      code: 200
+    - success: true
+      code: 0
+    - success: false
+      code: 0
+- redis_sms_code:
+    mobile: $flow_phone
+    save_as: register_sms_code
+- request:
+    api: app_register
+    body:
+      phone: $flow_phone
+      smscode: $register_sms_code
+      password: $password
+      lang: EN
+- response:
+    json:
+      success: true
+      code: 200
+      message: 注册成功
+- request:
+    api: app_login
+    body:
+      username: $flow_phone
+      password: $password
+      type: sp_ios
+      lang: EN
+      zoneId: 8.0
+- response:
+    json:
+      success: true
+      code: 200
+    token_required: true
+- extract:
+    app_token: result.token
+    app_user_id: result.userInfo.id
+- request:
+    api: app_cancel_user
+    token: $app_token
+    body:
+      userId: $app_user_id
+- response:
+    json:
+      success: true
+      code: 200
+      message: 注销成功
+- save_output: {}
+

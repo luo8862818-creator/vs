@@ -1,0 +1,381 @@
+name: 计步数值 - 走路 - 6.25Hz - 20250804
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/unknown/sr-6.25-20250804-213741-nqc-walk-step-494.txt"
+  - assert_step:
+      actual_step: 494
+---
+name: 计步数值 - 走路 - 12.5Hz - 20250806
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/unknown/sr-12.5-20250806-094831-chb-walk-step-556.txt"
+  - assert_step:
+      actual_step: 556
+---
+name: 计步数值 - 跑步 - 6.25Hz - 20250807
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/run/normal/unknown/sr-6.25-20250807-105123-mrh-run-step-481.txt"
+  - assert_step:
+      actual_step: 481
+---
+name: 计步数值 - 跑步 - 12.5Hz - 20250807
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/run/normal/unknown/sr-12.5-20250807-105651-dj-run-step-477.txt"
+  - assert_step:
+      actual_step: 477
+---
+name: 计步数值 - 走路-慢走 - 6.25Hz - 20260807-1659
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/slow/sr-6-20260807-165935-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 6.25Hz - 20260807-1704
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/slow/sr-6-20260807-170431-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 6.25Hz - 20260807-1709
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/slow/sr-6-20260807-170901-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 6.25Hz - 20260807-1714
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/slow/sr-6-20260807-171407-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 6.25Hz - 20260807-1719
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/slow/sr-6-20260807-171903-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 12.5Hz - 20260807-1659
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/slow/sr-13-20260807-165935-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 12.5Hz - 20260807-1704
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/slow/sr-13-20260807-170431-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 12.5Hz - 20260807-1709
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/slow/sr-13-20260807-170901-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 12.5Hz - 20260807-1714
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/slow/sr-13-20260807-171407-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-慢走 - 12.5Hz - 20260807-1719
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/slow/sr-13-20260807-171903-zhangsan-slow-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-正常走 - 6.25Hz - 20260807-1725
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/medium/sr-6-20260807-172524-zhangsan-normal-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-正常走 - 6.25Hz - 20260807-1729
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/medium/sr-6-20260807-172941-zhangsan-normal-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-正常走 - 6.25Hz - 20260807-1731
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/medium/sr-6-20260807-173126-zhangsan-normal-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-正常走 - 6.25Hz - 20260807-1734
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/medium/sr-6-20260807-173421-zhangsan-normal-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-正常走 - 12.5Hz - 20260807-1725
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/medium/sr-13-20260807-172524-zhangsan-normal-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-正常走 - 12.5Hz - 20260807-1729
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/medium/sr-13-20260807-172941-zhangsan-normal-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-正常走 - 12.5Hz - 20260807-1731
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/medium/sr-13-20260807-173126-zhangsan-normal-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-正常走 - 12.5Hz - 20260807-1734
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/medium/sr-13-20260807-173421-zhangsan-normal-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+---
+name: 计步数值 - 走路-快走 - 6.25Hz - 20260831-1801
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/fast/sr-6-20260831-180112-zhangsan-fast-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-快走 - 6.25Hz - 20260831-1802
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/fast/sr-6-20260831-180257-zhangsan-fast-walk-step-300.txt"
+  - assert_step:
+      actual_step: 300
+
+---
+name: 计步数值 - 走路-快走 - 6.25Hz - 20260831-1806
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/fast/sr-6-20260831-180604-zhangsan-fast-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-快走 - 6.25Hz - 20260831-1808
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/fast/sr-6-20260831-180809-zhangsan-fast-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-快走 - 6.25Hz - 20260831-1809
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/normal/fast/sr-6-20260831-180948-zhangsan-fast-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-快走 - 12.5Hz - 20260831-1801
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/fast/sr-13-20260831-180112-zhangsan-fast-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-快走 - 12.5Hz - 20260831-1802
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/fast/sr-13-20260831-180257-zhangsan-fast-walk-step-300.txt"
+  - assert_step:
+      actual_step: 300
+
+---
+name: 计步数值 - 走路-快走 - 12.5Hz - 20260831-1806
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/fast/sr-13-20260831-180604-zhangsan-fast-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-快走 - 12.5Hz - 20260831-1808
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/fast/sr-13-20260831-180809-zhangsan-fast-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 走路-快走 - 12.5Hz - 20260831-1809
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/normal/fast/sr-13-20260831-180948-zhangsan-fast-walk-step-200.txt"
+  - assert_step:
+      actual_step: 200
+
+---
+name: 计步数值 - 安静-办公 - 6.25Hz - 20260807-1749
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/quiet/work/sr-6-20260807-174948-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 6.25Hz - 20260807-1753
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/quiet/work/sr-6-20260807-175313-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 6.25Hz - 20260807-1757
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/quiet/work/sr-6-20260807-175709-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 6.25Hz - 20260807-1800
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/quiet/work/sr-6-20260807-180013-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 6.25Hz - 20260807-1803
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/quiet/work/sr-6-20260807-180322-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+
+---
+name: 计步数值 - 安静-办公 - 6.25Hz - 20260824
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/quiet/work/sr-6-20260824-163356-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 12.5Hz - 20260807-1749
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/quiet/work/sr-13-20260807-174948-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 12.5Hz - 20260807-1753
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/quiet/work/sr-13-20260807-175313-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 12.5Hz - 20260807-1757
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/quiet/work/sr-13-20260807-175709-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 12.5Hz - 20260807-1800
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/quiet/work/sr-13-20260807-180013-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-办公 - 12.5Hz - 20260807-1803
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/quiet/work/sr-13-20260807-180322-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+
+---
+name: 计步数值 - 安静-办公 - 12.5Hz - 20260824
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/quiet/work/sr-13-20260824-163356-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10      
+---
+name: 计步数值 - 安静-生活 - 6.25Hz - 20260807
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/quiet/takethelife/sr-6-20260807-173701-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10
+---
+name: 计步数值 - 安静-生活 - 12.5Hz - 20260807
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/quiet/takethelife/sr-13-20260807-173701-zhangsan-quiet-step-0.txt"
+  - assert_step_max:
+      rate_per_hour: 10

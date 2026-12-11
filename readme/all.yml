@@ -1,0 +1,52 @@
+返回: ..\README.md:1
+
+三步曲: 在相应层级
+
+f1:
+    - define: ..\tests\test_onlyname.yml:1
+
+    - adapter: ..\src\common.py:1
+    - src: ..\src\common.py:1
+    - e: .\errcode.py:1
+    - framework: 
+        - conftest: ..\conftest.py:1
+        - u/sm: ..\utils\sanmu.py:1
+        - u/f1: ..\utils\framework1.py:1
+        - ini: ..\pytest.ini:1
+
+    - map: 默认 src.common
+f2:
+    - adapter: ..\framework2\src\common.py:1
+    - src: ..\framework2\src\common.py:1
+    - global: ..\framework2\global_var.py:1
+    - framework: 
+        - conftest: ..\framework2\conftest.py:1
+        - ssh entry: ..\framework2\src\ssh_main.py:1
+
+    - map: ..\framework2\src\framework.yml:1
+products:
+    product_type:
+        product1:
+            - f1: ..\framework2\products\product_type\product1\tests\test_framework1.yml:1
+            - f2: ..\framework2\products\product_type\product1\tests\test_framework2.yml:1
+
+            - adapter: ..\framework2\products\product_type\product1\src\common.py:1
+            - src: ..\framework2\products\product_type\product1\src\common.py:1
+            - framework: 
+                - conftest: ..\framework2\products\product_type\product1\tests\conftest.py:1
+
+            - map: ..\framework2\products\product_type\product1\src\framework.yml:1
+    network:
+        :
+            - g: ..\framework2\products\network\global_var.py:1
+            - c: ..\framework2\products\network\config.yml:1
+        location_engine:
+            - adapter: ..\framework2\products\network\location_engine\src\common.py:1
+            - src: ..\framework2\products\network\location_engine\src\common.py:1
+
+            - map: ..\framework2\products\network\location_engine\src\framework.yml:1
+        location_base:
+            - define: ..\framework2\products\network\location_base\tests\test_s24r72.yml:1
+
+references:
+    - steps: ..\steps.yml:1

@@ -1,0 +1,108 @@
+# AGLW-2 卡路里实时 + 历史数据
+- name: "AGLW-2-01 实时上报后查卡路里/步数/强度均返回非负"
+  steps:
+    - init_alg: {username: "yw2_u1"}
+    - add_data: {username: "yw2_u1", ts: "@+60000", steps: 100, intensity: 2, temp: 36.5, humi: 50}
+    - add_data: {username: "yw2_u1", ts: "@+120000", steps: 200, intensity: 3, temp: 36.6, humi: 52}
+    - get_metric: {username: "yw2_u1", getter: "get_calories"}
+    - assert_not_negative: {}
+    - get_metric: {username: "yw2_u1", getter: "get_steps"}
+    - assert_not_negative: {}
+    - get_metric: {username: "yw2_u1", getter: "get_intensity"}
+    - assert_not_negative: {}
+    - get_metric: {username: "yw2_u1", getter: "get_realtime_intensity"}
+    - assert_not_negative: {}
+    - clear_data: {username: "yw2_u1"}
+
+- name: "AGLW-2-02 实时体表温度/出汗量查询返回"
+  steps:
+    - init_alg: {username: "yw2_u2"}
+    - add_data: {username: "yw2_u2", ts: "@+60000", temp: 36.8, humi: 60}
+    - get_metric: {username: "yw2_u2", getter: "get_temp"}
+    - assert_not_negative: {}
+    - get_metric: {username: "yw2_u2", getter: "get_humi"}
+    - assert_not_negative: {}
+    - clear_data: {username: "yw2_u2"}
+
+- name: "AGLW-2-03 历史数据按时间戳查询(steps/calories)"
+  steps:
+    - add_history_data: {username: "yw2_h1", ts: "@+60000", steps: 50, temp: 36.0, humi: 55}
+    - add_history_data: {username: "yw2_h1", ts: "@+120000", steps: 80, temp: 36.1, humi: 56}
+    - get_metric_by_ts: {username: "yw2_h1", getter: "get_history_steps_by_ts", ts: "@+120000"}
+    - assert_not_negative: {}
+    - clear_history_data: {username: "yw2_h1"}
+
+- name: "AGLW-2-04 疲劳指数/压力指数实时查询非负"
+  steps:
+    - init_alg: {username: "yw2_u3"}
+    - add_data: {username: "yw2_u3", ts: "@+60000", steps: 10, intensity: 1}
+    - get_metric: {username: "yw2_u3", getter: "get_fatigue"}
+    - assert_not_negative: {}
+    - get_metric: {username: "yw2_u3", getter: "get_pressure"}
+    - assert_not_negative: {}
+    - clear_data: {username: "yw2_u3"}
+
+- name: "AGLW-2-05 衣物数量/删除衣物/列出用户名"
+  steps:
+    - init_alg: {username: "yw2_u4"}
+    - get_clothes_num: {username: "yw2_u4"}
+    - assert_not_negative: {}
+    - get_all_usernames: {}
+    - assert_value: {op: "contains", value: "yw2_u4"}
+    - delete_clothes: {username: "yw2_u4"}
+    - assert_not_negative: {}
+
+- name: "AGLW-2-06 实时按时间戳查询9个指标均非负"
+  steps:
+    - init_alg: {username: "yw2_u5"}
+    - add_data: {username: "yw2_u5", ts: "@+60000", steps: 100, intensity: 2, temp: 36.5, humi: 50}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_calories_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_steps_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_status_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_humi_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_temp_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_intensity_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_realtime_intensity_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_fatigue_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_u5", getter: "get_pressure_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - clear_data: {username: "yw2_u5"}
+
+- name: "AGLW-2-07 历史按时间戳查询9个指标均非负"
+  steps:
+    - add_history_data: {username: "yw2_h2", ts: "@+60000", steps: 50, temp: 36.0, humi: 55}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_calories_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_steps_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_status_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_humi_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_temp_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_intensity_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_realtime_intensity_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_fatigue_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - get_metric_by_ts: {username: "yw2_h2", getter: "get_history_pressure_by_ts", ts: "@+60000"}
+    - assert_not_negative: {}
+    - clear_history_data: {username: "yw2_h2"}
+
+- name: "AGLW-2-08 GetUsedClothes 返回字符串不报错"
+  steps:
+    - init_alg: {username: "yw2_u6"}
+    - add_data: {username: "yw2_u6", ts: "@+60000", steps: 100}
+    - get_used_clothes: {username: "yw2_u6", ts: "@+60000"}
+    - assert_value: {op: "ne", value: ""}
+    - clear_data: {username: "yw2_u6"}

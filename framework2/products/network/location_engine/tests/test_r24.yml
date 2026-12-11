@@ -1,0 +1,86 @@
+# 优化提升了计算性能，MAX_PROCESS_NUM = 7，增加cpu数量，最大配置不超过15。
+
+name: c1 validate_args
+mark:
+    - usefixtures:
+        - ini_init_m
+    - parametrize:
+        - i, max_process_num, o, e, mark
+        - [
+            [i1, -1,  eq, 1, bound], 
+            [i2, 0,   eq, 1, bound], 
+
+            [i3, 1,   eq, 0, random], 
+            [i4, 7,   eq, 0, random], 
+            [i5, 15,  eq, 0, random], 
+
+            [i6, 16,  eq, 1, bound],
+
+            [i7, 'a', eq, 1, 0], # 先确保pull成功
+            [i8, 5.5, eq, 1, 0], 
+        ] # 假设：功能测试都过的，一定有效
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'MAX_PROCESS_NUM'
+        value: ${max_process_num}
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh:
+        step: location_engine.src.log::log.filter
+        debug: True # 调一下random
+
+    - dct::get:
+        path: 'output'
+        debug: True
+    - data::type_to:
+        type: has_err
+        expected:
+            operator: ${o}
+            value: ${e}
+        debug: True
+---
+name: c2 cpu_perforamce
+vars:
+    sleep: 5
+mark:
+    - usefixtures:
+        - proc_restart
+        # - proc_kill
+        # - log_line_a
+    - parametrize:
+        - max_process_num
+        - [
+            # 1, 
+            # 2, 
+            # 5, 
+            # 7, 
+            # 10, 
+            # 14, 
+            15,
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: AUTHENTICATION
+        value: False
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'MAX_PROCESS_NUM'
+        value: ${max_process_num}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - common::sleep:
+        seconds: ${sleep}
+
+    # clear;tail -f output.log | grep -Ei count
+    - common::ssh: # performance
+        step: u::performance_svr
+        debug: True

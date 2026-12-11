@@ -1,0 +1,38 @@
+test_name: BCG TX power test
+mark:
+- parametrize:
+    keys: cmd, name
+    vals:
+    - ['E0020504', 'tx_power_-10dBm']
+    - ['E0020505', 'tx_power_-5dBm']
+    - ['E0020508', 'tx_power_0dBm']
+    - ['E002050f', 'tx_power_3dBm']
+steps:
+- ble::connect:
+    mac: 'C4:D1:01:02:03:04'
+    service_uuid: '07830001-8535-b5a0-7140-a304d2495cb7'
+    write_uuid: '07830002-8535-b5a0-7140-a304d2495cb7'
+    notify_uuid: '07830003-8535-b5a0-7140-a304d2495cb7'
+- ble::write:
+    data: ${cmd}
+    response: false
+- ble::disconnect: {}
+- ble::connect:
+    mac: 'C4:D1:01:02:03:04'
+    service_uuid: '07830001-8535-b5a0-7140-a304d2495cb7'
+    write_uuid: '07830002-8535-b5a0-7140-a304d2495cb7'
+    notify_uuid: '07830003-8535-b5a0-7140-a304d2495cb7'
+- ble::write:
+    data: 'E20702000000000000'
+    response: false
+- ble::disconnect: {}
+- u::sleep:
+    seconds: 15
+- ble::scan:
+    mac: 'C4:D1:01:02:03:04'
+    duration: 120
+    collect: rssi
+    path: samples
+    expected:
+      operator: gt
+      value: 0

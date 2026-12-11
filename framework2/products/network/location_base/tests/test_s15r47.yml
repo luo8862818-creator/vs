@@ -1,0 +1,33 @@
+name: mm
+vars:
+    timeout: 2 # × 1 √ 2
+mark:
+    - full_auto
+    # - parametrize: # 调试用
+        # - push, pull, env_setup_s, svr_init
+        # - [[{'run': 1}, {'run': 0}, {'run': 0}, {'run': 0}]]
+        # - True
+steps:
+    - mqtt::start:
+        debug: true
+        #
+    - mqtt::subscribe:
+        topic: BS/ENVIRONMENT/DATA
+        debug: true
+        #
+    - mqtt::userdata_set:
+        filter: ${JIN.MAC.Y}
+    - mqtt::message_loop:
+        timeout: ${timeout}
+        stop_on_message: true
+
+        expected:
+            -
+                value: temperature
+                operator: in
+            -
+                value: humidity
+                operator: in
+        debug: true
+        #
+    - mqtt::stop:

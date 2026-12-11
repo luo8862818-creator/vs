@@ -1,0 +1,26 @@
+# -*- coding: utf-8 -*-
+# 温度业务测试用例
+
+---
+name: 获取温度 - 正常体温范围
+steps:
+  - get_temp:
+      username: "test_user"
+  - assert_ge: 35.0
+  - assert_le: 42.0
+
+---
+name: 获取温度历史记录
+steps:
+  - get_temp_history:
+      username: "test_user"
+  - assert_ge: 0
+
+---
+name: 获取指定时间温度
+steps:
+  - get_temp_by_ts:
+      username: "test_user"
+      ts: 1735689600
+  - assert_ge: 35.0
+  - assert_le: 42.0

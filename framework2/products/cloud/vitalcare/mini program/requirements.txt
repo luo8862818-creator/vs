@@ -1,0 +1,7 @@
+pytest>=8.0.0
+pytest-yaml-sanmu>=1.0.0
+allure-pytest>=2.13.0
+requests>=2.31.0
+paho-mqtt>=2.0.0
+PyYAML>=6.0.0
+pyinstaller>=6.0.0

@@ -1,0 +1,1 @@
+[{"uid":"bff6805a23b6589d","name":"test_get_alarms_percent","time":{"start":1758875176664,"stop":1758875176674,"duration":10},"status":"passed","severity":"normal"},{"uid":"3e8b18a05bce3e1d","name":"test_get_alarms_percent","time":{"start":1758864625619,"stop":1758864625627,"duration":8},"status":"passed","severity":"normal"}]

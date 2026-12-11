@@ -1,0 +1,110 @@
+# https://devops.aliyun.com/projex/req/VRGH-8# 《自动配置project.json文件》
+
+name: p # https://devops.aliyun.com/testhub/case/RFQE-461# 《08 自动配置project.json文件》
+mark:
+    # - usefixtures:
+        # - csv_init_m
+    # - parametrize:
+        # - push, pull, env_setup_s, svr_init
+        # - [[{'run': 1}, {'run': 0}, {'run': 0}, {'run': 0}]]
+        # - True
+    - parametrize:
+        - i, map1, map2, map3, map1_2, del, map3_e, mod, desc # step开关（过程裁决）（map1没有真正使用<默认了>,这里只是体现设计思想） 
+        - [
+            [i1, 1, 0, 0, 0, 0, 0, 0, c11 map1],
+            [i2, 1, 1, 0, 0, 0, 0, 0, c12 map12],
+            [i3, 1, 1, 1, 0, 0, 1, 0, c13 map123],
+            [i4, 1, 0, 0, 1, 0, 0, 0, c14 map1 bs1/2],
+            [i5, 1, 1, 1, 0, 1, 0, 0, c2 map123 to map12],
+            [i6, 1, 1, 1, 0, 0, 0, 1, c3 map123 to map124],
+        ]
+steps:
+    - common::ssh: # clr
+        step: location_engine.src.csv::clr
+    - common::ssh: # 默认map1
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.1.Y}'}
+    - common::ssh: # map1 bs2
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.2.Y}'}
+        run: ${map1_2}
+    - common::ssh: # map2
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.2.Y}'}
+        run: ${map2}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.2.Y}
+        field: 'MAP'
+        value: 'map2' 
+        run: ${map2}
+    - common::ssh: # map3
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.3.Y}'}
+        run: ${map3}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.3.Y}
+        field: 'MAP'
+        value: 'map3'
+        run: ${map3}
+
+    - common::ssh: # map3 del
+        step: location_engine.src.csv::dlt
+        station_mac: ${BS.3.Y}
+        run: ${del}
+    - common::ssh: # map3 mod
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.3.Y}
+        field: 'MAP'
+        value: 'map4' 
+        run: ${mod}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - http::gets_pre: # url8
+        url: ${url8()}
+
+    - http::gets: # 预期map1
+        url: ${url8()}
+    - dct::get:
+        path: maps.0
+        expected:
+            operator: eq
+            value: map1
+        debug: true
+
+    - http::gets: # 预期map2
+        url: ${url8()}
+        run: ${map2}
+        debug: true
+    - dct::get:
+        path: maps.1
+        expected:
+            operator: eq
+            value: map2
+        run: ${map2}
+        debug: true
+    
+    - http::gets: # 预期map3
+        url: ${url8()}
+        run: ${map3_e}
+    - dct::get:
+        path: maps.2
+        expected:
+            operator: eq
+            value: map3
+        run: ${map3_e}
+        debug: true
+
+    - http::gets: # 预期map4
+        url: ${url8()}
+        run: ${mod}
+    - dct::get:
+        path: maps.2
+        expected:
+            operator: eq
+            value: map4
+        run: ${mod}
+        debug: true

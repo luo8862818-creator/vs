@@ -1,0 +1,22 @@
+name: c1 Android # 参见r61
+mark:
+    - challenging
+steps:
+    # 先r61 c1
+
+    # - 安装BLEAdvertiser > 启动
+    # - 启用Client_ID > 应用 > START ADVERTISING:
+
+    # - 检查5002:
+        # ~: 
+            # - 48:ff:00:00:x:x
+            # - 能定位（有显示 √）
+            # - 且准（精度测试 √ x √）
+    - http::gets:
+        url: ${url_beacons()}/${BEACON.ANDROID}
+    - u::position_offset:
+        distance_real: 2
+        expected:
+            operator: <
+            value: 1.0
+        debug: true

@@ -1,0 +1,35 @@
+test_name: BLE acceleration orientation parameter test
+mark:
+- parametrize:
+    keys: cmd, expected_resp, read_cmd, expected_read, desc
+    vals:
+    - ['02010C', '02130C03E800000000000003E800000000000003E8', '', '', 'read_current']
+    - ['01130CFC18000000000000FC1800000000000003E8', '010101', '02010C', '02130CFC18000000000000FC1800000000000003E8', 'write_valid']
+    - ['01130C000000000000000000000000000000000000', '010103', '', '', 'write_all_zero']
+    - ['01130CFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF', '010103', '', '', 'write_all_F']
+    - ['01130C03E800000000000003E800000000000003E8', '010101', '02010C', '02130C03E800000000000003E800000000000003E8', 'restore_default']
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+    notify_uuid: '0000fff9-0000-1000-8000-00805f9b34fb'
+- ble::write:
+    data: ${cmd}
+- ble::notify:
+    timeout: 5
+    path: response
+    expected:
+      operator: eq
+      value: ${expected_resp}
+- ble::write:
+    data: ${read_cmd}
+    run: ${read_cmd}
+- ble::notify:
+    timeout: 5
+    path: response
+    expected:
+      operator: eq
+      value: ${expected_read}
+    run: ${read_cmd}
+- ble::disconnect: {}

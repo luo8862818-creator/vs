@@ -1,0 +1,73 @@
+# 仰角配置范围0-90
+
+name: c0 elevations_has
+vars:
+    debug: 0
+mark:
+    - parametrize:
+        - i, v, o
+        - [
+            [i1, elevations, in], 
+            [i2, elevationt, not in],
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.csv::qry
+    - dct::get:
+        path: output
+    - u::result.filter: # 可能进一步data处理
+        pattern: .*elevations.*
+        expected:
+            operator: ${o}
+            value: ${v}
+---
+name: c1
+vars:
+    debug_m: 0
+mark:
+    # - usefixtures:
+        # - csv_init_m # 每一个都 x，以防有效性检查破坏环境
+        # - log_line_a
+    # - parametrize:
+        # - push, pull, env_setup_s, svr_init
+        # - [[{'run': 1}, {'run': 1}, {'run': 0}, {'run': 0}]]
+        # - True
+    - parametrize:
+        - i, elevations, timeout, e, o, mark, desc
+        - [
+            [i1, 0,    10, '',      eq, 0, valid], 
+            [i2, 1,    10, '',      eq, 0, valid], 
+            [i3, 89,   10, '',      eq, 0, valid], 
+            [i4, 90,   10, '',      eq, 0, valid], 
+            [i5, 45.5, 10, '',      eq, 0, valid], 
+            
+            [i6, -1,   60, invalid, in, 0, 0], 
+            [i7, 91,   60, invalid, in, 0, 0], 
+
+            [i8, abc,  60, invalid, in, bound, 0], # err(应该统一，都是invalid)
+        ]
+steps:
+    - common::ssh: # elevations
+        step: location_engine.src.csv::mod
+        bs_mac: "${BS.L.MAC.Y}"
+        field: "elevations"
+        value: ${elevations}
+        
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh: # filter_u
+        step: location_engine.src.log::log.filter_u
+        timeout: ${timeout}
+        debug: 1
+    # - dct::get:
+    #     path: output
+    # - u::result.filter: # 可能进一步data处理
+    #     pattern: .*invalid .*
+    # - data::type_to:
+    #     type: case
+    #     expected:
+    #         operator: ${o}
+    #         value: ${e}
+    #     debug: 1

@@ -1,0 +1,14 @@
+test_name: BCG read data test
+steps:
+- ble::connect:
+    mac: 'C4:D1:01:02:03:04'
+    service_uuid: '07830001-8535-b5a0-7140-a304d2495cb7'
+    write_uuid: '07830002-8535-b5a0-7140-a304d2495cb7'
+    notify_uuid: '07830003-8535-b5a0-7140-a304d2495cb7'
+- ble::bcg_read_data:
+    timeout: 120
+    path: total_records
+    expected:
+      operator: gt
+      value: 0
+- ble::disconnect: {}

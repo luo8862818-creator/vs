@@ -1,0 +1,15 @@
+response:
+  msg: "操作成功"
+  code: 200
+  data:
+    createBy: null
+    createTime: "1750841392979"
+    updateBy: null
+    updateTime: null
+    remark: null
+    id: 57
+    sn: "222"
+    fileName: "微信图片_2025-06-24_153954_022.jpg"
+    fileType: "image/jpeg"
+    fileUrl: "/static/222/微信图片_2025-06-24_153954_022.jpg"
+    task: 0

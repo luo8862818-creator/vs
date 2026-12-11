@@ -1,0 +1,29 @@
+name: family_unfollow_not_friend
+mark:
+- live
+steps:
+- request:
+    api: family_unfollow
+    auth: login
+    body:
+      userId: '$self_user_id'
+      followId: '269026'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: family_unfollow_empty_follow_id
+mark:
+- live
+steps:
+- request:
+    api: family_unfollow
+    auth: login
+    body:
+      userId: '$self_user_id'
+      followId: ''
+- response:
+    json:
+      success: false
+- save_output: {}

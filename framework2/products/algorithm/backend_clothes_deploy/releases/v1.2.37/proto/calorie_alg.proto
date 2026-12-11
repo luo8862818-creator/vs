@@ -1,0 +1,389 @@
+syntax = "proto3";
+
+package calorie_alg;
+
+option java_multiple_files = true;
+option java_package = "com.vs.calorie_alg";
+option java_outer_classname = "CalorieAlgProto";
+
+// ===================== 基础消息 =====================
+
+message SleepStageInfo {
+  int64 start_ts = 1;
+  int64 stop_ts = 2;
+  int32 stage = 3;
+  int32 turn_over_num = 4;
+  float temp = 5;
+  int32 steps = 6;
+  int32 awake_num = 7;
+  int32 body_move_num = 8;
+}
+
+message SleepInfo {
+  int32 score = 1;
+  int64 sleep_ts = 2;
+  int64 awake_ts = 3;
+  int32 sleep_duration = 4;
+  int32 awake_count = 5;
+  float awake_percent = 6;
+  float rem_percent = 7;
+  float light_percent = 8;
+  float deep_percent = 9;
+  int32 awake_duration = 10;
+  int32 rem_duration = 11;
+  int32 light_duration = 12;
+  int32 deep_duration = 13;
+  int32 turn_over_num = 14;
+  int32 body_movement_num = 15;
+  repeated SleepStageInfo sleep_stage_list = 16;
+}
+
+message StatusInfo {
+  int64 st = 1;
+  int64 ed = 2;
+  int32 status = 3; // 0: 安静/睡眠  1: 活跃
+}
+
+message IntResponse {
+  int32 value = 1;
+}
+
+message FloatResponse {
+  float value = 1;
+}
+
+message StringResponse {
+  string value = 1;
+}
+
+message StatusInfoListResponse {
+  repeated StatusInfo list = 1;
+}
+
+// ===================== 卡路里基础 =====================
+
+message InitAlgRequest {
+  string username = 1;
+}
+
+message AddDataRequest {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  float temp = 4;
+  int32 humi = 5;
+  int32 status = 6;
+  int32 steps = 7;
+  int32 intensity = 8;
+  int32 realtime_intensity = 9;
+}
+
+message UserRequest {
+  string username = 1;
+}
+
+message TsRequest {
+  string username = 1;
+  int64 ts = 2;
+}
+
+message ClearDataRequest {
+  string username = 1;
+  int64 ts = 2;
+}
+
+message GetUsedClothesRequest {
+  string username = 1;
+  int64 ts = 2;
+}
+
+message DeleteClothesRequest {
+  string username = 1;
+  string mac = 2;
+}
+
+message SetParamsRequest {
+  int32 code = 1;
+  float value = 2;
+}
+
+message HumiToComfortLevelRequest {
+  int32 humi = 1;
+}
+
+message SetUserInfoRequest {
+  string username = 1;
+  int32 gender = 2;
+  int32 age = 3;
+  float height = 4;
+  float weight = 5;
+}
+
+// ===================== 历史数据 =====================
+
+message AddHistoryDataRequest {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  float temp = 4;
+  int32 humi = 5;
+  int32 status = 6;
+  int32 steps = 7;
+  int32 intensity = 8;
+  int32 realtime_intensity = 9;
+}
+
+// ===================== 睡眠算法 =====================
+
+message AddSleepStageRequest {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  int32 duration = 4;
+  int32 stage = 5;
+  int32 turn_over_num = 6;
+  float temp = 7;
+  int32 steps = 8;
+  int32 awake_num = 9;
+  int32 body_move_num = 10;
+}
+
+message SleepInfoResponse {
+  int32 ret = 1;
+  SleepInfo info = 2;
+}
+
+// ===================== SC01 睡眠算法 =====================
+
+message AddSleepStageForSC01Request {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  int32 duration = 4;
+  float temp = 5;
+  int32 humi = 6;
+  int32 steps = 7;
+  int32 strength = 8;
+}
+
+// ===================== 跌倒检测 =====================
+
+message AddSleepStageForFallCheckRequest {
+  string username = 1;
+  int64 ts = 2;
+  int32 stage = 3;
+}
+
+message FallCheckRequest {
+  string username = 1;
+  int64 ts = 2;
+  int32 status = 3;
+}
+
+// ===================== 智能床垫 =====================
+
+message AddSleepDataForMattressRequest {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  int32 duration = 4;
+  int32 hr = 5;
+  int32 resp = 6;
+  int32 status = 7;
+  int32 quality = 8;
+  int32 quiet_percent = 9;
+  int32 body_move_percent = 10;
+  int32 p1 = 11;
+  int32 p2 = 12;
+}
+
+message MattressAddDataRequest {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  int32 hr = 4;
+  int32 resp = 5;
+  int32 status = 6;
+  int32 quality = 7;
+  int32 sbp = 8;
+  int32 dbp = 9;
+}
+
+message MattressAddHrvRequest {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  float hrv = 4;
+  int32 quality = 5;
+}
+
+message MattressAddSleepStageRequest {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  int32 stage = 4;
+}
+
+message MattressTsRequest {
+  string username = 1;
+  int64 ts = 2;
+}
+
+// ===================== 状态统计算法 =====================
+
+message AddCacheDataForStatusStatisticRequest {
+  string username = 1;
+  string mac = 2;
+  int64 st = 3;
+  int64 ed = 4;
+  int32 stage = 5;
+  int32 turn_over_num = 6;
+  float temp = 7;
+  int32 steps = 8;
+  int32 awake_num = 9;
+  int32 body_move_num = 10;
+}
+
+// ===================== 设置类 =====================
+
+message SetTimeZoneRequest {
+  string username = 1;
+  float tz = 2;
+}
+
+message SetSyncTimeRequest {
+  string username = 1;
+  repeated int64 ts_list = 2;
+}
+
+message SetUserTypeRequest {
+  string username = 1;
+  int32 user_type = 2;
+}
+
+message AddProneSleepingRequest {
+  string username = 1;
+  string mac = 2;
+  int64 ts = 3;
+  int32 duration = 4;
+}
+
+// ===================== 服务定义 =====================
+
+service CalorieAlgService {
+  // 基础
+  rpc GetVersion(UserRequest) returns (StringResponse);
+  rpc InitAlg(InitAlgRequest) returns (IntResponse);
+  rpc AddData(AddDataRequest) returns (IntResponse);
+  rpc GetCalories(UserRequest) returns (IntResponse);
+  rpc GetSteps(UserRequest) returns (IntResponse);
+  rpc GetStatus(UserRequest) returns (IntResponse);
+  rpc GetHumi(UserRequest) returns (IntResponse);
+  rpc GetTemp(UserRequest) returns (FloatResponse);
+  rpc GetIntensity(UserRequest) returns (IntResponse);
+  rpc GetRealtimeIntensity(UserRequest) returns (IntResponse);
+  rpc GetFatigue(UserRequest) returns (IntResponse);
+  rpc GetPressure(UserRequest) returns (IntResponse);
+
+  rpc GetCaloriesByTs(TsRequest) returns (IntResponse);
+  rpc GetStepsByTs(TsRequest) returns (IntResponse);
+  rpc GetStatusByTs(TsRequest) returns (IntResponse);
+  rpc GetHumiByTs(TsRequest) returns (IntResponse);
+  rpc GetTempByTs(TsRequest) returns (FloatResponse);
+  rpc GetIntensityByTs(TsRequest) returns (IntResponse);
+  rpc GetRealtimeIntensityByTs(TsRequest) returns (IntResponse);
+  rpc GetFatigueByTs(TsRequest) returns (IntResponse);
+  rpc GetPressureByTs(TsRequest) returns (IntResponse);
+  rpc ClearData(ClearDataRequest) returns (IntResponse);
+  rpc GetUsedClothes(GetUsedClothesRequest) returns (StringResponse);
+
+  // 历史数据
+  rpc AddHistoryData(AddHistoryDataRequest) returns (IntResponse);
+  rpc GetHistoryCaloriesByTs(TsRequest) returns (IntResponse);
+  rpc GetHistoryStepsByTs(TsRequest) returns (IntResponse);
+  rpc GetHistoryStatusByTs(TsRequest) returns (IntResponse);
+  rpc GetHistoryHumiByTs(TsRequest) returns (IntResponse);
+  rpc GetHistoryTempByTs(TsRequest) returns (FloatResponse);
+  rpc GetHistoryIntensityByTs(TsRequest) returns (IntResponse);
+  rpc GetHistoryRealtimeIntensityByTs(TsRequest) returns (IntResponse);
+  rpc GetHistoryFatigueByTs(TsRequest) returns (IntResponse);
+  rpc GetHistoryPressureByTs(TsRequest) returns (IntResponse);
+  rpc ClearHistoryData(ClearDataRequest) returns (IntResponse);
+
+  rpc GetClothesNum(UserRequest) returns (IntResponse);
+  rpc DeleteClothes(DeleteClothesRequest) returns (IntResponse);
+  rpc GetAllUsernames(UserRequest) returns (StringResponse);
+  rpc SetParams(SetParamsRequest) returns (IntResponse);
+  rpc HumiToComfortLevel(HumiToComfortLevelRequest) returns (IntResponse);
+  rpc SetUserInfo(SetUserInfoRequest) returns (IntResponse);
+
+  // 睡眠算法
+  rpc InitSleepAlg(UserRequest) returns (IntResponse);
+  rpc AddSleepStage(AddSleepStageRequest) returns (IntResponse);
+  rpc GetSleepInfo(UserRequest) returns (SleepInfoResponse);
+  rpc ClearSleepAlg(UserRequest) returns (IntResponse);
+
+  // SC01 睡眠算法
+  rpc InitSleepAlgForSC01(UserRequest) returns (IntResponse);
+  rpc AddSleepStageForSC01(AddSleepStageForSC01Request) returns (IntResponse);
+  rpc GetSleepInfoForSC01(UserRequest) returns (SleepInfoResponse);
+  rpc ClearSleepAlgForSC01(UserRequest) returns (IntResponse);
+
+  // 跌倒检测
+  rpc InitFallCheckAlg(UserRequest) returns (IntResponse);
+  rpc AddSleepStageForFallCheck(AddSleepStageForFallCheckRequest) returns (IntResponse);
+  rpc FallCheck(FallCheckRequest) returns (IntResponse);
+  rpc ClearFallCheckAlg(UserRequest) returns (IntResponse);
+
+  // 智能床垫 - 睡眠
+  rpc InitSleepAlgForMattress(UserRequest) returns (IntResponse);
+  rpc AddSleepDataForMattress(AddSleepDataForMattressRequest) returns (IntResponse);
+  rpc GetSleepInfoForMattress(UserRequest) returns (SleepInfoResponse);
+  rpc ClearSleepAlgForMattress(UserRequest) returns (IntResponse);
+  rpc GetFusedSleepInfo(UserRequest) returns (SleepInfoResponse);
+
+  // 智能床垫 - 数据
+  rpc MattressClearData(MattressTsRequest) returns (IntResponse);
+  rpc MattressAddData(MattressAddDataRequest) returns (IntResponse);
+  rpc MattressAddHrv(MattressAddHrvRequest) returns (IntResponse);
+  rpc MattressAddSleepStage(MattressAddSleepStageRequest) returns (IntResponse);
+  rpc MattressGetHrv(MattressTsRequest) returns (FloatResponse);
+  rpc MattressGetHrvQuality(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetSleepStage(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetHeartRate(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetRespRate(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetSbp(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetDbp(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetStatus(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetBpRisk(MattressTsRequest) returns (IntResponse);
+
+  // 智能床垫 - 历史数据
+  rpc MattressClearHistoryData(MattressTsRequest) returns (IntResponse);
+  rpc MattressAddHistoryData(MattressAddDataRequest) returns (IntResponse);
+  rpc MattressAddHistoryHrv(MattressAddHrvRequest) returns (IntResponse);
+  rpc MattressAddHistorySleepStage(MattressAddSleepStageRequest) returns (IntResponse);
+  rpc MattressGetHistoryHrv(MattressTsRequest) returns (FloatResponse);
+  rpc MattressGetHistoryHrvQuality(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetHistorySleepStage(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetHistoryHeartRate(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetHistoryRespRate(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetHistorySbp(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetHistoryDbp(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetHistoryStatus(MattressTsRequest) returns (IntResponse);
+  rpc MattressGetHistoryBpRisk(MattressTsRequest) returns (IntResponse);
+
+  rpc GetWakeUpEvent(UserRequest) returns (IntResponse);
+
+  // 状态统计算法
+  rpc InitStatusStatisticAlg(UserRequest) returns (IntResponse);
+  rpc AddCacheDataForStatusStatistic(AddCacheDataForStatusStatisticRequest) returns (IntResponse);
+  rpc GetStatusInfo(UserRequest) returns (StatusInfoListResponse);
+  rpc ClearStatusStatisticAlg(UserRequest) returns (IntResponse);
+
+  // 设置
+  rpc SetTimeZone(SetTimeZoneRequest) returns (IntResponse);
+  rpc SetSyncTime(SetSyncTimeRequest) returns (IntResponse);
+  rpc SetUserType(SetUserTypeRequest) returns (IntResponse);
+  rpc AddProneSleeping(AddProneSleepingRequest) returns (IntResponse);
+  rpc GetProneSleepingCount(UserRequest) returns (IntResponse);
+}

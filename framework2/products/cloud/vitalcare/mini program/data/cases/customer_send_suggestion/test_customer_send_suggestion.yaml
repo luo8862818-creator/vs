@@ -1,0 +1,275 @@
+name: customer_send_suggestion_type_1_success
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 1
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/1801094111730716675.jpg
+- response:
+    json:
+      success: true
+      message: 发送成功
+- save_output: {}
+---
+name: customer_send_suggestion_type_2_success
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 2
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/1801094111730716675.jpg
+- response:
+    json:
+      success: true
+      message: 发送成功
+- save_output: {}
+---
+name: customer_send_suggestion_type_3_success
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 3
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/1801094111730716675.jpg
+- response:
+    json:
+      success: true
+      message: 发送成功
+- save_output: {}
+---
+name: customer_send_suggestion_empty_contact_without_pic
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 1
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: ''
+      lang: EN
+- response:
+    json:
+      success: false
+      message: 联系方式不能为空;
+      code: 500
+- save_output: {}
+---
+name: customer_send_suggestion_empty_content_invalid_type_5
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 5
+      channel: wx
+      content: ''
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/1801094111730716675.jpg
+- response:
+    json:
+      success: false
+      code: 500
+    message_contains: 内容不能为空
+- save_output: {}
+---
+name: customer_send_suggestion_invalid_type_0
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 0
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/1801094111730716675.jpg
+- response:
+    json:
+      success: false
+      message: 问题类型错误;
+      code: 500
+- save_output: {}
+---
+name: customer_send_suggestion_invalid_type_4
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 4
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/1801094111730716675.jpg
+- response:
+    json:
+      success: false
+      message: 问题类型错误;
+      code: 500
+- save_output: {}
+---
+name: customer_send_suggestion_invalid_type_9
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 9
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/1801094111730716675.jpg
+- response:
+    json:
+      success: false
+      message: 问题类型错误;
+      code: 500
+- save_output: {}
+---
+name: customer_send_suggestion_too_long_content
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 1
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/1801094111730716675.jpg
+- response:
+    json:
+      success: false
+      message: content 长度不能超过 500 字符
+      code: 500
+- save_output: {}
+---
+name: customer_send_suggestion_invalid_pic_url
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: '$self_user_id'
+      type: 0
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - 1801094111730716675.jpg
+- response:
+    json:
+      success: false
+      message: 问题类型错误;
+      code: 500
+- save_output: {}
+---
+name: customer_send_suggestion_empty_user_id
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    auth: login
+    body:
+      userId: ''
+      type: 0
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - 1801094111730716675.jpg
+- response:
+    json:
+      success: false
+      code: 500
+    message_contains: 用户ID不能为空
+- save_output: {}
+---
+name: customer_send_suggestion_no_token
+mark:
+- live
+steps:
+- request:
+    api: customer_send_suggestion
+    body:
+      userId: '$self_user_id'
+      type: 1
+      channel: wx
+      content: 绑定多件服装在如何解析指定衣服的数据
+      contact: 15737624438@163.com
+      lang: EN
+      picList:
+      - https://test-smartclothes.vitalsilicon.com/api/sleeping-bag/sys/common/download/COVERpic1.jpg
+- response:
+    json:
+      success: false
+- save_output: {}

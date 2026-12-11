@@ -1,0 +1,14 @@
+name: dress_list_success
+mark:
+- live
+steps:
+- request:
+    api: dress
+    auth: login
+    query:
+      id: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- save_output: {}

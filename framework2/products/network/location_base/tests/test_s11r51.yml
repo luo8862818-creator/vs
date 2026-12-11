@@ -1,0 +1,39 @@
+name: mm
+mark:
+    - full_auto
+steps:
+    - mqtt::start:
+        #
+
+    - mqtt::subscribe:
+        topic: BS/BROADCAST
+        #
+    - mqtt::userdata_set:
+        filter: ${BS.1.Y}
+    - mqtt::message_loop:
+        timeout: 1
+        stop_on_message: true
+
+        expected:
+            operator: ne
+            value: []
+        #
+    - mqtt::stop:
+
+    - lst::first:
+        debug: true
+    - dct::get:
+        path: device
+        debug: true
+    - lst::first:
+        expected:
+            -
+                value: mac
+                operator: in
+            -
+                value: rssi
+                operator: in
+            # - # adv不一定有
+                # value: adv
+                # operator: in
+        debug: true

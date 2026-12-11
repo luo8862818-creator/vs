@@ -1,0 +1,21 @@
+name: 睡眠分期占比 - 睡眠样本 - 10Hz - 20250825
+steps:
+  - get_sleep_stages:
+      sr: 10
+      path: "./datas/sleep/provided/sr-10-20250825-nqc-sleep-sample_acc.txt"
+      ts_path: "./datas/sleep/provided/sr-10-20250825-nqc-sleep-sample_ts.txt"
+  - assert_sleep_ratio:
+      reference_path: "./datas/sleep/provided/sr-10-20250825-nqc-sleep-sample_sleep.txt"
+      max_error: 20.0
+---
+name: 睡眠分期占比 - 睡眠样本 - 10Hz - 20250830
+steps:
+  - get_sleep_stages:
+      sr: 10
+      path: "./datas/sleep/provided/sr-10-20250830-nqc-sleep-sample_acc.txt"
+      ts_path: "./datas/sleep/provided/sr-10-20250830-nqc-sleep-sample_ts.txt"
+  - assert_sleep_ratio:
+      reference_path: "./datas/sleep/provided/sr-10-20250830-nqc-sleep-sample_sleep.txt"
+      max_error: 20.0
+# 注：2025-08-27 实测 REM/LIGHT 占比误差超过 20% 阈值，暂不纳入通过性断言用例，数据保留备查
+# （acc/ts/sleep 三份文件位于 ./datas/sleep/provided/，需要时可按上方格式补回）

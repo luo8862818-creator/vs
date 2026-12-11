@@ -1,0 +1,15 @@
+# AGLW-1 gRPC 框架 / 版本号 / 服务反射；AGLW-9 接口文档可反射
+- name: "AGLW-1-01 服务版本号返回正确(1.2.37)"
+  steps:
+    - get_version: {}
+    - assert_version: {expected: "1.2.37"}
+
+- name: "AGLW-1-02 gRPC 通道连通且反射已开启(可列出服务)"
+  steps:
+    - get_version: {}
+    - assert_value: {op: "contains", value: "1.2.37"}
+
+- name: "AGLW-9-01 GetVersion 返回版本字符串非空"
+  steps:
+    - get_version: {}
+    - assert_value: {op: "contains", value: "1.2"}

@@ -1,0 +1,27 @@
+# 09 Stations.csv文件名统一为小写stations.csv
+    # 检查安装包中csv文件(文件名均为小写)
+
+name: mm
+mark:
+    # - parametrize:
+        # - push, pull, env_setup_s, svr_init
+        # - [[{'run': 1}, {'run': 1, 'debug': 0}, {'run': 0}, {'run': 0}]]
+        # - True
+    - parametrize:
+        - d, name, e, desc
+        - [
+            [i1, 'stations.csv', True, valid],
+            [i2, 'Stations.csv', False, invalid],
+            [i3, 'maps', True, r10 valid],
+            [i4, 'map', False, invalid],
+        ]
+steps:
+    - common::ssh:
+        step: u::dir.exists
+        name: ${name}
+    - u::result.extract:
+        pattern: isin:\s*(True|False)
+    - data::type_to:
+        type: bool
+        expected:
+            value: ${e}

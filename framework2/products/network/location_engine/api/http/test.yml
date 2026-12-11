@@ -1,0 +1,27 @@
+name: mm
+mark:
+    - parametrize:
+        - i, url
+        - [
+            [i01, '${url8()}'],
+
+            [i02, '${url_maps()}/map1'],
+            [i03, '${url_maps()}/image/map1'],
+            [i04, '${url_maps()}/geojson/map1'],
+
+            [i05, '${url_locators()}'],
+            [i06, '${url_locator1()}'],
+
+            [i07, '${url_beacons()}'],
+            [i08, '${url_beacon1()}'],
+
+            [i09, '${url_statistics()}'],
+
+            [i10, '${url5()}'],
+        ]
+steps:
+    - http::gets:
+        url: ${url}
+        timeout: 0
+        debug: true
+

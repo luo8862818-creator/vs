@@ -1,0 +1,227 @@
+# -*- coding: utf-8 -*-
+# 疲劳度业务测试用例
+# 每两个数据点获取一次疲劳指数，存成列表，并在 Allure 报告中显示疲劳指数变化图
+
+---
+name: 获取疲劳指数 - 只改变运动量
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/vary_steps.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 只改变温度
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/vary_temp.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 只改变湿度
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/vary_humi.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 只改变运动强度
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/vary_intensity.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 只改变时间
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/vary_time.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取指定时间疲劳指数
+steps:
+  - get_fatigue_by_ts:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/vary_steps.txt"
+      ts: 1767197520000
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取历史疲劳指数
+steps:
+  - get_fatigue_history:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/vary_steps.txt"
+      ts: 1767197520000
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+# ========== 以下为实测数据(proc)文件用例 ==========
+
+---
+name: 获取疲劳指数 - 实测_jyl_20260728
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/jyl_20260728_485202000336_start_ts=1785252600-end_ts=1785280680.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260731
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260731_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260804_1
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260804_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260804_2
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260804_485201000d26_start_ts=1785777420-end_ts=1785805980.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260805_1
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260805_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260805_2
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260805_485201000d26_start_ts=0-end_ts=0_2.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260805_3
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260805_485201000d26_start_ts=1785866400-end_ts=1785890520.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260806_1
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260806_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260806_2
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260806_485201000d26_start_ts=0-end_ts=0_2.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260807
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260807_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260811_1
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260811_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260811_2
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260811_485201000d26_start_ts=1786385127-end_ts=1786410000.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260815
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260815_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_zl_20260816
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/zl_20260816_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100
+
+---
+name: 获取疲劳指数 - 实测_jyl_20260903
+steps:
+  - get_fatigue:
+      username: "test_user"
+      file_path: "./datas/fatigue_pressure/jyl_20260903_485201000839_start_ts=1788448025-end_ts=1788535014.txt"
+  - assert_index_in_range:
+      min: 0
+      max: 100

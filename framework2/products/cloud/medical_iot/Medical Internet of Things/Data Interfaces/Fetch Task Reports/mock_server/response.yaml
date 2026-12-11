@@ -1,0 +1,15 @@
+getTaskList:
+  msg: "操作成功"
+  code: 200
+  data:
+    - createBy: null
+      createTime: "1751620984593"
+      updateBy: null
+      updateTime: null
+      remark: "11111"
+      id: 68
+      sn: "saf"
+      fileName: "1222222.txt"
+      fileType: "text/plain"
+      fileUrl: "/static/saf/1222222.txt"
+      task: 1

@@ -1,0 +1,25 @@
+# 能接收到基站上报的广播数据，则IP通
+
+name: mm
+mark:
+    - full_auto
+    # - parametrize: # 用于调试
+        # - push, pull, env_setup_s, svr_init
+        # - [[{'run': 1}, {'run': 0}, {'run': 0}, {'run': 1}]]
+        # - True
+steps:
+    - mqtt::start:
+    - mqtt::subscribe:
+        topic: BS/BROADCAST
+    - mqtt::userdata_set:
+        filter: .*${BS.1.Y}.* 
+    - mqtt::message_loop: # 框架上应弹性支持'等到消息停<过滤到所等1>'和'超时停' 
+        stop_on_message: true
+    - mqtt::stop:
+
+    - dcts::filter: # 方案2（超时停）
+        key: bsmac
+        value: ${BS.1.Y}
+        run: 0
+    - lst::first: # 方案1仍然可能返回列表
+        debug: true

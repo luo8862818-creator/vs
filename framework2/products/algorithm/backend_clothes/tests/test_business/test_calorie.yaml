@@ -1,0 +1,24 @@
+# -*- coding: utf-8 -*-
+# 卡路里业务测试用例
+
+---
+name: 获取卡路里消耗 - 安静状态
+steps:
+  - get_calorie:
+      username: "test_user"
+  - assert_ge: 0
+
+---
+name: 获取卡路里历史记录
+steps:
+  - get_calorie_history:
+      username: "test_user"
+  - assert_ge: 0
+
+---
+name: 获取指定时间卡路里消耗
+steps:
+  - get_calorie_by_ts:
+      username: "test_user"
+      ts: 1735689600
+  - assert_ge: 0

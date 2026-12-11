@@ -1,0 +1,79 @@
+name: family_flow_target_invite_accept_and_duplicate_follow
+mark:
+- live
+steps:
+- request:
+    api: family_follow
+    auth: login
+    body:
+      userId: '$self_user_id'
+      lang: CN
+      targetId: '$friend_user_id'
+- response:
+    json_any:
+    - success: true
+      message: 已发送申请，等待对方验证通过
+      code: 200
+      result: 已发送申请，等待对方验证通过
+    - success: false
+      code: 506
+- request:
+    api: family_invite_pending
+    auth: login
+    query:
+      id: '$friend_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- extract:
+    invite_id: result.0.id
+- request:
+    api: family_invite_confirm
+    auth: login
+    body:
+      id: $invite_id
+      action: 1
+- response:
+    json:
+      success: true
+      code: 200
+- request:
+    api: family_list_wx
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_family_member:
+    userId: '$friend_user_id'
+    contains: true
+- request:
+    api: family_list_wx
+    auth: login
+    body:
+      userId: '$friend_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_family_member:
+    userId: '$self_user_id'
+    contains: true
+- request:
+    api: family_follow
+    auth: login
+    body:
+      code: '123456'
+      userId: '$self_user_id'
+      lang: CN
+      targetId: '$friend_user_id'
+- response:
+    json:
+      success: false
+      message: 该用户已关注
+      code: 505
+      result: null
+- save_output: {}

@@ -1,0 +1,7 @@
+# LOCATION_MODE当前配置为整数，需要配置为浮点数（r14的变更）
+
+name: c1
+mark:
+    - skip
+steps:
+    - s:

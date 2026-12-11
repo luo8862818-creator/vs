@@ -1,0 +1,10 @@
+test_name: BCG sleep test
+steps:
+- ble::scan:
+    mac: 'C4:D1:01:02:03:04'
+    duration: 120
+    collect: sleep_test
+    path: sleep_detected
+    expected:
+      operator: eq
+      value: true

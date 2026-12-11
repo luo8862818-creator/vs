@@ -1,0 +1,321 @@
+name: parse_bcg_history_data_success
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: true
+      message: 成功
+      code: 200
+- assert_timestamp_positive: {}
+- save_output: {}
+---
+name: parse_bcg_history_data_zone_8_duration_24_success
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: true
+      message: 成功
+      code: 200
+- assert_timestamp_positive: {}
+- save_output: {}
+---
+name: parse_bcg_history_data_single_packet_success
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 12
+      zoneId: 8
+- response:
+    json:
+      success: true
+      message: 成功
+      code: 200
+- assert_timestamp_positive: {}
+- save_output: {}
+---
+name: parse_bcg_history_data_empty_broadcast
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 0
+      broadcastBluetoothData: []
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_total_mismatch
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 10
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_missing_zone_id
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_missing_mac
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_missing_duration
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_missing_total
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_invalid_hex
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - invalid-bcg-data
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_unbound_mac
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d100591234
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_zone_0
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 0
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_zone_9
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 9
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_zone_negative
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    auth: login
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: -1
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: parse_bcg_history_data_no_token
+mark:
+- live
+steps:
+- request:
+    api: parse_bcg_history_data
+    body:
+      total: 1
+      broadcastBluetoothData:
+      - f117d421000a3390e3802008f01630140ff11733f1000a4390e5a02009e0052073ffc117140
+      mac: c4d10059ade6
+      userId: '$self_user_id'
+      duration: 24
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}

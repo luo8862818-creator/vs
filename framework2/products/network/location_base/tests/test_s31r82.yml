@@ -1,0 +1,135 @@
+name: mm
+vars:
+    sleep: 10 # 1
+mark:
+    # - skip
+    - comment:
+        #
+
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+    - parametrize: # i1 过程选择
+        - i1, is_muti_thread
+        - [
+            [i11, 0],
+            # [i12, 1],
+        ]
+
+    - parametrize: # i2 发布
+        - i2, topic_p 
+        - [
+            [i21, CONFIG,       ],
+        ]
+    - parametrize: # i3 过程裁剪或选择（是否发布，发布哪个）
+        - i3, p_config_broadcast_rate, p_config_filter_mask, p_connect
+        - [
+            [i32, 0, 1, 0],
+        ]
+    - parametrize: # i4 订阅
+        - i4, topic_s
+        - [
+            [i401, BS/BROADCAST             ],
+        ]
+
+    - parametrize: # i5 消息循环
+        - i5, timeout, stop_on_message
+        - [
+            [i51, 1,   1],
+            # [i52, 60,  1],
+            # [i53, 120, 1],
+            # [i54, 1000, 1],
+        ]
+
+    - parametrize: # bs
+        - bs_mac, filter
+        - [
+            ["${BS.3.N}", "${BS.3.Y}"],
+        ]
+    - parametrize: # boradcast_rate
+        - broadcast_rate
+        - [0,]
+    - parametrize: # i6 filter_mask
+        - i6, filter_mask
+        - [
+            [i61, ["4851"]],
+            [i62, ["4852"]],
+            [i63, ["4851", "4852", "2724", "5a59", "c4d1"]],
+
+            [i64, ["000000000000"]],
+
+            [i65, [""]],
+            [i65, ["4"]],
+            [i65, ["48"]],
+            [i65, ["485"]],
+            [i65, ["48511"]],
+            [i66, ["4851", "4852", "2724", "5a59", "c4d1", "2e2f", "e456", "6393"]],
+        ]
+steps:
+    - mqtt::start:
+
+    # 发布（如果放在订阅后,即使sleep,也等不到publish起作用）
+    - mqtt::publish: # CONFIG broadcast_rate
+        topic: "MP/${bs_mac}/${topic_p}"
+        payload:
+            {
+                "bs_mac": "${bs_mac}", 
+                "broadcast_rate": "${broadcast_rate}"
+            }
+        run: ${p_config_broadcast_rate}
+    - mqtt::publish: # CONFIG filter_mask
+        topic: "MP/${bs_mac}/${topic_p}"
+        payload:
+            {
+                "bs_mac": "${bs_mac}", 
+                "filter_mask": "${filter_mask}"
+            }
+        run: ${p_config_filter_mask}
+    - mqtt::publish: # CONNECT
+        topic: "MP/${bs_mac}/${topic_p}"
+        payload:
+            {
+                "bs_mac": "4851ab050016",
+                "device": [
+                    {
+                        "mac": "d7d800900100",
+                        "uuid_type": "02",
+                        "factory_uuid": "b75c49d204a34071a0b5358500008307",
+                        "notifications": [
+                            {
+                                "service_uuid": "0100",
+                                "notify_uuid": "0300"
+                            }
+                        ]
+                    }
+                ]
+            }
+        run: ${p_connect}
+    - common::sleep: # 等生效
+        seconds: ${sleep}
+
+    - mqtt::subscribe: # 订阅
+        topic: ${topic_s}
+        #
+    - mqtt::userdata_set:
+        filter: '"bsmac":"${filter}"'
+
+    - mqtt::message_loop: # 单线程方案
+        timeout: ${timeout}
+        stop_on_message: ${stop_on_message}
+        skip: ${is_muti_thread}
+        #
+    - mqtt::stop:
+        skip: ${is_muti_thread}
+    
+    - thread::start: # 多线程方案
+        target: mqtt::message_loop
+        timeout: ${timeout}
+        stop_on_message: ${stop_on_message}
+        run: ${is_muti_thread}
+    - thread::join:
+        run: ${is_muti_thread}
+
+    - lst::first:
+        debug: true

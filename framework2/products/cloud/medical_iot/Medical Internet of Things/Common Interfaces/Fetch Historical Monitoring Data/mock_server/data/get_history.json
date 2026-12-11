@@ -1,0 +1,25 @@
+{
+  "msg": "操作成功",
+  "code": 200,
+  "data": [
+    {
+      "targetID": "hr",
+      "targetName": "心率",
+      "abnormal": 0,
+      "dataList": [
+        { "sn": "1111", "time": 1648582552000, "data": [76], "normal": 0 },
+        { "sn": "1111", "time": 1648582612000, "data": [77], "normal": 0 },
+        { "sn": "1111", "time": 1648582672000, "data": [78], "normal": 0 }
+      ]
+    },
+    {
+      "targetID": "spo2",
+      "targetName": "血氧",
+      "abnormal": 0,
+      "dataList": [
+        { "sn": "1111", "time": 1648582552000, "data": [98], "normal": 0 },
+        { "sn": "1111", "time": 1648582612000, "data": [97], "normal": 0 }
+      ]
+    }
+  ]
+}

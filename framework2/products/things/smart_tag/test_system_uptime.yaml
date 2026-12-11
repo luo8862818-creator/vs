@@ -1,0 +1,17 @@
+test_name: BLE system uptime test
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+    notify_uuid: '0000fff9-0000-1000-8000-00805f9b34fb'
+- ble::write:
+    data: '030109'
+    response: false
+- ble::notify:
+    timeout: 10
+    path: status
+    expected:
+      operator: eq
+      value: received
+- ble::disconnect: {}

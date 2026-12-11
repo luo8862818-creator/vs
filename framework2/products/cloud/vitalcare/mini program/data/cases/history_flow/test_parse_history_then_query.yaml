@@ -1,0 +1,121 @@
+name: history_flow_parse_then_query_all
+mark:
+- live
+steps:
+- request:
+    api: parse_history_data
+    auth: login
+    body_from_yaml: data/expected/history_cloth_flow.yaml
+    body_key: parse_request
+- response:
+    json:
+      success: true
+      message: 解析历史数据成功
+      code: 200
+- request:
+    api: history_temp_sweat_chart_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_points:
+    soft: true
+    expected_from_yaml:
+      path: data/expected/history_cloth_flow.yaml
+      key: points
+    mappings:
+      temp: temp
+      sweat: sweat
+    tolerance: 0.1
+- request:
+    api: history_exercise_amount
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_points:
+    soft: true
+    expected_from_yaml:
+      path: data/expected/history_cloth_flow.yaml
+      key: points
+    mappings:
+      step: step
+    tolerance: 0
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_alarm_points:
+    soft: true
+    expected_from_yaml:
+      path: data/expected/history_cloth_flow.yaml
+      key: points
+    mappings:
+      temp: tempAlarm
+      sweat: sweatAlarm
+      falldown: falldown
+- request:
+    api: history_stress_tired_chart_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_points:
+    soft: true
+    expected_from_yaml:
+      path: data/expected/history_cloth_flow.yaml
+      key: points
+    mappings:
+      stress: stress
+      tired: tiredness
+    tolerance: 0
+- request:
+    api: sleep_history
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-09-12'
+      dateEnd: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_sleep_history_points:
+    soft: true
+    expected_from_yaml:
+      path: data/expected/history_cloth_flow.yaml
+      key: sleep
+    field_mappings:
+      turns: turns
+      bodyMove: bodyMove
+      awake: awake
+- assert_collected_failures:
+    api_name: history_flow
+- save_output: {}

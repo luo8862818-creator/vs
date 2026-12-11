@@ -1,0 +1,98 @@
+name: family_user_qrcode_100x100_success
+mark:
+- live
+steps:
+- request:
+    api: family_user_qrcode
+    auth: login
+    body:
+      userId: '$self_user_id'
+      height: '100'
+      width: '100'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_qrcode_path: {}
+- save_output: {}
+---
+name: family_user_qrcode_200x300_success
+mark:
+- live
+steps:
+- request:
+    api: family_user_qrcode
+    auth: login
+    body:
+      userId: '$self_user_id'
+      height: '200'
+      width: '300'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_qrcode_path: {}
+- save_output: {}
+---
+name: family_user_qrcode_missing_size
+mark:
+- live
+steps:
+- request:
+    api: family_user_qrcode
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: false
+    message_contains: 二维码高度必须在1-1000之间
+- save_output: {}
+---
+name: family_user_qrcode_invalid_size
+mark:
+- live
+steps:
+- request:
+    api: family_user_qrcode
+    auth: login
+    body:
+      userId: '1982092998651244545'
+      height: '0'
+      width: '-50'
+- response:
+    json:
+      success: false
+    message_contains: 二维码高度必须在1-1000之间
+- save_output: {}
+---
+name: family_user_qrcode_empty_user_id
+mark:
+- live
+steps:
+- request:
+    api: family_user_qrcode
+    auth: login
+    body:
+      userId: ''
+      height: '0'
+      width: '-50'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: family_user_qrcode_no_token
+mark:
+- live
+steps:
+- request:
+    api: family_user_qrcode
+    body:
+      userId: '$self_user_id'
+      height: '100'
+      width: '100'
+- response:
+    json:
+      success: false
+- save_output: {}

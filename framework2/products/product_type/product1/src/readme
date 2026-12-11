@@ -1,0 +1,5 @@
+# 框架适配层（或称framework adapter层）（已废弃）
+    # 在common和sanmu基础上，统一step入参出参框架
+
+# 业务逻辑层（或称src层）
+    # '框架适配层'往下的py实现

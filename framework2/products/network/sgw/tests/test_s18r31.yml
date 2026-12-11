@@ -1,0 +1,51 @@
+name: mm
+mark:
+    - full_auto
+    # - parametrize: # 调试用
+        # - push, pull, env_setup_s, svr_init
+        # - [[{'run': 1}, {'run': 0}, {'run': 0}, {'run': 0}]]
+        # - True
+    - parametrize:
+        - i, broadcast_rate, o, e, mark
+        - [
+            [i1, 0,  eq, 1, 0],
+            [i2, 20, gt, 1, random], # ×:1
+        ]
+steps:
+    # 先网关上线（VGC）
+        # 上电
+
+    - mqtt::start:
+        filter: .*
+        #
+    - mqtt::publish:
+        topic: MP/CONFIG
+        payload: {"bs_mac": "${JIN.MAC.N}", "broadcast_rate": '${broadcast_rate}'}
+        interval: 0 
+        timeout: 0
+        #
+    - common::sleep:
+        seconds: 10
+    - mqtt::subscribe:
+        topic: BS/BROADCAST
+        #
+    - mqtt::userdata_set:
+    - mqtt::message_loop:
+        timeout: 5 * 1
+        stop_on_message: true
+        #
+    - mqtt::stop:
+
+    - dcts::filter:
+        key: bsmac
+        value: ${JIN.MAC.Y}
+    - lst::first:
+        debug: true
+    - dct::get:
+        path: device
+    - data::count_key:
+        key: mac
+        expected:
+            operator: ${o}
+            value: ${e}
+    

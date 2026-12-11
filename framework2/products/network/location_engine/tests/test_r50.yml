@@ -1,0 +1,99 @@
+name: c1 validate param
+mark:
+    - usefixtures:
+        - ini_init_m
+    - parametrize:
+        - i, kalman_filter, e, mark
+        - [
+            [i1, k0, 1, bound],
+            [i2, k1, 0, random],
+            [i3, k2, 0, random],
+            [i4, k3, 1, bound],
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: POST
+        key: KALMAN_FILTER
+        value: ${kalman_filter}
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh:
+        step: location_engine.src.log::log.filter
+        debug: true
+    - dct::get:
+        path: 'output'
+        debug: true
+    - data::type_to:
+        type: has_err
+        expected:
+            value: ${e}
+        debug: true
+---
+name: c2
+mark:
+    - challenging
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: DEFAULT_BEACON_HEIGHT
+        value: 0.14 # 地面0.14 桌面0.9 
+
+    # 配基站
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.ANY.MAC}'}
+    - common::ssh: # BEACON
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.ANY.MAC}
+        field: beaconMAC
+        value: ${BEACON.1.Y}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.ANY.MAC}
+        field: X
+        value: ${BS.ANY.X}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.ANY.MAC}
+        field: Y
+        value: ${BS.ANY.Y}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.ANY.MAC}
+        field: Z
+        value: ${BS.ANY.Z}
+
+    # 生成模拟日志文件
+        # 预设轨迹
+        # 删除原有
+        # 移动
+        # mv 2~.log 2~.logb
+        # 拉拽下载至目标文件夹
+        # 改名 x.log
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: log
+        key: DEFAULT_FLEVEL
+        value: DEBUG
+
+    # - common::ssh:
+        # step: location_engine.src.ini::set
+        # section: POST
+        # key: KALMAN_FILTER
+        # value: k1
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    # 模拟
+        # (any) PS C:\Users\wuchengping\repo\att\vs\product\location_engine\util> 
+            # python .\AnaLoggerFile.py "D:\wucp\000 工具库\2026-01-26.0001.lbse.log" 192.168.4.132
+
+    # assert

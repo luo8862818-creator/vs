@@ -1,0 +1,191 @@
+name: history_hr_resp_day_success
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_series:
+    series_fields:
+    - hrList
+    - respList
+    - highBpRIndexList
+    item_fields:
+    - dateTime
+    - value
+    - max
+    - min
+    min_length: 1
+- save_output: {}
+---
+name: history_hr_resp_week_success
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: week
+      dateStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_series:
+    series_fields:
+    - hrList
+    - respList
+    - highBpRIndexList
+    item_fields:
+    - dateTime
+    - value
+    - max
+    - min
+    min_length: 1
+- save_output: {}
+---
+name: history_hr_resp_month_success
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: month
+      dateStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_history_series:
+    series_fields:
+    - hrList
+    - respList
+    - highBpRIndexList
+    item_fields:
+    - dateTime
+    - value
+    - max
+    - min
+    min_length: 1
+- save_output: {}
+---
+name: history_hr_resp_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    auth: login
+    query:
+      duration: day
+      dateStart: '2026-06-01'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: history_hr_resp_missing_duration
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    auth: login
+    query:
+      userId: $self_user_id
+      dateStart: '2026-06-01'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: history_hr_resp_missing_date_start
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: day
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: history_hr_resp_invalid_duration
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: abc
+      dateStart: '2026-06-01'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: history_hr_resp_invalid_date_start
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '20260601'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: history_hr_resp_no_token
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-06-01'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: history_hr_resp_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: history_hr_resp
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-06-01'
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

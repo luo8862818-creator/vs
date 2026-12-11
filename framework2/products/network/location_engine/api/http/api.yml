@@ -1,0 +1,13 @@
+doc:
+    - https://kdocs.cn/l/ct0YDSjSOlB3 《if_of_northbound》
+api: 
+    - http://url:HTTP_PORT/
+    - http://url:HTTP_PORT/maps/[mapID]
+    - http://url:HTTP_PORT/maps/image/[mapID]
+    - http://url:HTTP_PORT/maps/geojson/[mapID]
+    - http://url:HTTP_PORT/locators
+    - http://url:HTTP_PORT/locators/[mac]
+    - http://url:HTTP_PORT/beacons
+    - http://url:HTTP_PORT/beacons/[mac]
+    - http://url:HTTP_PORT/statistics
+    - http://url:5002

@@ -1,0 +1,209 @@
+# https://devops.aliyun.com/projex/req/VRGH-5# 《基站绑定定位标签》
+
+name: p # https://devops.aliyun.com/testhub/case/RFQE-647# 《基站绑定标签》
+mark:
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 0, 'debug': 0}]]
+        - True
+    - parametrize:
+        -   set,   clr, add, mod,   start, beacon1
+        - [[0,     0,   0,   1,     1,     1]]
+
+    - parametrize:
+        # bind 是否绑
+        # all 是否都能定位
+        - i, bind, all
+        - [
+            [i1, [], 1],
+            [i2, ['${BEACON.1.Y}'], 0],
+            [i3, ['${BEACON.1.Y}', '${BEACON.2.Y}'], 1],
+        ]
+steps:
+    - common::ssh: # sets
+        step: proc::run
+        name: ini_sets
+        cfg: {
+                "SYSTEM": {
+                    "HTTP_PORT": 8225,
+                    "LOCATION_PORT": 5005
+                },
+                "SERVER": {
+                    "LISTEN_PORT": 5005
+                },
+                "VSLE_API": {
+                    "PORT": 8225
+                }
+                # FILTER_TAG
+            }
+        run: ${set}
+
+    - common::ssh: # clr
+        step: proc::run
+        name: csv_clr
+        run: ${clr}
+    - common::ssh: # add
+        step: proc::run
+        name: csv_add
+        bs: 
+            - ",map1,${BS.L.MAC.Y},6.9,1.7,3.0,0,0,,"
+        run: ${add}
+    - common::ssh: # mods
+        step: location_engine.src.csv::mods
+        cfg: {
+                "${BS.L.MAC.Y}": {
+                    "X": 27.13,
+                    "Y": 5.44,
+                    "Z": 0.86,
+                    "beaconMAC": "${bind}"
+                }
+            }
+        run: ${mod}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+        run: ${start}
+
+    - http::gets_pre: # beacon1
+        url: ${url_beacon1()}
+        run: ${beacon1}
+    - http::gets_pre: # beacon2
+        url: ${url_beacon2()}
+        run: ${all}
+---
+name: c3c4 #!!! 前置：基站状态及配置(锁定引擎)
+mark:
+    - parametrize:
+        - i, bind
+        - [
+            [i1, 1], # 2map bind0
+            [i2, 0], # 2map bind1
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: FILTER_TAG
+        value: ''
+
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    # map1
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.L.MAC.Y}'}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.L.MAC.Y}
+        field: 'beaconMAC'
+        value: ${BEACON.1.Y}
+        skip: ${bind}
+    # map2
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.R.MAC.Y}'}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.R.MAC.Y}
+        field: 'MAP'
+        value: 'map2' 
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+    - http::gets_pre: 
+        url: ${url_beacon2()}
+---
+name: c51c52
+mark:
+    - parametrize:
+        - i, valid_un, access
+        - [
+            [i1, '${BEACON.2.Y}', 0], # 2map bind2 valid2
+            [i2, '${BEACON.INVALID}', 1], # 2map bind2 valid1
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: FILTER_TAG
+        value: ''
+
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    # map1
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.L.MAC.Y}'}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.L.MAC.Y}
+        field: 'beaconMAC'
+        value: ${BEACON.1.Y} 
+
+    # map2
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.R.MAC.Y}'}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.R.MAC.Y}
+        field: 'MAP'
+        value: 'map2' 
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.R.MAC.Y}
+        field: 'beaconMAC'
+        value:  ${valid_un}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+    - http::gets_pre: 
+        url: ${url_beacon2()}
+        skip: ${access}
+---
+name: c6_2floor
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: FILTER_TAG
+        value: ''
+
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    # map1的标签
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.L.MAC.Y}'}
+    - common::ssh: # 绑定标签
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.L.MAC.Y}
+        field: 'beaconMAC'
+        value: ${BEACON.1.Y} 
+
+    # map2的基站
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.R.MAC.Y}'}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.R.MAC.Y}
+        field: 'MAP'
+        value: 'map2' 
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - common::sleep:
+        seconds: 10
+
+    # 检查：map1的标签是否显示在map2上

@@ -1,0 +1,12 @@
+name: case1
+steps:
+    # 仅名step（无需前缀）
+    - some:
+        expected:
+            operator: eq
+            value: [{'some': 'some'}]
+        debug: true
+        run: 1
+    - fail:
+        debug: true
+        run: 1

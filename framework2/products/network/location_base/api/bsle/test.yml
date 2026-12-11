@@ -1,0 +1,35 @@
+# name: stop_simulator # 第一个用例，也是test_setup的一种方式
+# mark:
+    # - lb_bsle:
+# steps:
+    # - u::manual:
+    #   prompt: "maybe you need to stop simulator first"
+
+# ---
+name: lb_bsle # Each test case has a name
+mark:   # Each test case has a mark
+  - lb_bsle:
+  - parametrize:      # mark parameterized means this test case is parameterized
+      - xs       # parameters is a list of parameters
+      # - [1.0,1.5,2.1]  # parameters is a list of parameters
+      - [1.0]  # parameters is a list of parameters
+
+steps:                 # Each test case has multiple steps
+  # - simulatebs:           # steps 1: Simulate BS  (send IQs)
+  #     # bs_mac: '4851ab040031'  # bs_mac is the BS's MAC address
+  #     bs_mac: '4851ab050016'  # bs_mac is the BS's MAC address
+  #     tag_mac: '48510000386D'  # tag_mac is the tag's MAC address
+  #     x: ${xs}               # x, y, z are the tag's position in 3D space 
+  #     y: 3.0               # x, y, z are the tag's position in 3D space
+  #     z: 0.7               # x, y, z are the tag's position in 3D space
+  #     bs_height: 2.5       # bs_height is the BS's height
+
+  - simulatebs_batch:           # 使用批量发送函数
+      bs_mac: '4851ab050016'
+      tag_mac: '485100000001'
+      x: ${xs}
+      y: 3.0
+      z: 0.7
+      bs_height: 2.5
+      repeat_num: 1       # 设置很大的重复次数
+      batch_size: 1000          # 每1000个包显示一次进度

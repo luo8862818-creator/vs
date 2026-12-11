@@ -1,0 +1,189 @@
+name: sleep_history_by_duration_week_success
+mark:
+- live
+steps:
+- request:
+    api: sleep_history_by_duration
+    auth: login
+    query:
+      userId: '$self_user_id'
+      duration: week
+- response:
+    json:
+      success: true
+      code: 200
+- assert_sleep_history:
+    fields:
+    - userId
+    - score
+    - sleepDuration
+    - awake
+    - turns
+    - awakeDuration
+    - remDuration
+    - lightDuration
+    - deepDuration
+    lists:
+    - name: scoreList
+      min_length: 1
+      fields:
+      - dateTime
+      - value
+    - name: sleepList
+      min_length: 1
+      fields:
+      - dateTime
+      - value
+- save_output: {}
+---
+name: sleep_history_by_duration_month_success
+mark:
+- live
+steps:
+- request:
+    api: sleep_history_by_duration
+    auth: login
+    query:
+      userId: '$self_user_id'
+      duration: month
+- response:
+    json:
+      success: true
+      code: 200
+- assert_sleep_history:
+    fields:
+    - userId
+    - score
+    - sleepDuration
+    - awake
+    - turns
+    - awakeDuration
+    - remDuration
+    - lightDuration
+    - deepDuration
+    lists:
+    - name: scoreList
+      min_length: 1
+      fields:
+      - dateTime
+      - value
+    - name: sleepList
+      min_length: 1
+      fields:
+      - dateTime
+      - value
+- save_output: {}
+---
+name: sleep_history_by_duration_year_success
+mark:
+- live
+steps:
+- request:
+    api: sleep_history_by_duration
+    auth: login
+    query:
+      userId: '$self_user_id'
+      duration: year
+- response:
+    json:
+      success: true
+      code: 200
+- assert_sleep_history:
+    fields:
+    - userId
+    - score
+    - sleepDuration
+    - awake
+    - turns
+    - awakeDuration
+    - remDuration
+    - lightDuration
+    - deepDuration
+    lists:
+    - name: scoreList
+      min_length: 1
+      fields:
+      - dateTime
+      - value
+    - name: sleepList
+      min_length: 1
+      fields:
+      - dateTime
+      - value
+- save_output: {}
+---
+name: sleep_history_by_duration_day_invalid
+mark:
+- live
+steps:
+- request:
+    api: sleep_history_by_duration
+    auth: login
+    query:
+      userId: '$self_user_id'
+      duration: day
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: sleep_history_by_duration_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: sleep_history_by_duration
+    auth: login
+    query:
+      duration: week
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: sleep_history_by_duration_invalid_duration
+mark:
+- live
+steps:
+- request:
+    api: sleep_history_by_duration
+    auth: login
+    query:
+      userId: '$self_user_id'
+      duration: abc
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: sleep_history_by_duration_no_token
+mark:
+- live
+steps:
+- request:
+    api: sleep_history_by_duration
+    query:
+      userId: '$self_user_id'
+      duration: week
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: sleep_history_by_duration_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: sleep_history_by_duration
+    query:
+      userId: '$self_user_id'
+      duration: week
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

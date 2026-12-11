@@ -1,0 +1,31 @@
+name: get_user_info_success
+mark:
+- live
+steps:
+- request:
+    api: get_user_info
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- save_output: {}
+---
+name: get_user_info_empty_user_id
+mark:
+- live
+steps:
+- request:
+    api: get_user_info
+    auth: login
+    body:
+      userId: ''
+- response:
+    json:
+      success: false
+      code: 500
+      result: null
+    message_contains: 操作失败，用户信息不存在
+- save_output: {}

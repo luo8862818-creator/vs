@@ -1,0 +1,21 @@
+# AGLW-7 状态统计
+- name: "AGLW-7-01 状态统计返回时段列表且按 st 升序"
+  steps:
+    - get_status_statistic: {username: "yw7_stat1"}
+    - assert_status_sorted: {}
+    - assert_len: {field: "items", value: 0}
+
+- name: "AGLW-7-02 初始化后状态统计不报错"
+  steps:
+    - get_status_statistic: {username: "yw7_stat2"}
+    - assert_field: {field: "items", op: "len_eq", value: 0}
+
+- name: "AGLW-7-03 状态统计完整流程: init→add_cache→get_status_info"
+  steps:
+    - init_status_statistic: {username: "yw7_stat3"}
+    - add_cache_status: {username: "yw7_stat3", ts_s: 1700000000, ts_e: 1700000060, stage: 0}
+    - assert_ok: {}
+    - add_cache_status: {username: "yw7_stat3", ts_s: 1700000060, ts_e: 1700000120, stage: 1}
+    - assert_ok: {}
+    - get_status_info: {username: "yw7_stat3"}
+    - assert_status_sorted: {}

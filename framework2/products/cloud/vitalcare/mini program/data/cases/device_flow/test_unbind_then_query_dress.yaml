@@ -1,0 +1,30 @@
+name: unbind_then_query_dress_not_contains_mac
+mark:
+- live
+steps:
+- request:
+    api: unbind_dress
+    auth: login
+    body:
+      userId: '$self_user_id'
+      mac:
+      - 485200d00000
+- response:
+    json:
+      success: true
+      message: 解绑成功
+      code: 200
+      result: 解绑成功
+- request:
+    api: dress
+    auth: login
+    query:
+      id: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_dress_list:
+    mac: 485200d00000
+    contains: false
+- save_output: {}

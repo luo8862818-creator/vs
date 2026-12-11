@@ -1,0 +1,31 @@
+name: bind_then_query_dress_contains_mac
+mark:
+- live
+steps:
+- request:
+    api: bind_dress
+    auth: login
+    body:
+      mac:
+      - 485200d00000
+      userId: '$self_user_id'
+      name: 衣服
+      idx: 10
+      lang: CN
+- response:
+    json:
+      success: true
+      code: 200
+- request:
+    api: dress
+    auth: login
+    query:
+      id: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_dress_list:
+    mac: 485200d00000
+    contains: true
+- save_output: {}

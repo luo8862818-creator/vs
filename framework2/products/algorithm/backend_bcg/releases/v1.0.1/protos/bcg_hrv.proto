@@ -1,0 +1,195 @@
+syntax = "proto3";
+
+package bcg.hrv;
+
+// BCG 心率 / HRV 算法服务（供后台系统调用）
+service BcgHrv {
+  // 整段分析：一段波形（建议 >= 30 s）换一次完整指标
+  rpc AnalyzeSegment (SegmentRequest) returns (HrvReply);
+
+  // 设定 / 重置某 user_id 的采样率，并重建其实时分析器；改率时重新调用即可。
+  rpc SetFs (SetFsRequest) returns (SetReply);
+
+  // 推一段实时波形（块长任意），服务端按 user_id 累积到该用户的分析器；
+  // 采样率由 SetFs 设定，此处不再传。
+  rpc PushWave (PushWaveRequest) returns (SetReply);
+
+  // 取该 user_id 最新的心率 / HRV 结果（与 HrvReply 同构，见第 3 节）。
+  rpc GetHrvResult (UserRequest) returns (HrvReply);
+
+  // 写入：按 user_id 上报心率 / 呼吸 / 状态（各自 int），同一 id 后写覆盖先写。
+  rpc SetMetrics (MetricsRequest) returns (SetReply);
+
+  // 读取：返回该 user_id 最新一次写入的呼吸；无数据时 ok=false。
+  rpc GetRespiration (UserRequest) returns (IntReply);
+
+  // 读取：返回该 user_id 最新一次写入的状态；无数据时 ok=false。
+  rpc GetState (UserRequest) returns (IntReply);
+
+  // 读取：返回该 user_id 最新一次收到的收缩压 SBP（mmHg，来自 PushRawData
+  // 原始报文 TYPE=0x06 算法结果包中的收缩压字段）；从未收到有效值时 ok=false。
+  rpc GetHypertension (UserRequest) returns (IntReply);
+
+  // 推设备上报的原始报文（hex 字符串，协议 V1.0.3 第 3.5.1 节，可含多个
+  // 拼接的数据包）：服务端解析出 BCG 心率波形（TYPE=0x01）、呼吸波形
+  // （TYPE=0x04）、设备端算法结果（TYPE=0x06，心率/呼吸/信号质量）等；
+  // 心率波形按 user_id 喂入该用户的实时分析器（采样率由 SetFs 设定，
+  // 设备默认 64 Hz），返回解析结果与最新心率 / HRV。
+  rpc PushRawData (RawDataRequest) returns (RawDataReply);
+
+  // 查询服务版本号（算法核心 + 接口协议）
+  rpc GetVersion (VersionRequest) returns (VersionReply);
+
+  // 设定**全局**算法门控参数（只含纯策略参数，不含标定值）。
+  // 未赋值的 optional 字段表示本次不改该项；返回实际生效值见 GetParams。
+  // 立即生效：motion_frac_thr / consist_gate / ok_mark_max_frac / use_dense_span
+  // 下次 SetFs 生效：window_s / update_s / window_5m_s / update_5m_s
+  rpc SetParams (ParamsRequest) returns (SetReply);
+
+  // 查询当前全局算法门控参数（请求参数忽略）
+  rpc GetParams (ParamsRequest) returns (ParamsReply);
+}
+
+message SegmentRequest {
+  repeated float samples = 1;  // BCG 波形，原始量纲，无需标定
+  double fs = 2;               // 采样率 Hz，支持非整数（如 64.6）
+  bool with_freq = 3;          // 是否算频域（RR 覆盖 >= 60 s 才有意义）
+}
+
+message SetFsRequest {
+  string user_id = 1;  // 用户 / 设备标识
+  double fs = 2;       // 采样率 Hz，支持非整数（如 64.6）
+}
+
+message PushWaveRequest {
+  string user_id = 1;          // 用户 / 设备标识
+  repeated float samples = 2;  // 波形片段，块长任意
+}
+
+// 所有数值字段仅在 ok == true 时有效；不可信原因见 message。
+message HrvReply {
+  bool ok = 1;             // 结果是否可信（RR 清洗标记比例 <= 30%）
+  string message = 2;      // 状态 / 不可信原因
+  double hr_bpm = 3;       // 实时心率
+  double mean_rr_ms = 4;   // 平均 NN 间期
+  double sdnn_ms = 5;      // SDNN
+  double rmssd_ms = 6;     // RMSSD
+  double pnn50_pct = 7;    // pNN50 (%)
+  double cvnn_pct = 8;     // CVNN (%)
+  int32 n_beats = 9;       // 检出拍数
+  double valid_ratio = 10; // RR 清洗未被标记比例（1 = 完全干净）
+  double detect_q = 11;    // 逐拍检测平均模板相关（0~1）
+  FreqBand freq = 12;      // 未计算时缺省（HasField("freq") 判断）
+  double t_end = 13;       // 本结果覆盖的波形末端时刻（秒，自流首样本起算）
+
+  // ---- 独立心率口径（hr_config plan B：90 s 窗周期估计 + 体动门控）----
+  // 与逐拍检测无关，拍漏检场景下比 hr_bpm 稳；首值需约 90 s 数据。
+  // 约定：hr_est_bpm 为默认展示口径（预热期回退 hr_bpm）；
+  //       两者差 > 5 bpm 建议视为质量告警。
+  double hr_est_bpm = 14;  // 独立口径心率；体动门控期保持上一有效值
+  bool hr_est_valid = 15;  // 是否已有可用独立口径心率（数据满 90 s 且出过值）
+  bool hr_est_gated = 16;  // 最近独立口径窗是否被体动门控（true 时为保持值）
+
+  // ---- 5 min 结算窗（长窗 HRV，用于报告 / 归档，非实时展示）----
+  // 结构同本消息，数据满 300 s 才出现；HasField("hrv_5m") 为 false 表示尚未生成。
+  // 该窗的 hr_bpm / sdnn_ms / rmssd_ms / pnn50_pct 精度优于 65 s 实时窗
+  // （实测 SDNN MAE -16%、RMSSD -10%、pNN50 -30%），但延迟 300 s，不可用于实时曲线。
+  // 该窗不算独立心率口径（hr_est_* 恒为默认值），也不含 freq。
+  HrvReply hrv_5m = 17;
+}
+
+message FreqBand {
+  double lf = 1;      // LF 功率 (0.04–0.15 Hz)
+  double hf = 2;      // HF 功率 (0.15–0.40 Hz)
+  double lf_hf = 3;   // LF/HF
+  double lf_nu = 4;   // LF 归一化 (%)
+  double hf_nu = 5;   // HF 归一化 (%)
+}
+
+// ---- 用户上报的心率 / 呼吸 / 状态（与波形分析无关，纯存取）----
+message MetricsRequest {
+  string user_id = 1;  // 用户 / 设备标识（多用户各存一份，互不干扰）
+  int32 hr = 2;        // 心率
+  int32 resp = 3;      // 呼吸
+  int32 state = 4;     // 状态
+}
+
+message SetReply {
+  bool ok = 1;         // 是否写入成功
+  string message = 2;  // 状态说明
+}
+
+message UserRequest {
+  string user_id = 1;  // 用户 / 设备标识
+}
+
+message IntReply {
+  bool ok = 1;         // false = 无数据（该 user_id 从未写入）
+  string message = 2;  // 状态说明
+  int32 value = 3;     // 最新写入的值；ok=false 时无意义
+}
+
+// ---- 设备原始报文推送（协议 V1.0.3 第 3.5.1 节）----
+message RawDataRequest {
+  string user_id = 1;  // 用户 / 设备标识
+  string data = 2;     // 原始报文 hex 字符串（可含多个拼接的数据包，允许空格 / 换行）
+}
+
+// 单个解析出的数据包；wave / has_algo 字段按包类型有效。
+message ParsedPacket {
+  int32 type = 1;          // 包类型（0x01 心率波形 / 0x04 呼吸波形 / 0x06 算法结果…）
+  int32 seq = 2;           // 包序号（无序号字段的包为 -1）
+  repeated float wave = 3; // 波形数据点（TYPE 0x01 / 0x04 / 0x05；两字节大端无符号 / 点）
+
+  // ---- TYPE=0x06 设备端算法结果（has_algo=true 时有效）----
+  bool has_algo = 4;
+  int32 bed_state = 5;       // 在位状态
+  int32 signal_quality = 6;  // 心率波形信号质量 0-100（>=55 视为良好）
+  int32 dev_hr = 7;          // 设备端心率 bpm（50-200）
+  int32 dev_resp = 8;        // 设备端呼吸（0-100）
+}
+
+message RawDataReply {
+  bool ok = 1;                       // 报文是否解析成功（且波形已喂入分析器）
+  string message = 2;                // 状态 / 错误原因
+  int32 n_packets = 3;               // 本次解析出的包数
+  repeated ParsedPacket packets = 4; // 逐包解析结果
+  int32 wave_points = 5;             // 本次喂入算法的心率波形点数（TYPE=0x01 合计）
+  HrvReply hrv = 6;                  // 喂入后该 user_id 最新心率 / HRV（同 GetHrvResult）
+}
+
+// ---- 版本号查询（无参数，返回当前服务版本）----
+message VersionRequest {
+}
+
+message VersionReply {
+  string version = 1;        // 服务版本号，如 "V1.0.0"
+  string build_time = 2;     // 构建时间（ISO 8601，如 "2026-10-23T10:00:00"）
+  string description = 3;    // 版本描述（如 "BCG HRV 算法服务 v1.0.0，含双窗 HRV"）
+}
+
+// ---- 全局算法门控参数（A 类：纯策略，不含标定值）----
+// 用 optional 是为了区分「未传」与「传 0 / false」：未赋值 = 本次不修改。
+message ParamsRequest {
+  optional double motion_frac_thr = 1;   // 体动门控弃权阈值（默认 0.10）；越大弃权越少
+  optional string consist_gate = 2;      // 输出层门控策略："acf"(默认) / "jump" / "off"
+  optional double ok_mark_max_frac = 3;  // ok 判定：RR 清洗标记比例上限（默认 0.30）
+  optional bool use_dense_span = 4;      // 是否启用有效区裁剪（默认 true）
+  optional double window_s = 5;          // 实时窗长秒（默认 65，下次 SetFs 生效）
+  optional double update_s = 6;          // 实时更新步长秒（默认 5，下次 SetFs 生效）
+  optional double window_5m_s = 7;       // 5 min 结算窗长秒（默认 300，下次 SetFs 生效）
+  optional double update_5m_s = 8;       // 5 min 结算步长秒（默认 60，下次 SetFs 生效）
+}
+
+message ParamsReply {
+  bool ok = 1;                 // 是否成功（GetParams 恒为 true）
+  string message = 2;          // 状态说明
+  double motion_frac_thr = 3;  // 当前生效值
+  string consist_gate = 4;
+  double ok_mark_max_frac = 5;
+  bool use_dense_span = 6;
+  double window_s = 7;
+  double update_s = 8;
+  double window_5m_s = 9;
+  double update_5m_s = 10;
+}

@@ -1,0 +1,75 @@
+name: module_sleep_info_success
+mark:
+- live
+steps:
+- request:
+    api: module_sleep_info
+    auth: login
+    body: {}
+- response:
+    json:
+      success: true
+      message: ''
+      code: 200
+- assert_sleep_info_modules:
+    types:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+- save_output: {}
+---
+name: module_sleep_info_extra_body_success
+mark:
+- live
+steps:
+- request:
+    api: module_sleep_info
+    auth: login
+    body:
+      type: 1
+- response:
+    json:
+      success: true
+      message: ''
+      code: 200
+- assert_sleep_info_modules:
+    types:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+- save_output: {}
+---
+name: module_sleep_info_no_token
+mark:
+- live
+steps:
+- request:
+    api: module_sleep_info
+    body: {}
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: module_sleep_info_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: module_sleep_info
+    body: {}
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

@@ -1,0 +1,160 @@
+# 蓝牙设备配置
+device:
+  # 原始MAC地址
+  original_mac_address: "D7:D8:00:C1:01:00"
+  # 目标MAC地址
+  target_mac_address: "D7:D8:00:68:86:00"
+  # 正常操作的服务和特征UUID
+  service_uuid: "07830001-8535-b5a0-7140-a304d2495cb7"
+  write_char_uuid: "07830002-8535-b5a0-7140-a304d2495cb7"
+  notify_char_uuid: "07830003-8535-b5a0-7140-a304d2495cb7"
+  # 复位操作的服务和特征UUID
+  reset_service_uuid: "00002760-08c2-11e1-9073-0e8ac72e1001"
+  reset_write_char_uuid: "00002760-08c2-11e1-9073-0e8ac72e0001"
+  reset_notify_char_uuid: "00002760-08c2-11e1-9073-0e8ac72e0002"
+
+# 指令配置
+commands:
+  # 温湿度相关指令
+  set_period_3s: "2001010101010003"  # 设置温湿度采集周期3秒
+  
+  # 心率/心电模式切换指令
+  switch_to_ecg_mode: "01ff"    # 切换到心电模式
+  switch_to_hr_mode: "0100"     # 切换到心率模式
+  
+  # MAC地址更改相关指令
+  change_mac_address: "000FD7D800688600"  # 修改MAC地址为D7:D8:00:68:86:00
+  restore_mac_address: "000FD7D800C10100" # 恢复MAC地址为D7:D8:00:C1:01:00
+  reset_device: "04000400000000"          # 复位指令
+  
+  # ECG采样率设置指令
+  ecg_sample_rate_commands:
+    128: "0801010170"      # 设置ECG采样率为128Hz
+    256: "0801010160"      # 设置ECG采样率为256Hz
+    512: "0801010150"      # 设置ECG采样率为512Hz
+
+  # 配置信息保存测试指令
+  config_save_tests:
+    # 心率/ECG采样率设置
+    hr_ecg_sample_rate:
+      command: "0801010160"      # 设置心率采样率为32Hz，ECG采样率为256Hz
+      description: "设置心率采样率为32Hz，ECG采样率为256Hz"
+      expected_values:
+        hr_sample_rate: 32       # 期望心率采样率
+        ecg_sample_rate: 256     # 期望ECG采样率
+    
+    # ECG增益设置
+    ecg_gain:
+      command: "04010101"        # 设置增益为1
+      description: "设置ECG增益为档位1"
+      expected_values:
+        gain: 1                  # 期望增益档位
+    
+    # 电量采集周期设置
+    battery_interval:
+      command: "4001010101010001012c"  # 设置电量采集周期为300秒
+      description: "设置电量采集周期为300秒"
+      expected_values:
+        battery_interval: 300    # 期望电量采集周期(秒)
+    
+    # 温湿度采集周期设置
+    temp_humidity_interval:
+      command_ref: "set_period_3s"     # 引用温湿度采集周期指令
+      description: "设置温湿度采集周期为3秒"
+      expected_values:
+        temp_humidity_interval: 3      # 期望温湿度采集周期(秒)
+
+# 数据格式配置
+data_formats:
+  # 温湿度数据格式 (0x03)
+  temperature_humidity:
+    data_type: 0x03
+    data_type_offset: 0
+    length_offset: 1
+    temp_offset: 2
+    humidity_offset: 4
+    battery_raw_offset: 5
+    battery_percent_offset: 6
+    total_bytes: 7
+    
+  # 心率数据格式 (0x01)
+  heart_rate:
+    data_type: 0x01
+    data_type_offset: 0
+    length_offset: 1
+    packet_seq_offset: 2
+    heart_rate_offset: 3
+    respiration_offset: 4
+    fit_degree_offset: 5
+    ecg_data_offset: 6
+    hr_total_bytes: 6     # 心率模式数据长度
+    ecg_total_bytes: 206  # 心电模式数据长度
+    
+  # 设备信息数据格式 (0xFF)
+  device_info:
+    data_type: 0xFF
+    data_type_offset: 0
+    length_offset: 1
+    device_model_offset: 2
+    mode_offset: 3
+    gain_offset: 4
+    hr_sample_rate_offset: 5      # 2字节
+    ecg_sample_rate_offset: 7     # 2字节
+    temp_humidity_interval_offset: 9  # 2字节
+    acc_sample_rate_offset: 11    # 2字节
+    battery_interval_offset: 13   # 2字节
+    hr_sampling_config_offset: 15 # 心率采样配置开始位置 (6字节)
+    total_bytes: 21
+
+# 测试配置
+test:
+  # ECG采样率测试配置
+  ecg_sample_rate_test:
+    collection_duration: 300      # 数据收集时长(秒)，5分钟
+    command_delay: 1             # 命令之间的延迟(秒)
+    reconnect_delay: 1           # 重新连接延迟(秒)
+    save_raw_data: true          # 是否保存原始数据
+    error_tolerance: 3           # 采样率误差容忍百分比(%)
+
+  # 模式切换测试配置
+  mode_switch:
+    test_duration: 30      # 每个模式的测试时长(秒)
+    delay_between_commands: 2  # 命令之间的延迟(秒)
+    hr_mode_test_time: 10  # 心率模式测试时间
+    ecg_mode_test_time: 20 # 心电模式测试时间
+    
+  # 温湿度测试配置
+  temperature_humidity:
+    duration: 60           # 测试时长(秒)
+    expected_interval: 3.0 # 期望的采集间隔(秒)
+    interval_tolerance: 0.5 # 间隔容忍度(秒)
+    
+  # 配置保存测试配置
+  config_save:
+    command_delay: 1       # 命令之间的延迟(秒)
+    listen_timeout: 5      # 侦听超时时间(秒)
+    reconnect_delay: 1     # 重新连接延迟(秒)
+    
+  # MAC地址更改测试配置
+  mac_address_change:
+    reset_wait_time: 10    # 复位后等待时间(秒)
+    reconnect_timeout: 30  # 重新连接超时时间(秒)
+    test_original_mac: true  # 是否测试原始MAC地址
+    test_target_mac: true   # 是否测试目标MAC地址
+    restore_after_test: true  # 测试完成后是否恢复原始MAC地址
+    final_test_original: true # 最终是否测试原始MAC地址
+
+  # 休眠功能测试配置
+  sleep_function:
+    broadcast_duration: 120      # 广播时长（秒），2分钟
+    wait_wakeup_time: 10         # 等待唤醒时间（秒）
+    min_ads_for_awake: 2         # 判定为唤醒的最小广告数
+    search_after_broadcast: 10   # 广播结束后搜索时间（秒）
+    sleep_tolerance: 5           # 休眠计时误差容忍度（秒）
+
+
+# 程序运行配置
+runtime:
+  timeout: 30.0          # 连接超时时间(秒)
+  log_level: "INFO"      # 日志级别
+  max_reconnect: 5       # 最大重连次数

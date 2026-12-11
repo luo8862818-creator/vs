@@ -1,0 +1,31 @@
+name: c1_stability
+mark:
+    - timing
+steps:
+    - common::ssh: # station
+        step: location_engine.src.csv::clr
+    - common::ssh:
+        step: location_engine.src.csv::add
+        # new_line: {'stationMAC': '${JIN.MAC.Y}'} # × 金桔替代网关没有定位功能
+        new_line: {'stationMAC': '${BS.L.MAC.Y}'}
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'FILTER_TAG'
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+        debug: true
+
+    # "定位"基本功能持续正常
+        # 周期性检查
+    - u::locate_cycle_check:
+        url: ${url_beacon1()}
+        # 期待返回时间戳（特例assert，直接在step中进行）
+
+        interval_cycle: 5 # 再检查
+        timeout: ${TEST.stabilityTestDuration.1}
+        debug: true

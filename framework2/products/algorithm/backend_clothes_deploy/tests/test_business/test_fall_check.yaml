@@ -1,0 +1,37 @@
+# AGLW-6 跌倒检测 / 趴睡检测
+- name: "AGLW-6-01 跌倒检测接口可调(未初始化返回[-5,0]之间)"
+  steps:
+    - fall_check: {username: "yw6_fall1", ts: "@+60000", status: 0}
+    - assert_range: {field: "value", min: -5, max: 0}
+
+- name: "AGLW-6-02 趴睡计数接口可调(未初始化返回[-5,0]之间)"
+  steps:
+    - prone_check: {username: "yw6_prone1"}
+    - assert_range: {field: "value", min: -5, max: 0}
+
+- name: "AGLW-6-03 睡醒事件接口可调(未初始化返回[-5,0]之间)"
+  steps:
+    - get_wake_up_event: {username: "yw6_wake1"}
+    - assert_range: {field: "value", min: -5, max: 0}
+
+- name: "AGLW-6-04 初始化后跌倒检测不报错"
+  steps:
+    - fall_check: {username: "yw6_fall2", ts: "@+60000", status: 0}
+    - assert_range: {field: "value", min: -5, max: 1}
+
+- name: "AGLW-6-05 跌倒检测完整流程: init_alg→fall_init→喂stage→fall_check→clear"
+  steps:
+    - init_alg: {username: "yw6_fall3"}
+    - fall_init: {username: "yw6_fall3"}
+    - fall_add_stage: {username: "yw6_fall3", ts: "@+60000", stage: 2}
+    - fall_check: {username: "yw6_fall3", ts: "@+60000", status: 0}
+    - assert_range: {field: "value", min: -5, max: 1}
+    - fall_clear: {username: "yw6_fall3"}
+
+- name: "AGLW-6-06 趴睡真实写入后计数递增"
+  steps:
+    - init_alg: {username: "yw6_prone2"}
+    - prone_add: {username: "yw6_prone2", ts: "@+60000", duration: 300}
+    - prone_add: {username: "yw6_prone2", ts: "@+120000", duration: 300}
+    - prone_check: {username: "yw6_prone2"}
+    - assert_not_negative: {}

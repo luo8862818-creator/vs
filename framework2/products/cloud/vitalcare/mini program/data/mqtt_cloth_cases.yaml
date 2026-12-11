@@ -1,0 +1,28 @@
+cases:
+  - name: "服装标签广播数据上报后查询最新首页数据-第1条"
+    message:
+      device: "$self_user_id"
+      mac: "48:52:00:00:00:ab"
+      rssi: "-75"
+      data: "5653020E000000abA657ADA0463C0A011903"
+    expect:
+      protocol_id: 2
+      mac_suffix: "000000ab"
+  - name: "服装标签广播数据上报后查询最新首页数据-第2条"
+    message:
+      device: "$self_user_id"
+      mac: "48:52:00:00:00:ab"
+      rssi: "-75"
+      data: "5653020E000000abA65AA8202D7A0A040B01"
+    expect:
+      protocol_id: 2
+      mac_suffix: "000000ab"
+  - name: "服装标签广播数据上报后查询最新首页数据-第3条"
+    message:
+      device: "$self_user_id"
+      mac: "48:52:00:00:00:ab"
+      rssi: "-75"
+      data: "5653020E000000abA652AFA04F880C002603"
+    expect:
+      protocol_id: 2
+      mac_suffix: "000000ab"

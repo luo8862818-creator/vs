@@ -1,0 +1,56 @@
+{
+  "msg": "操作成功",
+  "code": 200,
+  "data": [
+    {
+      "id": 3835,
+      "sn": "222",
+      "name": "333",
+      "roomId": "444",
+      "hr": 41,
+      "level": 1,
+      "warnReason": "[\"HR_LOW_LONG\"]",
+      "startTime": "1743609600000"
+    },
+    {
+      "id": 4419,
+      "sn": "saf",
+      "name": "陆游",
+      "roomId": "444",
+      "hr": 88,
+      "level": 2,
+      "warnReason": "[\"EMOTION_BAD\"]",
+      "startTime": "1744128000000"
+    },
+    {
+      "id": 4399,
+      "sn": "pcxb",
+      "name": "李清照",
+      "roomId": "333",
+      "hr": 88,
+      "level": 2,
+      "warnReason": "[\"HR_HIGH_NORMAL\"]",
+      "startTime": "1744300800000"
+    },
+    {
+      "id": 4331,
+      "sn": "vs110",
+      "name": "张三",
+      "roomId": "2109",
+      "hr": 108,
+      "level": 2,
+      "warnReason": "[\"HR_HIGH_LONG\"]",
+      "startTime": "1736870400000"
+    },
+    {
+      "id": 3972,
+      "sn": "623",
+      "name": "623",
+      "roomId": "623",
+      "hr": 125,
+      "level": 2,
+      "warnReason": "[\"HR_HIGH_LONG\"]",
+      "startTime": "1747065600000"
+    }
+  ]
+}

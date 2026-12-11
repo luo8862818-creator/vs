@@ -1,0 +1,87 @@
+name: family_update_nickname_remark_success_chinese
+mark:
+- live
+steps:
+- request:
+    api: family_update_nickname_remark
+    auth: login
+    body:
+      nicknameRemark: 小姜
+      userId: '$self_user_id'
+      targetId: '$friend_user_id'
+- response:
+    json:
+      success: true
+      message: 更新成功
+      code: 200
+- save_output: {}
+---
+name: family_update_nickname_remark_success_special_chars
+mark:
+- live
+steps:
+- request:
+    api: family_update_nickname_remark
+    auth: login
+    body:
+      nicknameRemark: d￥%%……&&
+      userId: '$self_user_id'
+      targetId: '$friend_user_id'
+- response:
+    json:
+      success: true
+      message: 更新成功
+      code: 200
+- save_output: {}
+---
+name: family_update_nickname_remark_empty_user_and_target
+mark:
+- live
+steps:
+- request:
+    api: family_update_nickname_remark
+    auth: login
+    body:
+      nicknameRemark: d￥%%……&&
+      userId: ''
+      targetId: ''
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: family_update_nickname_remark_self_target
+mark:
+- live
+steps:
+- request:
+    api: family_update_nickname_remark
+    auth: login
+    body:
+      nicknameRemark: ''
+      userId: '$self_user_id'
+      targetId: '$self_user_id'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: family_update_nickname_remark_empty_remark
+mark:
+- live
+steps:
+- request:
+    api: family_update_nickname_remark
+    auth: login
+    body:
+      nicknameRemark: ''
+      userId: '$self_user_id'
+      targetId: '$friend_user_id'
+- response:
+    json:
+      success: false
+      message: 请输入昵称备注
+      code: 500
+- save_output: {}

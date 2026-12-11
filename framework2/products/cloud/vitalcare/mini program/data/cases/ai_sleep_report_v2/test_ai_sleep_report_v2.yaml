@@ -1,0 +1,235 @@
+name: ai_sleep_report_v2_cn_success
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: '2026-06-05'
+      lang: CN
+      type: SP
+- response:
+    json:
+      success: true
+      code: 200
+- assert_timestamp_positive: {}
+- assert_report_url:
+    contains:
+    - duration=day
+    - type=SP
+    - date=
+- save_output: {}
+---
+name: ai_sleep_report_v2_en_success
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: '2026-06-05'
+      lang: EN
+      type: SP
+- response:
+    json:
+      success: true
+      code: 200
+- assert_timestamp_positive: {}
+- assert_report_url:
+    contains:
+    - lang=EN
+- save_output: {}
+---
+name: ai_sleep_report_v2_default_lang_success
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: '2026-06-05'
+      type: SP
+- response:
+    json:
+      success: true
+      code: 200
+- assert_timestamp_positive: {}
+- assert_report_url: {}
+- save_output: {}
+---
+name: ai_sleep_report_v2_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      date: '2026-06-05'
+      lang: CN
+      type: SP
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: ai_sleep_report_v2_bad_date_yyyymmdd
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: '20260605'
+      lang: CN
+      type: SP
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: ai_sleep_report_v2_bad_date_slash
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: 2026/06/05
+      lang: CN
+      type: SP
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: ai_sleep_report_v2_empty_date
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: ''
+      lang: CN
+      type: SP
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: ai_sleep_report_v2_missing_type
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: '2026-06-05'
+      lang: CN
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: ai_sleep_report_v2_empty_type
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: '2026-06-05'
+      lang: CN
+      type: ''
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: ai_sleep_report_v2_invalid_type
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: '2026-06-05'
+      lang: CN
+      type: ABC
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: ai_sleep_report_v2_future_date_success
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    auth: login
+    body:
+      userId: '$self_user_id'
+      date: '2030-01-01'
+      lang: CN
+      type: SP
+- response:
+    json:
+      success: true
+      code: 200
+- assert_timestamp_positive: {}
+- assert_report_url: {}
+- save_output: {}
+---
+name: ai_sleep_report_v2_no_token
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    body:
+      userId: '$self_user_id'
+      date: '2026-06-05'
+      lang: CN
+      type: SP
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: ai_sleep_report_v2_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: ai_sleep_report_v2
+    body:
+      userId: '$self_user_id'
+      date: '2026-06-05'
+      lang: CN
+      type: SP
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

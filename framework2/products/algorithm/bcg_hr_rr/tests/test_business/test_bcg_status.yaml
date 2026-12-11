@@ -1,0 +1,138 @@
+# -*- coding: utf-8 -*-
+# BCG心率活动状态业务测试用例（datas/switch 目录下所有在离位用例）
+# 状态枚举：0-未知(数据不足), 1-无人, 2-安静, 3-体动, 4-使用中未知
+
+---
+name: BCG心率活动状态测试 - 2026-10-15 16-02-07-在离位
+steps:
+  - get_bcg_hr_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 16-02-07-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"
+
+---
+name: BCG心率活动状态测试 - 2026-10-15 16-17-30-在离位
+steps:
+  - get_bcg_hr_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 16-17-30-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"
+
+---
+name: BCG心率活动状态测试 - 2026-10-15 16-33-33-在离位
+steps:
+  - get_bcg_hr_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 16-33-33-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"
+
+---
+name: BCG心率活动状态测试 - 2026-10-15 17-03-22-在离位
+steps:
+  - get_bcg_hr_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 17-03-22-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"
+
+---
+name: BCG心率活动状态测试 - 2026-10-15 17-14-37-在离位
+steps:
+  - get_bcg_hr_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 17-14-37-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"
+
+---
+name: BCG心率活动状态测试 - 2026-10-15 17-33-08-在离位
+steps:
+  - get_bcg_hr_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 17-33-08-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"
+
+---
+name: BCG心率活动状态测试 - 2026-10-15 17-38-32-在离位
+steps:
+  - get_bcg_hr_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 17-38-32-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"
+
+---
+name: BCG心率活动状态测试 - 2026-10-20-zl
+steps:
+  - get_bcg_hr_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-20-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"
+
+---
+name: BCG心率活动状态测试 - 2026-10-16-zl
+steps:
+  - get_bcg_hr_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-16-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"      
+
+---
+name: BCG心率活动状态测试 - 2026-10-15-zl
+steps:
+  - get_bcg_hr_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-15-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"       
+
+---
+name: BCG心率活动状态测试 - 2026-06-30-zl
+steps:
+  - get_bcg_hr_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-06-30-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"        
+
+---
+name: BCG心率活动状态测试 - 2026-06-26-zl
+steps:
+  - get_bcg_hr_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-06-26-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"         
+
+---
+name: BCG心率活动状态测试 - 2026-10-27-zl
+steps:
+  - get_bcg_hr_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-27-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"      
+
+---
+name: BCG心率活动状态测试 - 2026-10-28-zl
+steps:
+  - get_bcg_hr_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-28-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"       
+
+---
+name: BCG心率活动状态测试 - 2026-10-29-zl
+steps:
+  - get_bcg_hr_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-29-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "hr"       

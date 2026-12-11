@@ -1,0 +1,27 @@
+test_name: BLE broadcast interval test
+mark:
+- parametrize:
+    keys: cmd, name, expected_interval
+    vals:
+    - ['01020100', '1000ms', 1.0]
+    - ['01020101', '500ms', 0.5]
+    - ['01020102', '330ms', 0.33]
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+- ble::write:
+    data: ${cmd}
+- ble::disconnect: {}
+- ble::scan:
+    mac: '48:51:00:48:05:00'
+    duration: 120
+    collect: intervals
+    expected_interval: ${expected_interval}
+    allowed_multipliers: [1, 2, 3, 4, 5]
+    allowed_error: 0.15
+    path: validated
+    expected:
+      operator: eq
+      value: true

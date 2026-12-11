@@ -1,0 +1,10 @@
+# https://devops.aliyun.com/projex/req/NVAB-9# 《2.08 支持环境感知,透传环境温湿度数据》
+# p, topic_p, payload, topic_s, timeout
+-
+    [
+        p1,
+        '', 
+        {},
+        'VS/UPLINK/GE/ENVIRONMENT/DATA/${USB}',
+        60
+    ]

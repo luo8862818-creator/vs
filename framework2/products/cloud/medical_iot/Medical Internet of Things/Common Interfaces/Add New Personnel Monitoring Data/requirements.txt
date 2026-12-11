@@ -1,0 +1,6 @@
+Flask
+pytest
+pytest-allure-adaptor
+requests
+PyYAML
+allure-pytest

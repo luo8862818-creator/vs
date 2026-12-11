@@ -1,0 +1,85 @@
+# -*- coding: utf-8 -*-
+# 增益档位 set/get 往返契约
+# 1.1.4 setHrAlgGainAPI / 1.1.12 getHrAlgGainAPI（心率增益，合法范围1~8，默认4）
+# 1.1.5 setRespAlgGainAPI / 1.1.13 getRespAlgGainAPI（呼吸增益，合法范围1~8，默认8）
+# 对应旧版 test_gain.py
+
+---
+name: 默认心率增益为4
+steps:
+  - get_default_hr_gain:
+  - assert_eq: 4
+
+---
+name: 默认呼吸增益为8
+steps:
+  - get_default_resp_gain:
+  - assert_eq: 8
+
+---
+name: 心率增益设为最小档1，读回一致
+steps:
+  - set_and_get_hr_gain:
+      value: 1
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 1}
+
+---
+name: 心率增益设为最大档8，读回一致
+steps:
+  - set_and_get_hr_gain:
+      value: 8
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 8}
+
+---
+name: 心率增益非法值9被拒绝，读回保持基线4
+steps:
+  - set_and_get_hr_gain:
+      value: 9
+      baseline: 4
+  - assert_result_field: {field: set_ret, expected: -1}
+  - assert_result_field: {field: get_val, expected: 4}
+
+---
+name: 心率增益非法值0被拒绝，读回保持基线4
+steps:
+  - set_and_get_hr_gain:
+      value: 0
+      baseline: 4
+  - assert_result_field: {field: set_ret, expected: -1}
+  - assert_result_field: {field: get_val, expected: 4}
+
+---
+name: 呼吸增益设为最小档1，读回一致
+steps:
+  - set_and_get_resp_gain:
+      value: 1
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 1}
+
+---
+name: 呼吸增益设为最大档8，读回一致
+steps:
+  - set_and_get_resp_gain:
+      value: 8
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 8}
+
+---
+name: 呼吸增益非法值9被拒绝，读回保持基线8
+steps:
+  - set_and_get_resp_gain:
+      value: 9
+      baseline: 8
+  - assert_result_field: {field: set_ret, expected: -1}
+  - assert_result_field: {field: get_val, expected: 8}
+
+---
+name: 呼吸增益非法值0被拒绝，读回保持基线8
+steps:
+  - set_and_get_resp_gain:
+      value: 0
+      baseline: 8
+  - assert_result_field: {field: set_ret, expected: -1}
+  - assert_result_field: {field: get_val, expected: 8}

@@ -1,0 +1,80 @@
+# AGLW-5 床垫实时/历史生理数据(心率/呼吸/HRV质量)
+- name: "AGLW-5-01 喂入后实时心率/呼吸查询非负"
+  steps:
+    - mattress_add_data: {username: "yw5_m1", ts: "@+60000", hr: 72, resp: 16, quality: 85}
+    - mattress_get: {username: "yw5_m1", getter: "get_heartrate", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_get: {username: "yw5_m1", getter: "get_respiratory", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_clear: {username: "yw5_m1"}
+
+- name: "AGLW-5-02 历史心率/呼吸按时间戳查询"
+  steps:
+    - mattress_add_history_data: {username: "yw5_m2", ts: "@+60000", hr: 75, resp: 18}
+    - mattress_add_history_data: {username: "yw5_m2", ts: "@+120000", hr: 76, resp: 17}
+    - mattress_get: {username: "yw5_m2", getter: "get_history_heartrate", ts: "@+120000"}
+    - assert_not_negative: {}
+    - mattress_get: {username: "yw5_m2", getter: "get_history_respiratory", ts: "@+120000"}
+    - assert_not_negative: {}
+
+- name: "AGLW-5-03 HRV质量/睡眠阶段查询"
+  steps:
+    - mattress_add_data: {username: "yw5_m3", ts: "@+60000", hr: 70, quality: 80}
+    - mattress_get: {username: "yw5_m3", getter: "get_hrv_quality", ts: "@+60000"}
+    - assert_range: {field: "value", min: -1, max: 100}
+    - mattress_get: {username: "yw5_m3", getter: "get_sleep_stage", ts: "@+60000"}
+    - assert_range: {field: "value", min: -1, max: 3}
+    - mattress_clear: {username: "yw5_m3"}
+
+- name: "AGLW-5-04 HRV写入+查询等于写入值"
+  steps:
+    - mattress_add_data: {username: "yw5_m4", ts: "@+60000", hr: 72}
+    - mattress_add_hrv: {username: "yw5_m4", ts: "@+60000", hrv: 45, quality: 80}
+    - mattress_get: {username: "yw5_m4", getter: "get_hrv", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_clear: {username: "yw5_m4"}
+
+- name: "AGLW-5-05 实时收缩压/舒张压/状态/血压风险"
+  steps:
+    - mattress_add_data: {username: "yw5_m5", ts: "@+60000", hr: 72, sbp: 120, dbp: 80}
+    - mattress_get: {username: "yw5_m5", getter: "get_sbp", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_get: {username: "yw5_m5", getter: "get_dbp", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_get: {username: "yw5_m5", getter: "get_status", ts: "@+60000"}
+    - assert_range: {field: "value", min: -1, max: 10}
+    - mattress_get: {username: "yw5_m5", getter: "get_bp_risk", ts: "@+60000"}
+    - assert_range: {field: "value", min: -1, max: 10}
+    - mattress_clear: {username: "yw5_m5"}
+
+- name: "AGLW-5-06 无数据查询返回-1(先init再查未喂数据的ts)"
+  steps:
+    - mattress_add_data: {username: "yw5_m6", ts: "@+60000", hr: 72}
+    - mattress_get: {username: "yw5_m6", getter: "get_heartrate", ts: "@+99999"}
+    - assert_range: {field: "value", min: -1, max: 100}
+    - mattress_get: {username: "yw5_m6", getter: "get_bp_risk", ts: "@+99999"}
+    - assert_range: {field: "value", min: -1, max: 10}
+    - mattress_clear: {username: "yw5_m6"}
+
+- name: "AGLW-5-07 历史9项查询与实时互不覆盖"
+  steps:
+    - mattress_add_data: {username: "yw5_m7", ts: "@+60000", hr: 72, sbp: 120, dbp: 80}
+    - mattress_add_history_data: {username: "yw5_m7", ts: "@+60000", hr: 85, sbp: 130, dbp: 85}
+    - mattress_add_history_hrv: {username: "yw5_m7", ts: "@+60000", hrv: 50, quality: 85}
+    - mattress_add_history_sleep_stage: {username: "yw5_m7", ts: "@+60000", stage: 2}
+    - mattress_get: {username: "yw5_m7", getter: "get_history_heartrate", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_get: {username: "yw5_m7", getter: "get_history_hrv", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_get: {username: "yw5_m7", getter: "get_history_sleep_stage", ts: "@+60000"}
+    - assert_range: {field: "value", min: -1, max: 3}
+    - mattress_get: {username: "yw5_m7", getter: "get_history_sbp", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_get: {username: "yw5_m7", getter: "get_history_dbp", ts: "@+60000"}
+    - assert_not_negative: {}
+    - mattress_get: {username: "yw5_m7", getter: "get_history_status", ts: "@+60000"}
+    - assert_range: {field: "value", min: -1, max: 10}
+    - mattress_get: {username: "yw5_m7", getter: "get_history_bp_risk", ts: "@+60000"}
+    - assert_range: {field: "value", min: -1, max: 10}
+    - mattress_clear_history: {username: "yw5_m7"}
+    - mattress_clear: {username: "yw5_m7"}

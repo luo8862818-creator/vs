@@ -1,0 +1,222 @@
+name: setting_update_sensitivity_1_success
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 1
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+- save_output: {}
+---
+name: setting_update_sensitivity_2_success
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 2
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+- save_output: {}
+---
+name: setting_update_sensitivity_3_success
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 3
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+- save_output: {}
+---
+name: setting_update_sensitivity_0_invalid
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 0
+- response:
+    json:
+      success: false
+      message: 灵敏度最小值为1;
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      sensitivity: 5
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_empty_user_id
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: ''
+      sensitivity: 1
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_not_exist_user_id
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '111111'
+      sensitivity: 1
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_missing_sensitivity
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_negative
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: -2
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_too_large
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 999
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_decimal
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 5.5
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_string
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 五
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: setting_update_sensitivity_no_token
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    body:
+      userId: '$self_user_id'
+      sensitivity: 1
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: setting_update_sensitivity_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    body:
+      userId: '$self_user_id'
+      sensitivity: 1
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

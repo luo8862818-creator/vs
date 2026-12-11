@@ -1,0 +1,12 @@
+{
+  "success": {
+    "msg": "操作成功",
+    "code": "200",
+    "data": true
+  },
+  "not_found": {
+    "msg": "未找到指定ID的告警事件",
+    "code": "404",
+    "data": false
+  }
+}

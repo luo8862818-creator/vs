@@ -1,0 +1,65 @@
+# https://devops.aliyun.com/projex/req/NVAB-4# 《2.03 支持透传智能床垫、智能服装标签原始数据》
+
+params:
+    topic_p:
+        - 'VS/DOWNLINK/GE/CONNECT/${USB}'
+    payload:
+        tag:
+            start: {
+                "taskId": "c4d1ac3e-66a7-47b5-8361-5e95b45a0009",
+                "type": "cmd",
+                "data": {
+                    "action": "bcgstart",
+                    "usbmac": "${USB}",
+                    "mac": "${BEACON.4.N}",
+                    "dev_type": 1,
+                    "uuid_type": 1,
+                    "service_uuid": "FFF0",
+                    "write_uuid": "FFF5",
+                    "notify_uuid": "FFF9"
+                }
+            }
+            stop: {
+                "taskId": "c4d1ac3e-66a7-47b5-8361-5e95b45a0009",
+                "type":"cmd",
+                "data": {
+                    "action":"bcgstop",
+                    "usbmac": "${USB}",
+                    "mac": "${BEACON.4.N}",
+                    "dev_type":1,
+                    "uuid_type":1,
+                    "service_uuid":"FFF0",
+                    "write_uuid":"FFF5",
+                    "notify_uuid":"FFF9"
+                }
+            }
+        mattress: {
+                "taskId": "c4d1ac3e-66a7-47b5-8361-5e95b45a0009",
+                "type": "cmd",
+                "data": {
+                    "taskId": "dfcaac3e-66a7-47b5-8361-5e95b45a0000",
+                    "type":"cmd",
+                    "data": {
+                        "action":"bcgstart",
+                        "usbmac": "4851ADFFFF01",
+                        "mac":"c4d1045a0000",
+                        "dev_type": 2,
+                        "uuid_type":2,
+                        "service_uuid":"b75c49d204a34071a0b5358501008307",
+                        "write_uuid":"b75c49d204a34071a0b5358502008307",
+                        "notify_uuid":"b75c49d204a34071a0b5358503008307"
+                    }
+                }
+            }
+    topic_s:
+        - 'VS/UPLINK/GE/CONNECT/RSP/${USB}'
+        - 'VS/UPLINK/GE/CONNECT/DATA/${USB}'
+    timeout:
+        - 60 * 4
+        - 1
+
+combos:
+    - [c1, topic_p.1, payload.tag.start, topic_s.1, timeout.1]
+    - [c2, topic_p.1, payload.tag.stop,  topic_s.1, timeout.1]
+    - [c3, topic_p.1, payload.mattress,  topic_s.1, timeout.1]
+    - [c4, '',        '',                topic_s.2, timeout.2]

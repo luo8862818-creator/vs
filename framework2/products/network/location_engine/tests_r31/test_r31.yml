@@ -1,0 +1,217 @@
+# https://devops.aliyun.com/testhub/case/RFQE-466# 《安装(升级/部署) > 启动 > 关闭》
+
+name: c1 arm/x86
+mark:
+    - full_auto
+    - parametrize: 
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+    - parametrize: # arch、bs
+        - i, arch, bs
+        - [
+            [i1, Arm, '${BS.L.MAC.Y}'],
+            # [i2, X86, '${BS.R.MAC.Y}'],
+        ]
+    - parametrize: # port8
+        - port8
+        - [
+            # 8228, 
+            # 8229,
+            '${port8()}',
+        ]
+    - parametrize: # ver
+        - ver
+        - [
+            # 2.5.0, 
+            # 2.5.1,
+            '${E.VER}',
+        ]
+steps:
+    - comment: # 硬件环境搭建
+        # 4.132
+            # ping
+                # 拔无线网卡
+                # 开机（看风扇听声音）
+                # root/root
+                # 插网卡
+            # ping
+            #
+        # 可能要先停掉其他引擎
+            # 4.132: systemctl stop AOA
+
+    - common::ssh: # copy
+        step: proc::run
+        name: svr_copy
+    # - common::ssh: # HTTP_PORT
+    #     step: location_engine.src.ini::set
+    #     section: SYSTEM
+    #     key: HTTP_PORT
+    #     value: ${port8}
+    #     #
+    # - common::ssh: # LOCATION_PORT
+    #     step: location_engine.src.ini::set
+    #     section: SYSTEM
+    #     key: LOCATION_PORT
+    #     value: ${port5()}
+    #     #
+    - common::ssh: # csv clr
+        step: location_engine.src.csv::clr
+    - common::ssh: # csv add
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${bs}'}
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    # - http::gets_pre: 
+    #     url: ${url_ip()}:${port8}
+    #     timeout: 10
+    # - http::gets: # ver
+    #     url: ${url_ip()}:${port8}
+    # - dct::get:
+    #     path: version
+    #     expected:
+    #         operator: in
+    #         value: ${ver} # 含预期版本号 # E.VER
+    #     debug: true
+    # - common::ssh: # err log
+    #     step: location_engine.src.log::log.filter
+    # - dct::get:
+    #     path: 'output'
+    # - data::type_to:
+    #     type: has_key
+    #     expected:
+    #         value: ${ERR_NO}
+
+    # # 先确保基站在线
+    
+    # # "定位"基本业务功能检查
+    #     # 添加基站
+    #     # 检查标签定位信息
+    # - http::gets_pre: 
+    #     url: ${url_ip()}:${port8}/beacons/${BEACON.1.Y}
+    # - http::gets: # updatedAt
+    #     url: ${url_ip()}:${port8}/beacons/${BEACON.1.Y}
+    # - dct::get:
+    #     path: updatedAt
+    #     expected:
+    #         operator: is not
+    #         value: None
+
+    # # 网页显示正常
+    # - u::print_c:
+    #     msg: '> 报错: This version of ChromeDriver only supports Chrome version 144'
+    # - u::print_c:
+    #     msg: '> 查版本号: 帮助 > 关于'
+    # - u::print_c:
+    #     msg: '> 从错误日志拷版本号 > 搜版本号: https://repo.huaweicloud.com/chromedriver/ > chromedriver-win64'
+    # - u::print_c:
+    #     msg: '> 下载 > 直接打开压缩包 > 拖拽至 C:\Program Files\Google\Chrome\Application > 替换'
+    # - u::in_page:
+    #     url: ${url_ip()}:${port5()}
+    #     expected:
+    #         value: true
+---
+name: c2 win
+mark:
+    - full_auto
+    # - parametrize:
+        # - pre, push, pull, env_setup_s, svr_init
+        # - [[{'run': 0}, {'run': 1}, {'run': 0}, {'run': 0}, {'run': 0}]]
+        # - True
+    - parametrize:
+        - port8
+        - [
+            8228, 
+            # 8229,
+            # 8230,
+        ]
+    - parametrize:
+        - ver, fw # 2.5.6 2.5.1 2.5.0 2.4.8 2.4.3 2.4.1 # firewall
+        - [
+            [2.5.0, 1], # random
+            [2.5.6, 0], # random
+        ]
+steps:
+    - u::print_c: # 拷版本
+        msg: 拷版本(D:\wucp\res\2.x.x的VSLE_Windows → D:\wucp)
+    - u::print_c: # 改引擎
+        msg: 改基站的引擎地址
+
+    - u::init: # 必run? # 非默认arch，测试范围内进行环境初始化!
+        arch: Win
+        ver: ${ver}
+
+    # # - proc::kill:
+    #     # name: VSLE
+    - proc::start: # StopVSLE
+        name: StopVSLE
+    - common::sleep: # 等待删除权限
+        seconds: 5
+    - u::dir.delete:
+        dir: ${E.WIN.HOME}/VSLE_Windows
+        
+    - u::dir.copy: # 先clear?
+        src: ${E.WIN.HOME}/res/${ver}/VSLE_Windows
+        dst: ${E.WIN.HOME}
+    - u::file.copy: # license
+        src: ${E.WIN.HOME}/res/vs_license_2_67.dat
+        dst: ${E.WIN.HOME}/VSLE_Windows/license/vs_license.dat
+
+    - location_engine.src.ini::set: # port8
+        section: SYSTEM
+        key: HTTP_PORT
+        value: ${port8}
+    - location_engine.src.ini::set: # FILTER_TAG
+        section: SYSTEM
+        key: FILTER_TAG
+        value: '49:51:00'
+
+    - location_engine.src.csv::clr:
+    - location_engine.src.csv::add:
+        new_line: {'stationMAC': '${BS.1.Y}'}
+    # --------------------------------------------------------
+    - proc::start:
+        name: VSLE
+    - uw::firewall_allow:
+        wait: 30
+        debug: true
+        run: ${fw}
+    # --------------------------------------------------------
+    # 能打开，且版本号正确
+    - http::gets_pre:
+        url: ${url_ip()}:${port8}
+    - http::gets:
+        url: ${url_ip()}:${port8}
+    - data::type_to:
+        type: str
+        expected:
+            operator: in
+            value: ${ver}
+        debug: true
+
+    # 定位功能正常
+    # - http::gets_pre:
+        # url: ${url_beacon1()}
+        # run: 0
+
+    # 日志无报错
+    # --------------------------------------------------------
+    # 关闭, 后台进程退出
+    - proc::start: # StopVSLE
+        name: StopVSLE
+    # - common::sleep:
+        # seconds: 10
+    # - proc::get:
+        # name: VSLE
+        # expected:
+        #     value: []
+        # debug: true
+    - proc::get_u:
+        name: VSLE
+        interval: 5
+        timeout: 60
+        expected:
+            value: []
+        debug: true

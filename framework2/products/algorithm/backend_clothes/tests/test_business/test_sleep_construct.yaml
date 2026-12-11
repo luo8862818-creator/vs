@@ -1,0 +1,242 @@
+# -*- coding: utf-8 -*-
+# 睡眠业务测试用例 - 构造数据
+name: 获取睡眠信息(床垫) - construct_sleep - light
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/light_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/light_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - deep
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/deep_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/deep_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - rem
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/rem_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/rem_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - awake
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/awake_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/awake_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - light_deep
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/light_deep_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/light_deep_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - light_rem
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/light_rem_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/light_rem_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - light_awake
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/light_awake_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/light_awake_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - deep_rem
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/deep_rem_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/deep_rem_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - deep_awake
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/deep_awake_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/deep_awake_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - rem_awake
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/rem_awake_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/rem_awake_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(床垫) - construct_sleep - normal
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_sleep/normal_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/construct_sleep/normal_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - normal
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/normal_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/normal_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - light
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/light_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/light_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - deep
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/deep_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/deep_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - rem
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/rem_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/rem_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - awake
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/awake_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/awake_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - light_deep
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/light_deep_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/light_deep_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - light_rem
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/light_rem_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/light_rem_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - light_awake
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/light_awake_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/light_awake_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - deep_rem
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/deep_rem_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/deep_rem_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - deep_awake
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/deep_awake_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/deep_awake_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+
+name: 获取睡眠信息(二代标签) - construct_clothes_sleep - rem_awake
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/construct_clothes_sleep/rem_awake_start_ts=1785250800-end_ts=1785279600.csv
+- get_sleep_for_clothes:
+    username: test_user
+    file_path: ./datas/sleep/construct_clothes_sleep/rem_awake_start_ts=1785250800-end_ts=1785279600.csv
+- assert_bedtime_and_wakeup: {}
+

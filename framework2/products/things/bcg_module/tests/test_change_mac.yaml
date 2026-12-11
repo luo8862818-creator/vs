@@ -1,0 +1,28 @@
+test_name: BCG MAC change test
+mark:
+- parametrize:
+    keys: cmd, name, target_mac, expected_resp, should_change
+    vals:
+    - ['E0070122222222D1C4', 'mac_change_1', 'C4:D1:22:22:22:22', 'E00101', true]
+    - ['E0070133333333D1C4', 'mac_change_2', 'C4:D1:33:33:33:33', 'E00101', true]
+    - ['E0070144444444D1C4', 'mac_change_3', 'C4:D1:44:44:44:44', 'E00101', true]
+    - ['E0070104030201D1C4', 'mac_restore', 'C4:D1:01:02:03:04', 'E00101', true]
+    - ['E00701FFFFFFFFFFFF', 'mac_illegal_FF', 'FF:FF:FF:FF:FF:FF', 'E00102', false]
+    - ['E00701000000000000', 'mac_illegal_00', '00:00:00:00:00:00', 'E00102', false]
+steps:
+- ble::connect:
+    mac: 'C4:D1:01:02:03:04'
+    service_uuid: '07830001-8535-b5a0-7140-a304d2495cb7'
+    write_uuid: '07830002-8535-b5a0-7140-a304d2495cb7'
+    notify_uuid: '07830003-8535-b5a0-7140-a304d2495cb7'
+- ble::bcg_mac_test:
+    command: ${cmd}
+    target_mac: ${target_mac}
+    expected_response: ${expected_resp}
+    should_change: ${should_change}
+    reset_command: 'E20702000000000000'
+    scan_duration: 10
+    path: mac_changed
+    expected:
+      operator: eq
+      value: true

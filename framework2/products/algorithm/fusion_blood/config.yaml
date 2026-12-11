@@ -1,0 +1,29 @@
+# ==================== 通用参数配置 ====================
+
+# 临时文件目录路径
+TEMP_DIR: "./temps"
+
+# 报告输出目录路径
+REPORT_DIR: "./report"
+
+# 原始数据目录路径
+SOURCE_DIR: "./datas/original_datas"
+
+# 整理后目标输出目录路径
+TARGET_DIR: "./datas/processed_datas"
+
+# 测试输出目录路径
+TEST_OUTPUT_DIR: "./test_output"
+
+# 测试动态链接库文件路径
+FUSION_DLL: "./libs/fusion_pipeline.dll"
+
+# 心率呼吸算法动态链接库文件路径
+HR_DLL: "./libs/libvs_bcg_alg_v1_1_9_20251208_for_test.dll"
+
+# 算法参数表
+TABLE_PATH : "./datas/original_datas/curve_data.txt"
+
+# ==================== 用例数据集配置 ====================
+
+TEST_DATA_FILE: "./datas/original_datas/testdata"

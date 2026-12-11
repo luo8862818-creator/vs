@@ -1,0 +1,207 @@
+name: history_alarm_overview_day_success
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_alarm_overview:
+    fields:
+    - time
+    - temp
+    - sweat
+    - falldown
+    non_negative_fields:
+    - temp
+    - sweat
+    - falldown
+    min_length: 0
+- save_output: {}
+---
+name: history_alarm_overview_week_success
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: week
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+      dayEnd: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_alarm_overview:
+    fields:
+    - time
+    - temp
+    - sweat
+    - falldown
+    non_negative_fields:
+    - temp
+    - sweat
+    - falldown
+    min_length: 1
+- save_output: {}
+---
+name: history_alarm_overview_month_success
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: month
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_alarm_overview:
+    fields:
+    - time
+    - temp
+    - sweat
+    - falldown
+    non_negative_fields:
+    - temp
+    - sweat
+    - falldown
+    min_length: 1
+- save_output: {}
+---
+name: history_alarm_overview_invalid_duration
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: year
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_alarm_overview_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: day
+      zoneId: 8
+      dayStart: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_alarm_overview_missing_zone_id
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      dayStart: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_alarm_overview_missing_day_start
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_alarm_overview_invalid_day_start
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    auth: login
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: 2026/06/01
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: history_alarm_overview_no_token
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-06-01'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: history_alarm_overview_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: history_alarm_overview_dress
+    query:
+      duration: day
+      userId: $self_user_id
+      zoneId: 8
+      dayStart: '2026-06-01'
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

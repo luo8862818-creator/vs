@@ -1,0 +1,7 @@
+# Ignore all files and directories in this directory
+**/report/*
+**/__pycache__/*
+**/*.pyc
+**/temps/*
+**/logs/*
+**/datas/processed_datas/*

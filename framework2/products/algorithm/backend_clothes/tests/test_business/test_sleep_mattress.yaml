@@ -1,0 +1,760 @@
+# -*- coding: utf-8 -*-
+# 睡眠业务测试用例 - 床垫
+name: 获取睡眠信息(床垫) - nqc_20260214
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/nqc_20260214_start_ts=1771091062-end_ts=1771116442.txt
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/nqc_20260214_start_ts=1771091062-end_ts=1771116442.txt
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260625
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260625_c4d10400000d_start_ts=1782326220-end_ts=1782349560.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260625_c4d10400000d_start_ts=1782326220-end_ts=1782349560.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260626
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260626_c4d10400000d_start_ts=1782409517-end_ts=1782435527.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260626_c4d10400000d_start_ts=1782409517-end_ts=1782435527.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260512
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260512_start_ts=1778520360-end_ts=1778547720.txt
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260512_start_ts=1778520360-end_ts=1778547720.txt
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260513
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260513_c4d10400000d_start_ts=1778613960-end_ts=1778634540.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260513_c4d10400000d_start_ts=1778613960-end_ts=1778634540.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260514
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260514_start_ts=1778692920-end_ts=1778720520.txt
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260514_start_ts=1778692920-end_ts=1778720520.txt
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260515
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260515_start_ts=1778781960-end_ts=1778806920.txt
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260515_start_ts=1778781960-end_ts=1778806920.txt
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260715
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260715_c4d10400000d_start_ts=1784050860-end_ts=1784077200.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260715_c4d10400000d_start_ts=1784050860-end_ts=1784077200.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260715
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260715_c4d10400000d_start_ts=1784090460-end_ts=1784092860.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260715_c4d10400000d_start_ts=1784090460-end_ts=1784092860.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260717
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260717_c4d10400000d_start_ts=1784229360-end_ts=1784250720.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260717_c4d10400000d_start_ts=1784229360-end_ts=1784250720.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260803
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260804_c4d10400000d_start_ts=0-end_ts=0.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260804_c4d10400000d_start_ts=0-end_ts=0.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260804
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260804_c4d10400000d_start_ts=1785777420-end_ts=1785805980.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260804_c4d10400000d_start_ts=1785777420-end_ts=1785805980.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260805
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260805_c4d10400000d_start_ts=1785866400-end_ts=1785890520.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260805_c4d10400000d_start_ts=1785866400-end_ts=1785890520.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260805
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260805_c4d10400000d_start_ts=0-end_ts=0.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260805_c4d10400000d_start_ts=0-end_ts=0.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260806
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260806_c4d10400000d_start_ts=0-end_ts=0.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260806_c4d10400000d_start_ts=0-end_ts=0.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260806
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260806_c4d10400000d_start_ts=1785991740-end_ts=1785994200.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260806_c4d10400000d_start_ts=1785991740-end_ts=1785994200.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260807
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260807_c4d10400000d_start_ts=1786040040-end_ts=1786065120.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260807_c4d10400000d_start_ts=1786040040-end_ts=1786065120.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260811
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260811_c4d10400000d_start_ts=1786385100-end_ts=1786410000.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260811_c4d10400000d_start_ts=1786385100-end_ts=1786410000.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260811
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260811_c4d10400000d_start_ts=0-end_ts=0.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260811_c4d10400000d_start_ts=0-end_ts=0.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260812
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260812_c4d10400000d_start_ts=1786473660-end_ts=1786495800.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260812_c4d10400000d_start_ts=1786473660-end_ts=1786495800.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260813
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260813_c4d10400000d_start_ts=1786557000-end_ts=1786583220.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260813_c4d10400000d_start_ts=1786557000-end_ts=1786583220.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260814
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260814_c4d10400000d_start_ts=1786641960-end_ts=1786668720.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260814_c4d10400000d_start_ts=1786641960-end_ts=1786668720.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260817
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260817_c4d10400000d_start_ts=1786902120-end_ts=1786928460.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260817_c4d10400000d_start_ts=1786902120-end_ts=1786928460.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260818
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260818_c4d10400000d_start_ts=1786991220-end_ts=1787014800.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260818_c4d10400000d_start_ts=1786991220-end_ts=1787014800.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260820
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260820_c4d10400000d_start_ts=1787155380-end_ts=1787186820.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260820_c4d10400000d_start_ts=1787155380-end_ts=1787186820.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260821
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260821_c4d10400000d_start_ts=1787247120-end_ts=1787274060.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260821_c4d10400000d_start_ts=1787247120-end_ts=1787274060.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260825
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260825_c4d10400000d_start_ts=1787589240-end_ts=1787619600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260825_c4d10400000d_start_ts=1787589240-end_ts=1787619600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260901
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260901_c4d10400000d_start_ts=1788199920-end_ts=1788222720.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260901_c4d10400000d_start_ts=1788199920-end_ts=1788222720.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260903
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260903_c4d10400000d_start_ts=1788370500-end_ts=1788396360.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260903_c4d10400000d_start_ts=1788370500-end_ts=1788396360.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260904
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260904_c4d10400000d_start_ts=1788455640-end_ts=1788483600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260904_c4d10400000d_start_ts=1788455640-end_ts=1788483600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260907
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260907_c4d10400000d_start_ts=1788715560-end_ts=1788741120.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260907_c4d10400000d_start_ts=1788715560-end_ts=1788741120.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260908
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260908_c4d10400000d_start_ts=1788800040-end_ts=1788827220.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260908_c4d10400000d_start_ts=1788800040-end_ts=1788827220.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260909
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260909_c4d10400000d_start_ts=1788890700-end_ts=1788915600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260909_c4d10400000d_start_ts=1788890700-end_ts=1788915600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260910
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260910_c4d10400000d_start_ts=1788974280-end_ts=1789002000.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260910_c4d10400000d_start_ts=1788974280-end_ts=1789002000.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260911
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260911_c4d10400000d_start_ts=1789060920-end_ts=1789087560.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260911_c4d10400000d_start_ts=1789060920-end_ts=1789087560.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260912
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260912_c4d10400000d_start_ts=1789152120-end_ts=1789181160.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260912_c4d10400000d_start_ts=1789152120-end_ts=1789181160.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260913
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260913_c4d10400000d_start_ts=1789238880-end_ts=1789261380.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260913_c4d10400000d_start_ts=1789238880-end_ts=1789261380.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260914
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260914_c4d10400000d_start_ts=1789320420-end_ts=1789346700.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260914_c4d10400000d_start_ts=1789320420-end_ts=1789346700.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260915
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260915_c4d10400000d_start_ts=1789405980-end_ts=1789434660.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260915_c4d10400000d_start_ts=1789405980-end_ts=1789434660.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260916
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260916_c4d10400000d_start_ts=1789494360-end_ts=1789518720.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260916_c4d10400000d_start_ts=1789494360-end_ts=1789518720.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260917
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260917_c4d10400000d_start_ts=1789583520-end_ts=1789607100.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260917_c4d10400000d_start_ts=1789583520-end_ts=1789607100.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260918
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260918_c4d10400000d_start_ts=1789665000-end_ts=1789693200.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260918_c4d10400000d_start_ts=1789665000-end_ts=1789693200.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260919
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260919_c4d10400000d_start_ts=1789763880-end_ts=1789785720.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260919_c4d10400000d_start_ts=1789763880-end_ts=1789785720.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260920
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260920_c4d10400000d_start_ts=1789838880-end_ts=1789864620.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260920_c4d10400000d_start_ts=1789838880-end_ts=1789864620.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260921
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260921_c4d10400000d_start_ts=1789928160-end_ts=1789953000.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260921_c4d10400000d_start_ts=1789928160-end_ts=1789953000.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260922
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260922_c4d10400000d_start_ts=1790016480-end_ts=1790037120.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260922_c4d10400000d_start_ts=1790016480-end_ts=1790037120.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260923
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260923_c4d10400000d_start_ts=1790104500-end_ts=1790124360.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260923_c4d10400000d_start_ts=1790104500-end_ts=1790124360.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20260929
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20260929_c4d10400000d_start_ts=1790620200-end_ts=1790643780.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20260929_c4d10400000d_start_ts=1790620200-end_ts=1790643780.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261008
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261008_c4d10400000d_start_ts=1791396780-end_ts=1791421200.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261008_c4d10400000d_start_ts=1791396780-end_ts=1791421200.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261009
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261009_c4d10400000d_start_ts=1791481980-end_ts=1791507600.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261009_c4d10400000d_start_ts=1791481980-end_ts=1791507600.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261010
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261010_c4d10400000d_start_ts=1791570120-end_ts=1791594240.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261010_c4d10400000d_start_ts=1791570120-end_ts=1791594240.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261011
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261011_c4d10400000d_start_ts=1791653220-end_ts=1791683820.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261011_c4d10400000d_start_ts=1791653220-end_ts=1791683820.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261012
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261012_c4d10400000d_start_ts=1791739560-end_ts=1791766200.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261012_c4d10400000d_start_ts=1791739560-end_ts=1791766200.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261013
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261013_c4d10400000d_start_ts=1791830700-end_ts=1791853440.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261013_c4d10400000d_start_ts=1791830700-end_ts=1791853440.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261015
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261015_c4d10400000d_start_ts=1791995940-end_ts=1792026000.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261015_c4d10400000d_start_ts=1791995940-end_ts=1792026000.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261018
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261018_c4d10400000d_start_ts=1792270380-end_ts=1792296480.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261018_c4d10400000d_start_ts=1792270380-end_ts=1792296480.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261019
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261019_c4d10400000d_start_ts=1792348260-end_ts=1792369860.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261019_c4d10400000d_start_ts=1792348260-end_ts=1792369860.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261020
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261020_c4d10400000d_start_ts=1792435860-end_ts=1792458480.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261020_c4d10400000d_start_ts=1792435860-end_ts=1792458480.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261021
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261021_c4d10400000d_start_ts=1792523280-end_ts=1792544700.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261021_c4d10400000d_start_ts=1792523280-end_ts=1792544700.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261022
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261022_c4d10400000d_start_ts=1792603920-end_ts=1792630620.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261022_c4d10400000d_start_ts=1792603920-end_ts=1792630620.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261023
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261023_c4d10400000d_start_ts=1792686420-end_ts=1792717320.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261023_c4d10400000d_start_ts=1792686420-end_ts=1792717320.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261026
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261026_c4d10400000d_start_ts=1792950660-end_ts=1792976400.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261026_c4d10400000d_start_ts=1792950660-end_ts=1792976400.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261027
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261027_c4d10400000d_start_ts=1793036400-end_ts=1793062860.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261027_c4d10400000d_start_ts=1793036400-end_ts=1793062860.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261028
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261028_c4d10400000d_start_ts=0-end_ts=0.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261028_c4d10400000d_start_ts=0-end_ts=0.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261028
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261028_c4d10400000d_start_ts=1793120220-end_ts=1793149260.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261028_c4d10400000d_start_ts=1793120220-end_ts=1793149260.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261029
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261029_c4d10400000d_start_ts=0-end_ts=0.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261029_c4d10400000d_start_ts=0-end_ts=0.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261029
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261029_c4d10400000d_start_ts=1793213040-end_ts=1793235240.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261029_c4d10400000d_start_ts=1793213040-end_ts=1793235240.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261103
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261103_c4d10400000d_start_ts=1793634240-end_ts=1793666640.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261103_c4d10400000d_start_ts=1793634240-end_ts=1793666640.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261104
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261104_c4d10400000d_start_ts=1793727900-end_ts=1793750640.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261104_c4d10400000d_start_ts=1793727900-end_ts=1793750640.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261105
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261105_c4d10400000d_start_ts=1793814840-end_ts=1793840580.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261105_c4d10400000d_start_ts=1793814840-end_ts=1793840580.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261106
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261105_c4d10400000d_start_ts=1793814840-end_ts=1793840580.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261105_c4d10400000d_start_ts=1793814840-end_ts=1793840580.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261109
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261109_c4d10400000d_start_ts=1794173940-end_ts=1794186120.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261109_c4d10400000d_start_ts=1794173940-end_ts=1794186120.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261110
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261110_c4d10400000d_start_ts=1794236640-end_ts=1794271800.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261110_c4d10400000d_start_ts=1794236640-end_ts=1794271800.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261111
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261111_c4d10400000d_start_ts=1794336120-end_ts=1794358860.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261111_c4d10400000d_start_ts=1794336120-end_ts=1794358860.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261112
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261112_c4d10400000d_start_ts=1794423840-end_ts=1794445920.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261112_c4d10400000d_start_ts=1794423840-end_ts=1794445920.csv
+- assert_bedtime_and_wakeup: {}
+
+---
+name: 获取睡眠信息(床垫) - zl_20261113
+steps:
+- get_bedtime_and_wakeup_info:
+    filename: ./datas/sleep/sleep_band/zl_20261113_c4d10400000d_start_ts=1794503520-end_ts=1794531720.csv
+- get_sleep_for_mattress:
+    username: test_user
+    file_path: ./datas/sleep/sleep_band/zl_20261113_c4d10400000d_start_ts=1794503520-end_ts=1794531720.csv
+- assert_bedtime_and_wakeup: {}

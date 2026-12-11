@@ -1,0 +1,12 @@
+msg: "操作成功"
+code: 200
+data:
+  createBy: null
+  createTime: null
+  updateBy: null
+  updateTime: null
+  remark: null
+  id: 1
+  set_id: "1"
+  set_name: "显示切换设置"
+  set_value: "1"

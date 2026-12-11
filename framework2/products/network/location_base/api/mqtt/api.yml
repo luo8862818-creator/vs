@@ -1,0 +1,605 @@
+doc: 
+    - https://kdocs.cn/l/cfA39ne01xuV 《interface_fusion_bs 融合基站与综合管理平台接⼝协议》
+    - https://www.kdocs.cn/l/cnuDW4uJ4xWz 《定位网关MQTT协议V1.1》
+api:
+    # 纯订阅
+    - BS/BROADCAST:
+        - payload:
+            { 
+                "bsmac": string,
+                "device": [
+                    {
+                        "mac":string,
+                        "rssi": string,
+                        "adv": string,
+                        "scan": string,
+                        "blename": string
+                    }
+                ]
+            }
+            #
+        - 参数说明:
+            bsmac: 基站MAC地址
+            device: 扫描到的设备
+            mac: 设备MAC地址
+            rssi: 信号强度
+            adv: ⼴播数据
+            scan: 扫描响应
+            blename: 蓝牙名称
+            #
+        - 主题说明:
+            基站在接收⼴播数据后,会上报该主题信息。每个数据包包含⼀个或多个设备(device)。
+
+            如果设备属于⼴播数据,则包含 adv 字段;
+            如果设备属于扫描数据,则包含 scan 字段;
+            如果设备具有蓝牙名称,则包含 blename 字段。
+        #
+    - BS/ENVIRONMENT/DATA:
+        - payload:
+            { 
+                "bsmac": string,
+                "temperature": string,
+                "humidity":string
+            }
+        - 参数说明:
+            bsmac:基站MAC地址
+            temperature:环境温度
+            humidity:环境湿度
+        - 主题说明:
+            基站定时上报该主题数据,该主题包含基站采集的环境温度(temperature)和湿度(humidity)。
+        - 实例:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "temperature": "110.58",
+                "humidity": "59.2%"
+            }
+
+    # 交互流程
+    - MP/MAC/CONFIG:
+        - payload:
+            { 
+                "bs_mac": string,
+                "filter_mask": 
+                    [
+                        string,
+                        string
+                    ],
+                "rssi": number,
+                "broadcast_rate": number
+            }
+        - 参数说明:
+            bs_mac: 基站MAC地址
+            filter_mask: 扫描过滤掩码,⽀持5组;若取消扫描过滤掩码,则string为"000000000000"
+            rssi: 信号强度过滤阈值
+            broadcast_rate: 广播数据上报速率
+            #
+        - ⽰例1:
+            {
+                "bs_mac":"4851bc000004",
+                "filter_mask": 
+                    [
+                        "4851",
+                        "4852"
+                    ],
+                "rssi": 80,
+                "broadcast_rate": 0
+            }
+        - ⽰例2: # 取消扫描过滤掩码
+            {
+                "bs_mac":"4851bc000004",
+                "filter_mask": 
+                    [
+                        "000000000000"
+                    ]
+            }        
+        - 实例: # all
+            { 
+                "bs_mac": "4851ab050016",
+                "broadcast_rate": 0
+            }
+        - 实例: # broadcast_rate
+            { 
+                "bs_mac": "4851ab050016",
+                "broadcast_rate": 1
+            }
+        - 实例: # filter_mask
+            { 
+                "bs_mac": "4851ab050016",
+                "filter_mask": 
+                    [
+                        "4851",
+                        "4852"
+                    ]
+            }
+        #
+    - BS/CONFIG/RSP:
+        - payload:
+            { 
+                "bsmac": string,
+                "result": int
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            result:
+                0 : 配置失败
+                1 : 配置成功
+        - 主题说明:
+            基站通过该主题上报是否接收到配置指令(MP/CONFIG)的结果(result)。
+        - 实例 25-43s:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "result": 0
+            }
+            # 大小写、是否冒号 均可?
+        #
+    - BS/CONFIG/RESULT:
+        - 实例:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "result": "1"
+            }
+
+    - MP/MAC/CONNECT:
+        - payload:
+            { 
+                "bs_mac": string,
+                "device":[
+                    {
+                        "mac":string,
+                        "uuid_type":string,
+                        "factory_uuid":string,
+                        "notifications":[
+                            {
+                                "service_uuid":string,
+                                "notify_uuid":string
+                            }
+                        ]
+                    } 
+                ]
+            }
+        - 参数说明:
+            bs_mac: 基站MAC地址
+            device: 连接设备信息
+            mac: 发起连接的设备MAC
+            uuid_type: UUID标识(01:16bit⼚商UUID、02:128bit⼚商UUID)
+            factory_uuid: ⼚商UUID
+            notifications: 通知属性组
+            service_uuid: 服务UUID
+            notify_uuid: 通知UUID
+
+            ~~: 
+                是否连接成功通过BS/CONNECT/STATUS来看
+                参数要对:具体参数,不同设备不一样
+                没有文档
+                后台已经实现的了,后台也包含了我们公司蓝牙设备的参数
+            #
+        - 主题说明:
+            后台通过该主题下发连接设备指令数据包,每个数据包最多包含5个设备的连接信息(device)。
+        - 实例 心电衣:
+            {
+                "bs_mac": "4851ab050016",
+                "device": [
+                    {
+                        "mac": "d7d800900100",
+                        "uuid_type": "02",
+                        "factory_uuid": "b75c49d204a34071a0b5358500008307",
+                        "notifications": [
+                            {
+                                "service_uuid": "0100",
+                                "notify_uuid": "0300"
+                            }
+                        ]
+                    }
+                ]
+            }
+        - ⽰例 二代标签纪委款:
+            {
+                "bs_mac":"4851ab050016",
+                "device":[
+                    {
+                        "mac":"4851000053a0",
+                        "uuid_type":"01",
+                        "factory_uuid":"FFF0",
+                        "notifications":[
+                            {
+                                "service_uuid":"FFF0",
+                                "notify_uuid":"FFF9"
+                            }
+                        ]
+                    }
+                ]
+            }
+        #
+    - BS/CONNECT/STATUS:
+        - payload:
+            { 
+                "bsmac": string,
+                "num":string,
+                "device": [
+                    {
+                        "mac":string
+                    },
+                    {
+                        "mac":string
+                    }
+                ]
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            num: 已连接数量 (非0表示连接成功)
+            device: 已连接设备
+            mac: 设备MAC地址
+            #
+        - 主题说明:
+            基站定时上报该主题数据,该主题包含基站连接设备数量(num)和连接设备(device)。
+        - 实例:
+            {
+                "bsmac": "48:51:ab:06:03:15",
+                "num": 0
+            }        
+        - 接口组合(业务流程):
+            MP/CONNECT 每 10s 
+            - BS/CONNECT/STATUS
+            - 发现连接, 取消MP/CONNECT
+        #
+    - BS/CONNECT/DATA:
+        - payload:
+            {
+                "bsmac": string,
+                "device": [
+                    {
+                        "mac":string,
+                        "seq":string,
+                        "notify_uuid":string,
+                        "data":string
+                    }
+                ]
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            device: 已连接设备
+            mac: 设备MAC地址
+            seq: 接收数据包次序
+            notify_uuid: 通知属性
+            data: 数据
+            #
+        - 主题说明:
+            基站在接收到设备的通知数据后,将上报该主题信息,每次上报包含⼀个设备的数据(data)。
+        #
+    - BS/CONNECT/RSP:
+        - payload:
+            { 
+                "bsmac": string,
+                "result" : int
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            result:
+                0: 指令错误
+                1: 收到指令消息
+
+                ~~: 表示接收到了 MP/CONNECT 指令, 并不代表蓝牙完成连接。
+        - 主题说明:
+            基站通过该主题上报是否接收到连接指令(MP/CONNECT)的结果(result)。
+        - 实例 心电衣:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "result": 1
+            }        
+        #
+    - BS/CONNECT/RESULT:
+        - payload:
+            { 
+                "bsmac": string,
+                "mac": string,
+                "result":string
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            mac: 连接设备MAC
+            result: 0表⽰连接失败;1表⽰连接成功
+            #
+        - 主题说明:
+            基站通过该主题上报连接指令(MP/CONNECT)的连接结果(result)。
+        - 实例 心电衣 0:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "mac": "d7:d8:00:90:01:00",
+                "result": "0"
+            }        
+        - 实例 心电衣 1:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "mac": "d7:d8:00:90:01:00",
+                "result": "1"
+            }
+
+    - MP/MAC/DISCONNECT:
+        - payload:
+            { 
+                "bs_mac": string,
+                "device": [
+                    {
+                        "mac":string,
+                    }
+                ]
+            }
+        - 参数说明:
+            bs_mac:基站MAC地址
+            device:连接设备信息
+            mac:断开连接的设备MAC地址
+        - 主题说明:
+            后台通过该主题下发断开连接设备指令数据包,每个数据包最多包含7个设备的MAC(device)。
+        - 实例 心电衣:
+            {
+                "bs_mac": "4851ab050016",
+                "device": [
+                    {
+                        "mac": "d7d800900100"
+                    }
+                ]
+            }
+        #
+    - BS/DISCONNECT/RSP:
+        - payload:
+            { 
+                "bsmac": string,
+                "result" : int
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            result: 
+                0 : 指令错误
+                1 : 收到指令消息
+        - 主题说明:
+            基站通过该主题上报是否接收到断开连接指令(MP/DISCONNECT)的结果(result)。
+        - 实例 心电衣:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "result": 1
+            }        
+        #
+    - BS/DISCONNECT/RESULT:
+        - 实例 心电衣:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "mac": "d7:d8:00:90:01:00",
+                "result": "1"
+            }        
+
+    - MP/MAC/CONNECT/WRITE:
+        - payload:
+            { 
+                "bs_mac": string,   
+                "device":[
+                    {
+                        "mac":string,
+                        "uuid_type":string,
+                        "factory_uuid":string,
+                        "write":[
+                            {
+                                "write_uuid":string,
+                                "data":string
+                            }
+                        ]
+                    }
+                ]
+            }
+        - 参数说明:
+            bs_mac: 基站MAC地址
+            device: 连接设备信息
+            mac: 发起连接的设备MAC
+            uuid_type: UUID标识 # 01: 16bit⼚商UUID 02: 128bit⼚商UUID
+            factory_uuid: ⼚商UUID
+            write: 写属性组
+            write_uuid: 服务UUID
+            data: 写入的数据
+            #
+        - 主题说明:
+            后台通过该主题下发写指令数据包,每个数据包最多包含1个设备的信息(device)。
+        - ⽰例 心电衣:
+            {
+                "bs_mac":"4851ab050016",
+                "device":[
+                    {
+                        "mac":"d7d800900100",
+                        "uuid_type":"02",
+                        "factory_uuid":"b75c49d204a34071a0b5358500008307",
+                        "write":[
+                            {
+                                "write_uuid":"0200",
+                                "data":"01ff"
+                            }
+                        ]
+                    }
+                ]
+            } 
+        #
+    - BS/CONNECT/WRITE/RSP:
+        - payload:
+            { 
+                "bsmac": string,
+                "result" : int
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            result:
+                0 : 指令错误
+                1 : 收到指令消息
+        - 主题说明:
+            基站通过该主题上报是否接收到写指令(MP/CONNECT/WRITE)的结果(result)。 
+        - 实例 心电衣:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "result": 1
+            }
+        #   
+    - BS/CONNECT/WRITE/RESULT:
+        - 实例 心电衣:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "mac": "d7:d8:00:90:01:00",
+                "result": "1"
+            }        
+
+    - MP/MAC/CONNECT/READ:
+        - ⽰例 心电衣:
+            {
+                "bs_mac":"4851ab050016",
+                "device":[
+                    {
+                        "mac":"d7d800900100"
+                    }
+                ]
+            } 
+    - BS/CONNECT/READ/RSP:
+    - BS/CONNECT/READ/RESULT:
+
+    - MP/MAC/OTA/BEACON:
+        - payload:
+            { 
+                "bs_mac": string,
+                "device": [
+                    {
+                        "mac":string,
+                    }
+                ],
+                "device_type":string,
+                "service":[
+                {
+                    "uuid_type": string,
+                    "factory_uuid": string,
+                    "chrc":[
+                        {
+                            "write_uuid": string,
+                            "notify_uuid": string
+                        }
+                    ]
+                }
+                ],
+                "filename": string,
+                "http_service_ip": string,
+                "http_service_port": string
+            }
+        - 参数说明:
+            bs_mac: 基站MAC地址
+            device: 需要OTA的设备MAC信息
+            mac: 设备MAC
+            device_type: 设备类型 # 01: BCG 02: ⼆代标签
+            service:
+            uuid_type: UUID标识 # 01: 16bit⼚商UUID  02: 128bit⼚商UUID
+            factory_uuid: ⼚商UUID
+            chrc: 属性值
+            write_uuid: 写属性值
+            notify_uuid: 通知属性值
+            filename: ⽂件名称
+            http_service_ip: 存放升级⽂件的http服务器IP地址
+            http_service_port: 存放升级⽂件的http服务器端⼝号
+            #
+        - 主题说明:
+            后台通过该主题下发升级信标指令的数据包,每个数据包最多包含7个设备的MAC(device)。
+            后台通过主题 BS/OTA/STATUS 查看OTA⽂件下载状态;通过主题 BS/OTA/RESULT 确认信标升级状态。
+            只有OTA⽂件下载成功才会对信标进⾏升级。 
+        - 实例 心电衣:
+            {
+                "bs_mac":"4851ab050016",
+                "device": [
+                    {
+                        "mac":"d7d800900100"
+                    }
+                ],
+                "device_type":"01",
+                "service":[
+                    {
+                        "uuid_type":"02",
+                        "factory_uuid":"00002ec78a0e7390e111c20860270000",
+                        "chrc":[
+                            {
+                            "write_uuid":"0100",
+                            "notify_uuid":"0200"
+                            }
+                        ]
+                    }
+                ],
+                "filename": "EW01_V1.0.11_OTA.bin",
+                "http_service_ip": "192.168.2.114",
+                "http_service_port": "100"
+            }
+        #
+    - BS/OTA/BEACON/RSP:
+        - payload:
+            { 
+                "bsmac": string,
+                "result": int
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            result:
+                0 : 指令错误
+                1 : 收到指令消息
+        - 主题说明:
+            基站通过该主题上报是否接收到升级信标指令(MP/OTA/BEACON)的结果(result)。
+        - 实例 心电衣 100s:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "result": 1
+            }        
+        #
+    - BS/OTA/STATUS:
+        - payload:
+            { 
+                "bsmac": string,
+                "result": num
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            result: 
+                0 : OTA⽂件开始下载
+                1 : OTA⽂件下载成功
+                2 : OTA⽂件下载失败
+        - 主题说明:
+            基站在接收到主题 MP/OTA/BEACON 数据后，会下载 OTA ⽂件, 并通过该主题上报下载结果(result)
+        - 实例 心电衣 100s:
+            {
+                "bsmac": "48:51:ab:05:00:16",
+                "result": 0
+            }        
+        #
+    - BS/OTA/RESULT:
+        - payload:
+            { 
+                "bsmac": string,
+                "mac": string,
+                "result": num
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            mac: 设备MAC地址
+            result:
+                0 : OTA升级失败 (⽆法连接,服务发现失败)
+                1 : OTA升级就绪 (连接成功,开始传输数据)
+                2 : OTA升级失败 (数据传输异常)
+                3 : OTA升级成功 (设备已成功升级)
+        - 主题说明:
+            基站通过该主题上报信标升级过程及结果(result)  
+
+    - MP/MAC/REBOOT:
+        - payload:
+            { 
+                "bs_mac": string,
+            }
+        - 参数说明:
+            bs_mac: 基站MAC地址    
+    - BS/REBOOT/RSP:
+        - payload:
+            { 
+                "bsmac": string,
+                "result": int
+            }
+        - 参数说明:
+            bsmac: 基站MAC地址
+            result:
+                0 : 指令错误
+                1 : 收到指令消息,5s后重启
+        - 主题说明:
+            基站通过该主题上报是否接收到重启指令(MP/REBOOT)的结果(result)。

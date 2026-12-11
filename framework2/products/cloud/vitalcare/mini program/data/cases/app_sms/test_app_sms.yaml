@@ -1,0 +1,90 @@
+﻿name: app_sms_register_success_or_valid_code
+mark:
+- live
+steps:
+- request:
+    api: app_sms
+    body:
+      mobile: $test_phone
+      smsmode: 1
+      type: 'null'
+      lang: CN
+- response:
+    json:
+      success: true
+      message: 验证码发送成功!
+      code: 200
+- save_output: {}
+
+---
+name: app_sms_register_repeat_valid_code
+mark:
+- live
+steps:
+- request:
+    api: app_sms
+    body:
+      mobile: $test_phone
+      smsmode: 1
+      type: 'null'
+      lang: CN
+- response:
+    json:
+      success: false
+      message: 验证码10分钟内，仍然有效！
+      code: 0
+- save_output: {}
+
+---
+name: app_sms_invalid_mobile_length
+mark:
+- live
+steps:
+- request:
+    api: app_sms
+    body:
+      mobile: 1596830
+      smsmode: 1
+      type: 'null'
+      lang: CN
+- response:
+    json:
+      success: false
+      message: 短信验证码发送失败,请稍后重试
+- save_output: {}
+
+---
+name: app_sms_invalid_smsmode_3
+mark:
+- live
+steps:
+- request:
+    api: app_sms
+    body:
+      mobile: $test_phone
+      smsmode: 3
+      type: 'null'
+      lang: CN
+- response:
+    json:
+      success: false
+      message: smsmode非法值
+- save_output: {}
+
+---
+name: app_sms_invalid_type
+mark:
+- live
+steps:
+- request:
+    api: app_sms
+    body:
+      mobile: $test_phone
+      smsmode: 1
+      type: '123'
+      lang: CN
+- response:
+    json:
+      success: false
+      message: 参数错误
+- save_output: {}

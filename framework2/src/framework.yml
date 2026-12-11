@@ -1,0 +1,16 @@
+common: framework2.src
+
+git: framework2.src
+proc: framework2.src
+thread: framework2.src
+
+http: framework2.src
+mqtt: framework2.src
+
+# 特定类型数据处理
+lst: framework2.src
+dct: framework2.src
+dcts: framework2.src
+
+# 通用数据类型处理
+data: framework2.src

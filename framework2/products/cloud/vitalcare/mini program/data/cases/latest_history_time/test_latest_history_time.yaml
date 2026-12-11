@@ -1,0 +1,201 @@
+name: latest_history_time_success
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    auth: login
+    body:
+      mac: 4852000000ab
+      userId: '$self_user_id'
+      name: sp
+      lang: CN
+      type: SC02
+- response:
+    json:
+      success: true
+      message: 查询成功
+      code: 200
+- assert_timestamp_positive: {}
+- assert_latest_time_fields:
+    fields:
+    - time
+    - timeStamp
+    - duration
+    - startTime
+    - endTime
+    - isFirst
+    - isOver10Min
+    - lastSuccessTime
+    - lastSuccessTimeStr
+- save_output: {}
+---
+name: latest_history_time_without_optional_success
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    auth: login
+    body:
+      mac: 4852000000ab
+      userId: '$self_user_id'
+      type: SC02
+- response:
+    json:
+      success: true
+      message: 查询成功
+      code: 200
+- assert_timestamp_positive: {}
+- assert_latest_time_fields:
+    fields:
+    - time
+    - timeStamp
+    - duration
+    - startTime
+    - endTime
+    - isFirst
+    - isOver10Min
+    - lastSuccessTime
+    - lastSuccessTimeStr
+- save_output: {}
+---
+name: latest_history_time_empty_mac
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    auth: login
+    body:
+      mac: ''
+      userId: '$self_user_id'
+      name: sp
+      lang: CN
+      type: SC02
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_history_time_unknown_mac
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    auth: login
+    body:
+      mac: '485200999999'
+      userId: '$self_user_id'
+      name: sp
+      lang: CN
+      type: SC02
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_history_time_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    auth: login
+    body:
+      mac: 4852000000ab
+      name: sp
+      lang: CN
+      type: SC02
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_history_time_missing_mac
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    auth: login
+    body:
+      userId: '$self_user_id'
+      name: sp
+      lang: CN
+      type: SC02
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_history_time_missing_type
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    auth: login
+    body:
+      mac: 4852000000ab
+      userId: '$self_user_id'
+      name: sp
+      lang: CN
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_history_time_invalid_type
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    auth: login
+    body:
+      mac: 4852000000ab
+      userId: '$self_user_id'
+      name: sp
+      lang: CN
+      type: ABC
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_history_time_no_token
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    body:
+      mac: 4852000000ab
+      userId: '$self_user_id'
+      name: sp
+      lang: CN
+      type: SC02
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_history_time_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: latest_history_time
+    body:
+      mac: 4852000000ab
+      userId: '$self_user_id'
+      name: sp
+      lang: CN
+      type: SC02
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

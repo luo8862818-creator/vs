@@ -1,0 +1,72 @@
+[
+  {
+    "height": 15.5588,
+    "mapId": "map1",
+    "num": 10,
+    "originPx": 0.026991766,
+    "originPy": 0.013527156,
+    "personData": [
+      {
+        "level": 3,
+        "loc": [1.1, 2.2],
+        "name": "张飞飞呀33",
+        "roomId": "2109",
+        "sn": "1111",
+        "warnReason": "hr",
+        "warnReasonMsg": "心率异常"
+      }
+    ],
+    "roomId": "2109",
+    "width": 8.7942
+  },
+  {
+    "height": 0,
+    "mapId": "map4",
+    "num": 1,
+    "originPx": 0,
+    "originPy": 0,
+    "personData": [
+      {
+        "level": 2,
+        "loc": [3.3, 4.4],
+        "name": "小凶许",
+        "roomId": "2104",
+        "sn": "2222",
+        "warnReason": "temp",
+        "warnReasonMsg": "颈温异常"
+      }
+    ],
+    "roomId": "2104",
+    "width": 0
+  },
+  {
+    "height": 0,
+    "mapId": "map4",
+    "num": 123,
+    "originPx": 0,
+    "originPy": 0,
+    "personData": [],
+    "roomId": "123",
+    "roomLength": 1.3,
+    "roomWidth": 1.5,
+    "roomX": 11,
+    "roomY": 22,
+    "width": 0
+  },
+  {
+    "height": 0,
+    "mapId": "map3",
+    "num": 3,
+    "originPx": 0,
+    "originPy": 0,
+    "personData": [
+      {
+        "name": "我是一个大测试",
+        "roomId": "2108",
+        "sn": "1-01-01-20240830-30-006"
+      }
+    ],
+    "roomId": "2108",
+    "width": 0
+  }
+]

@@ -1,0 +1,20 @@
+# 接口文档: https://kdocs.cn/l/ct0YDSjSOlB3
+    # 订阅
+    # 取消订阅
+    # 信标消息上报
+
+name: le_udp
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'SUBSCRIBE_ADDRESS'
+        value: '${E.ARM.IP}'
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - common::sleep:
+        seconds: 5 # 30
+
+    - subscribe_udp:
+    - unsubscribe:  

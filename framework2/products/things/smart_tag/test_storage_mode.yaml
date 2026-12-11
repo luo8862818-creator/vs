@@ -1,0 +1,23 @@
+test_name: BLE storage mode switch test
+mark:
+- parametrize:
+    keys: cmd, expected_mode, desc
+    vals:
+    - ['01020b01', '仓储模式', 'switch_to_storage']
+    - ['01020b02', '性能模式', 'switch_to_performance']
+    - ['01020b01', '仓储模式', 'restore_storage']
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+    notify_uuid: '0000fff9-0000-1000-8000-00805f9b34fb'
+- ble::mode_switch:
+    command: ${cmd}
+    expected_mode: ${expected_mode}
+    verify_timeout: 30
+    scan_attempts: 3
+    path: mode_switched
+    expected:
+      operator: eq
+      value: true

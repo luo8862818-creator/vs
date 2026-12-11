@@ -1,0 +1,30 @@
+# https://devops.aliyun.com/testhub/case/RFQE-513# 《标签数据更新频率: 1s > 160ms》
+
+name: mm
+mark:
+    - full_auto
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+steps:
+    # - common::ssh: # start
+    #     step: proc::run
+    #     name: svr_restart
+    # - http::gets_pre: 
+    #     url: ${url_beacon1()}
+
+    - http::gets: # debug输出太多
+        url: ${url_beacon1()}
+        interval: 0.01 # 误差在10ms以内
+        timeout: 10
+    - dcts::get: # debug输出太多
+        path: 'updatedAt'
+    - lst::occur:
+        debug: True
+    - dct::vlist:
+        debug: True
+    - lst::remove_fl:
+        debug: True
+    - lst::maxmin:
+        debug: True

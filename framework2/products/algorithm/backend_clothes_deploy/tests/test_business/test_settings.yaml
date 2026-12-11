@@ -1,0 +1,44 @@
+# AGLW-7 用户设置：时区/衣物类型/算法参数/舒适度/用户信息
+- name: "AGLW-7-10 设置时区成功(先初始化用户)"
+  steps:
+    - init_alg: {username: "yw7_set1"}
+    - set_timezone: {username: "yw7_set1", tz: 8}
+    - assert_ok: {}
+
+- name: "AGLW-7-11 设置衣物类型成功"
+  steps:
+    - init_alg: {username: "yw7_set2"}
+    - set_clothes_type: {username: "yw7_set2", clothes_type: 1}
+    - assert_ok: {}
+
+- name: "AGLW-7-12 SetParams 成功返回 1(特殊语义)"
+  steps:
+    - set_params: {username: "yw7_set3", code: 1, value: 0.5}
+    - assert_value: {op: "eq", value: 1}
+
+- name: "AGLW-7-13 HumiToComfortLevel 干燥(10)→-1"
+  steps:
+    - humi_to_comfort: {humi: 10}
+    - assert_value: {op: "eq", value: -1}
+
+- name: "AGLW-7-14 HumiToComfortLevel 舒适(50)→0"
+  steps:
+    - humi_to_comfort: {humi: 50}
+    - assert_value: {op: "eq", value: 0}
+
+- name: "AGLW-7-15 HumiToComfortLevel 潮湿(90)→1"
+  steps:
+    - humi_to_comfort: {humi: 90}
+    - assert_value: {op: "eq", value: 1}
+
+- name: "AGLW-7-16 更新用户信息成功(先初始化用户)"
+  steps:
+    - init_alg: {username: "yw7_set4"}
+    - update_user_info: {username: "yw7_set4", gender: 1, age: 30, height: 175, weight: 70}
+    - assert_ok: {}
+
+- name: "AGLW-7-17 SetSyncTime 同步时间列表成功"
+  steps:
+    - init_alg: {username: "yw7_set5"}
+    - set_sync_time: {username: "yw7_set5", ts_list: [1700000000000, 1700003600000, 1700007200000]}
+    - assert_ok: {}

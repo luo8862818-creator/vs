@@ -1,0 +1,83 @@
+# -*- coding: utf-8 -*-
+# 智能服装睡眠算法与 SC01 睡眠接口（AGLW-3）
+# 数据对齐 backend_clothes/datas/second_generation_label/
+
+- name: "AGLW-3-01 二代标签正常睡眠 - zxy_20251211"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal", file_path: "datas/second_generation_label/nomal/zxy_20251211_4852001d0100_start_ts=1765473180-end_ts=1765497300.csv"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-02 二代标签正常睡眠 - jyl_20260728"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal2", file_path: "datas/second_generation_label/nomal/jyl_20260728_485202000336_start_ts=1785252600-end_ts=1785280680.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-03 二代标签正常睡眠 - zl_20260804"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal3", file_path: "datas/second_generation_label/nomal/zl_20260804_485201000d26_start_ts=1785777420-end_ts=1785805980.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-04 二代标签正常睡眠 - zl_20260805"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal4", file_path: "datas/second_generation_label/nomal/zl_20260805_485201000d26_start_ts=1785866400-end_ts=1785890520.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-05 二代标签正常睡眠 - zl_20260811"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal5", file_path: "datas/second_generation_label/nomal/zl_20260811_485201000d26_start_ts=1786385127-end_ts=1786410000.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-06 二代标签正常睡眠 - zl_20260816"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal6", file_path: "datas/second_generation_label/nomal/zl_20260816_485201000d26_start_ts=1786821660-end_ts=1786844280.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-07 二代标签正常睡眠 - zl_20260903"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal7", file_path: "datas/second_generation_label/nomal/zl_20260903_485201000d26_start_ts=1788370500-end_ts=1788396360.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-08 二代标签正常睡眠 - zl_20260904"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal8", file_path: "datas/second_generation_label/nomal/zl_20260904_485201000d26_start_ts=1788455640-end_ts=1788483600.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-09 二代标签正常睡眠 - zl_20260920"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal9", file_path: "datas/second_generation_label/nomal/zl_20260920_485201000d26_start_ts=1789838880-end_ts=1789864620.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-10 二代标签正常睡眠 - zl_20260910"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal10", file_path: "datas/second_generation_label/nomal/zl_20260910_c4d10400000d_start_ts=1788974280-end_ts=1789002000.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-11 二代标签正常睡眠 - zl_20260921"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal11", file_path: "datas/second_generation_label/nomal/zl_20260921_485201000d26_start_ts=1789928160-end_ts=1789953000.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-12 二代标签正常睡眠 - zl_20261104"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_normal12", file_path: "datas/second_generation_label/nomal/zl_20261104_485201000494_start_ts=1793727900-end_ts=1793750640.txt"}
+    - assert_sleep_ok: {}
+
+- name: "AGLW-3-13 二代标签无人 - nobody_20260726"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_nobody1", file_path: "datas/second_generation_label/nobody/nobody_20260726_485200ba0600_start_ts=0-end_ts=0.txt"}
+    - assert_sleep_no_data: {}
+
+- name: "AGLW-3-14 二代标签无人 - nobody_20260727_2"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_nobody2", file_path: "datas/second_generation_label/nobody/nobody_20260727_485200ba0600_start_ts=0-end_ts=0_2.txt"}
+    - assert_sleep_no_data: {}
+
+- name: "AGLW-3-15 二代标签无人 - nobody_20260727"
+  steps:
+    - get_sleep_for_clothes: {username: "yw3_nobody3", file_path: "datas/second_generation_label/nobody/nobody_20260727_485200ba0600_start_ts=0-end_ts=0.txt"}
+    - assert_sleep_no_data: {}
+
+- name: "AGLW-3-16 SC01睡眠接口正常返回"
+  steps:
+    - get_sleep_for_sc01: {username: "yw3_sc01"}
+    - assert_sleep_no_data: {}

@@ -1,0 +1,5 @@
+name: c1
+mark:
+    - to_input
+steps:
+    - ~:

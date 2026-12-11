@@ -1,0 +1,65 @@
+# 优化定位界面 - 定位界面端口可配置，LOCATION_PORT，默认5002
+
+name: c1 accessible
+mark:
+    - parametrize:
+        - i, location_port
+        - [
+            [i1, 5002], 
+            [i2, 5003],
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'HTTP_PORT'
+        value: ${port8()}
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'LOCATION_PORT'
+        value: ${location_port}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - common::sleep:
+        seconds: 5
+
+    # 可成功访问
+    - http::gets_pre: 
+        url: http://${E.ARM.IP}:${location_port}/
+---
+name: c2 err
+vars:
+    s: 15 # sleep时间要足够
+mark:
+    - usefixtures:
+        - ini_init_m # 破坏性测试后，需恢复环境
+    - parametrize:
+        - location_port
+        - ['${port8()}']
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'LOCATION_PORT'
+        value: ${location_port}
+    
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - common::sleep:
+        seconds: ${s}
+
+    - common::ssh: # 有错误日志
+        step: location_engine.src.log::log.filter
+        debug: true
+    - common::dct.get:
+        path: 'output'
+        debug: true
+    - data::type_to:
+        type: has_err
+        expected:
+            value: 1
+        debug: true

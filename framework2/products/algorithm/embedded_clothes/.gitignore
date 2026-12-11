@@ -1,0 +1,7 @@
+logs/
+report/
+__pycache__/
+*.pyc
+*.log
+.venv/
+.tools/

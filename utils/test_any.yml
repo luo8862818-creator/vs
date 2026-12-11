@@ -1,0 +1,7 @@
+# 含单步调试工具
+
+name: any1
+steps:
+    - some:
+        debug: true
+

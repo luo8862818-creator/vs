@@ -1,0 +1,12 @@
+产品:
+    USB 蓝牙网关
+    req https://devops.aliyun.com/projex/project/4dc511a11700623d48a83a5fcb/req#viewIdentifier=dd5490e3dabfc5543fc8a643cf
+
+r00:
+    # 用例模板(选择路径/路径完善、参数组合)
+    - steps.yml: s steps 路径 # 文件名step.yml会有语法错误提示
+    - paras.yml: p params 参数组合(某路径下的某具体场景)
+
+run:
+    cd .\repo\att\vs\
+    clear; python -B -m pytest -k 'usb and r03'

@@ -1,0 +1,10 @@
+test_name: BLE physical condition test
+steps:
+- ble::scan:
+    mac: '48:51:00:48:05:00'
+    duration: 30
+    collect: manufacturer
+    path: work_mode_desc
+    expected:
+      operator: ne
+      value: '无效值'

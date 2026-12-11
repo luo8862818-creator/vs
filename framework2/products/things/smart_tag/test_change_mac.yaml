@@ -1,0 +1,26 @@
+test_name: BLE MAC address change test
+mark:
+- parametrize:
+    keys: cmd, name, target_mac, expected_resp, reset_cmd, should_change
+    vals:
+    - ['010707485100480600', 'legal_mac_1', '48:51:00:48:06:00', '010101', '030102', true]
+    - ['010707FFFFFFFFFFFF', 'illegal_mac_FF', 'FF:FF:FF:FF:FF:FF', '010102', '030102', false]
+    - ['010707485100480700', 'legal_mac_2', '48:51:00:48:07:00', '010101', '030102', true]
+    - ['010707485100480500', 'restore_mac', '48:51:00:48:05:00', '010101', '030102', true]
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+    notify_uuid: '0000fff9-0000-1000-8000-00805f9b34fb'
+- ble::mac_test:
+    command: ${cmd}
+    target_mac: ${target_mac}
+    expected_response: ${expected_resp}
+    reset_command: ${reset_cmd}
+    should_change: ${should_change}
+    scan_duration: 10
+    path: mac_changed
+    expected:
+      operator: eq
+      value: true

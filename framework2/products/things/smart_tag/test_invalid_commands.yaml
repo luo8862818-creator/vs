@@ -1,0 +1,27 @@
+test_name: BLE invalid command test
+mark:
+- parametrize:
+    keys: cmd, expected
+    vals:
+    - ['01020900', '010102']
+    - ['01020919', '010102']
+    - ['01020aff', '010102']
+    - ['01020203', '010102']
+    - ['01020b04', '010102']
+    - ['01020414', '010102']
+    - ['01020614', '010102']
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+    notify_uuid: '0000fff9-0000-1000-8000-00805f9b34fb'
+- ble::write:
+    data: ${cmd}
+- ble::notify:
+    timeout: 3
+    path: response
+    expected:
+      operator: eq
+      value: ${expected}
+- ble::disconnect: {}

@@ -1,0 +1,29 @@
+name: music_flow_cancel_loved_then_query
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '10'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- request:
+    api: music_get_list
+    auth: login
+    body:
+      userId: '$self_user_id'
+      lang: CN
+- response:
+    json:
+      success: true
+      code: 200
+- assert_music_loved:
+    musicId: '10'
+    isLoved: 0
+- save_output: {}

@@ -1,0 +1,79 @@
+name: 实时运动强度 - 走路 - 6.25Hz - 20250804-增长趋势
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/walk/normal/unknown/sr-6.25-20250804-213741-nqc-walk-step-494.txt"
+  - assert_realtime_intensity_trend: {}
+
+---
+name: 实时运动强度 - 走路 - 6.25Hz - 20250804-检出安静
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/walk/normal/unknown/sr-6.25-20250804-213741-nqc-walk-step-494.txt"
+  - assert_realtime_intensity_zero_exist: {}
+      
+
+---
+name: 运动强度 - 走路 - 6.25Hz - 20250804
+steps :
+  - get_intensity :
+      sr: 6.25
+      path: "./datas/walk/normal/unknown/sr-6.25-20250804-213741-nqc-walk-step-494.txt"
+  - assert_intensity_range: {}   
+---
+name: 实时运动强度 - 扶手-走跑 - 12.5Hz - 20261110-dsx
+steps:
+  - get_realtime_intensity:
+      sr: 12.5
+      path: "./datas/switch/sr-13-20261110-dsx-walk-run-step-418.txt"
+  - assert_realtime_intensity_rise_trend: {}
+---
+name: 实时运动强度 - 扶手-跑走 - 12.5Hz - 20261110-dsx
+steps:
+  - get_realtime_intensity:
+      sr: 12.5
+      path: "./datas/switch/sr-13-20261110-dsx-run-walk-step-434.txt"
+  - assert_realtime_intensity_down_trend: {}
+---
+name: 实时运动强度 - 扶手-走跑 - 12.5Hz - 20261110-zl
+steps:
+  - get_realtime_intensity:
+      sr: 12.5
+      path: "./datas/switch/sr-13-20261110-zl-walk-run-step-390.txt"
+  - assert_realtime_intensity_rise_trend: {}
+---
+name: 实时运动强度 - 扶手-跑走 - 12.5Hz - 20261110-zl
+steps:
+  - get_realtime_intensity:
+      sr: 12.5
+      path: "./datas/switch/sr-13-20261110-zl-run-walk-step-432.txt"
+  - assert_realtime_intensity_down_trend: {}
+---
+name: 实时运动强度 - 扶手-走跑 - 6.25Hz - 20261110-dsx
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/switch/sr-6-20261110-dsx-walk-run-step-418.txt"
+  - assert_realtime_intensity_rise_trend: {}
+---
+name: 实时运动强度 - 扶手-跑走 - 6.25Hz - 20261110-dsx
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/switch/sr-6-20261110-dsx-run-walk-step-434.txt"
+  - assert_realtime_intensity_down_trend: {}
+---
+name: 实时运动强度 - 扶手-走跑 - 6.25Hz - 20261110-zl
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/switch/sr-6-20261110-zl-walk-run-step-390.txt"
+  - assert_realtime_intensity_rise_trend: {}
+---
+name: 实时运动强度 - 扶手-跑走 - 6.25Hz - 20261110-zl
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/switch/sr-6-20261110-zl-run-walk-step-432.txt"
+  - assert_realtime_intensity_down_trend: {}

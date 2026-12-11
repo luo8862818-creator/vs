@@ -1,0 +1,80 @@
+# test.yml的变种（注意框架性质的集中统一维护）
+
+name: mm # https://devops.aliyun.com/testhub/case/RFQE-518# 《支持MQTT响应主题》
+mark:
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+    - parametrize: # i1 过程选择
+        - i1, is_muti_thread
+        - [
+            [i11, 0],
+        ]
+    - parametrize: # i2 过程裁剪
+        - i2, publish # 一定subscribe
+        - [
+            [i22, 1],
+        ]
+
+    - parametrize: # i3 发布
+        - i3, topic_p, payload, filter1, filter2
+        - [
+            [i31, "MP/${BS.1.N}/CONFIG", {"bs_mac": "${BS.1.N}", "broadcast_rate": 0}, "${BS.1.Y}", "${BS.1.YL}"],
+            [i32, "MP/${BS.2.N}/CONFIG", {"bs_mac": "${BS.2.N}", "broadcast_rate": 0}, "${BS.2.Y}", "${BS.2.YL}"],
+            [i33, "MP/${BS.3.N}/CONFIG", {"bs_mac": "${BS.3.N}", "broadcast_rate": 0}, "${BS.3.Y}", "${BS.3.YL}"],
+            [i34, "MP/${BS.4.N}/CONFIG", {"bs_mac": "${BS.4.N}", "broadcast_rate": 0}, "${BS.4.Y}", "${BS.4.YL}"],
+        ]
+    - parametrize: # i4 订阅
+        - i4, topic_s
+        - [
+            [i41, BS/CONFIG/RSP    ],
+            [i42, BS/CONFIG/RESULT ],
+
+            [i43, BS/BROADCAST     ],
+        ]
+
+    - parametrize: # i5 消息循环
+        - i5, timeout, stop_on_message
+        - [
+            [i51, 1000, 1],
+        ]
+    - parametrize: # i6 数据处理
+        - i6, data1, data2
+        - [
+            [i62, 0, 1],
+        ]
+steps:
+    - mqtt::start:
+        #
+
+    - mqtt::publish: # 发布（如果放在订阅后,即使sleep,也等不到publish起作用）
+        topic: ${topic_p}
+        payload: ${payload}
+        run: ${publish}
+
+    - mqtt::userdata_set:
+        filter: ${filter1}
+        debug: 0
+    - mqtt::subscribe: # 订阅
+        topic: ${topic_s}
+        #
+
+    - mqtt::message_loop: # 单线程方案
+        timeout: ${timeout}
+        stop_on_message: ${stop_on_message}
+        skip: ${is_muti_thread}
+        #
+    - mqtt::stop:
+        skip: ${is_muti_thread}
+    
+    - dcts::filter: # data2
+        key: bsmac
+        value: ${filter2}
+        run: ${data2}
+    - lst::first:
+        expected:
+            operator: ne
+            value: []
+        debug: true
+        run: ${data2}

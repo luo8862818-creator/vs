@@ -1,0 +1,54 @@
+name: family_flow_qrcode_invite_reject
+mark:
+- live
+steps:
+- request:
+    api: family_unfollow
+    auth: login
+    body:
+      userId: '$self_user_id'
+      followId: '$friend_user_id'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+      result: 取消成功
+- request:
+    api: family_follow
+    auth: login
+    body:
+      code: b6c2b70e34464416a32a7ee19115e051c3d80c0885487b89e2b935e865f75537
+      userId: '$self_user_id'
+      lang: CN
+      targetId: '$friend_user_id'
+- response:
+    json:
+      success: true
+      message: 已发送申请，等待对方验证通过
+      code: 200
+      result: 已发送申请，等待对方验证通过
+- request:
+    api: family_invite_pending
+    auth: login
+    query:
+      id: '$friend_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- extract:
+    invite_id: result.0.id
+- request:
+    api: family_invite_confirm
+    auth: login
+    body:
+      id: $invite_id
+      action: 0
+- response:
+    json:
+      success: true
+      message: 拒绝成功
+      code: 200
+      result: 拒绝成功
+- save_output: {}

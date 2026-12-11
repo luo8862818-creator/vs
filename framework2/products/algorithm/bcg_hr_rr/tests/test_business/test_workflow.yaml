@@ -1,0 +1,20 @@
+# -*- coding: utf-8 -*-
+# 工作流测试用例
+
+---
+name: 完整工作流测试 - 20260626-zl
+steps:
+  - run_complete_workflow:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-26-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+      sr: 64
+  - assert_workflow_result:
+
+---
+name: 完整工作流测试 - 20260630-zl
+steps:
+  - run_complete_workflow:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-30-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+      sr: 64
+  - assert_workflow_result:

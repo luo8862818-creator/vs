@@ -1,0 +1,101 @@
+# TC-LE-19 定位精度
+    # location accuracy
+
+name: mm
+vars:
+    distance_real: 1.9
+    interval: 5
+    time_locate: 60 # × 30
+mark:
+    - parametrize: # 概率性的(概率统计,按指定间隔时间重复若干次)
+        - i, f, s, mark # fixture, sleep
+        - [
+            [i1, 1, 0, random], # ×:1
+            [i2, 0, 1, random], # ×:1 # 如果单独运行，需要设置f
+            [i3, 0, 1, random], # ×:2
+            [i4, 0, 1, random], # ×:1
+            [i5, 0, 1, random], # ×:1
+        ]
+steps:
+    # 前置 ---------------------------------------------------------------
+        # 过程裁剪方案（过程参数）
+            # 统一 yml step 框架
+        # 或可考虑fixture方案)
+    - common::ssh: # csv.clr
+        step: location_engine.src.csv::clr
+        run: ${f}
+
+    - common::ssh: # T
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.T.MAC}'}
+        run: ${f}
+
+    - common::ssh: # X
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.T.MAC}
+        field: X
+        value: 0
+        run: ${f}
+        #
+    - common::ssh: # Y
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.T.MAC}
+        field: Y
+        value: 0
+        run: ${f}
+        #
+    - common::ssh: # Z
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.T.MAC}
+        field: Z
+        value: ${BS.T.Z}
+        run: ${f}
+        #
+
+    - common::ssh: # FILTER_TAG
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: FILTER_TAG
+        value: ''
+        run: ${f}
+        #
+    - common::ssh: # DEFAULT_BEACON_HEIGHT
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: DEFAULT_BEACON_HEIGHT
+        value: ${BEACON.H.R}
+        run: ${f}
+        #
+    - common::ssh: # WALL_FILTERS
+        step: location_engine.src.ini::set
+        section: POST
+        key: WALL_FILTERS
+        value: 0
+        run: ${f}
+        #
+    # 前置 ---------------------------------------------------------------
+
+    - common::sleep: # 前置（如果后置，可能因中途失败执行不到）
+        seconds: ${interval}
+        run: ${s}
+        
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+        #
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+        #
+
+    - common::sleep: # 等BS定出位来
+        seconds: ${time_locate}
+
+    - http::gets: # 获取信标位置信息
+        url: ${url_beacon1()}
+        debug: true
+    - u::position_offset: # 计算位置偏差, 预期 < 1m
+        distance_real: ${distance_real}
+        expected:
+            operator: <
+            value: 1.0
+        debug: true

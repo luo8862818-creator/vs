@@ -1,0 +1,27 @@
+test_name: BLE broadcast period test
+mark:
+- parametrize:
+    keys: cmd, name, expected_period
+    vals:
+    - ['01020801', 'period_60s', 60]
+    - ['01020802', 'period_120s', 120]
+    - ['01020803', 'period_180s', 180]
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+- ble::write:
+    data: ${cmd}
+- ble::disconnect: {}
+- ble::scan:
+    mac: '48:51:00:48:05:00'
+    duration: 420
+    collect: periods
+    active_duration: 10
+    expected_period: ${expected_period}
+    allowed_error: 0.2
+    path: validated
+    expected:
+      operator: eq
+      value: true

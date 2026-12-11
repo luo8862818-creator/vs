@@ -1,0 +1,17 @@
+name: 压力指数趋势 - 温度样本 - 10Hz
+steps:
+  - get_pressure_index_list:
+      sr: 10
+      path: "./datas/temp/sr-10-temperature-up.txt"
+      category: temperature
+      interval_seconds: 5
+  - assert_pressure_trend:
+---
+name: 压力指数趋势 - 湿度样本 - 10Hz
+steps:
+  - get_pressure_index_list:
+      sr: 10
+      path: "./datas/humi/sr-10-humidity-up.txt"
+      category: humidity
+      interval_seconds: 5
+  - assert_pressure_trend:

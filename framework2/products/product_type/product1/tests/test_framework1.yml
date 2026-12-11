@@ -1,0 +1,80 @@
+name: p
+vars:
+    timeout: 30
+mark:
+    # - skip
+
+    - parametrize: # fixture example
+        - example
+        - [{'run': 1, 'debug': 1}] # 多变量时,要再加一层列表
+        - True
+    - parametrize: # a
+        - a
+        - [1, 2]
+    - parametrize: # b
+        - b
+        - [2, 3]
+    - parametrize: # value
+        - value
+        - [3, 4]
+    - parametrize: # comment
+        [c, [c]]
+
+    # 笛卡尔mark（单个 and）（可进一步简化采用'ID方式'）
+    - when:
+        a: 2
+        b: 3
+        value: 3
+      skip: 'skip this combination'
+    - when:
+        a: 2
+        b: 3
+        value: 4
+      skip: 'skip this combination'
+
+    # 笛卡尔mark（部分 or）(默认全skip, 逐步放开)
+    - when:
+        a: 2
+      skip:
+    - when:
+        b: 3
+      skip:
+    - when:
+        value: 3
+      skip:
+
+    # 笛卡尔mark（自定义mark）
+    # - when:
+    #     a: 2
+    #   custom_mark: 'custom marker'
+
+    - comment: # 还是单一 parametrize 可行些（笛卡尔组合太多,不可穷尽）
+        # 多 parametrize 分类：过程裁剪、参数、预期
+        # 单 parametrize 分类：通过排版间隔实现（可读）
+steps:
+    - product1.src.example::example:
+        desc: step
+        a: ${a}
+        b: ${b}
+        expected:
+            operator: eq
+            value: ${value}
+        debug: true
+        # run: false
+        # skip: true
+
+    - product1.src.example::example: # global_var_py
+        a: ${a}
+        b: ${b}
+        expected:
+            operator: eq
+            value: ${global_var_py}
+        run: false
+
+    - product1.src.example::example: # global_var_yml
+        a: ${a}
+        b: ${b}
+        expected:
+            operator: eq
+            value: ${global_var_yml}
+        run: false

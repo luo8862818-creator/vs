@@ -1,0 +1,4 @@
+uploadHistoryReport:
+  response:
+    msg: "文件上传成功"
+    code: 200

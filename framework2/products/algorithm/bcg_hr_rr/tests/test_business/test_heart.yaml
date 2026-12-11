@@ -1,0 +1,218 @@
+# -*- coding: utf-8 -*-
+# 心率业务测试用例
+
+---
+name: 心率相关性测试 - 20260626-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-26-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-26-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate"
+  - assert_correlation: 0.5
+
+---
+name: 心率相关性测试 - 20260630-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-30-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-30-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate"
+  - assert_correlation: 0.5
+
+---
+name: 心率准确度测试 - 20260626-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-26-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-26-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate"
+  - assert_accuracy: 0.8
+
+---
+name: 心率准确度测试 - 20260630-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-30-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-30-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate"
+  - assert_accuracy: 0.8
+
+---
+name: 心率准确度测试 - 20261015-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-15-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-15-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate"
+  - assert_accuracy: 0.8
+
+---
+name: 心率相关性测试 - 20261015-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-15-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-15-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate"
+  - assert_correlation: 0.5
+
+---
+name: 心率准确度测试 - 20261016-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-16-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-16-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate"
+  - assert_accuracy: 0.8
+
+---
+name: 心率相关性测试 - 20261016-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-16-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-16-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate"
+  - assert_correlation: 0.5  
+
+---
+name: 心率准确度测试 - 20261020-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-20-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-20-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate"
+  - assert_accuracy: 0.8
+
+---
+name: 心率相关性测试 - 20261020-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-20-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-20-2-zl-1-999-singlesensor_zengyi-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate"
+  - assert_correlation: 0.5  
+
+---
+name: 心率准确度测试 - 20261027-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-27-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-27-2-zl-1-999-singlesensor_无增益-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate"
+  - assert_accuracy: 0.8  
+
+---
+name: 心率相关性测试 - 20261027-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-27-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-27-2-zl-1-999-singlesensor_无增益-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate"
+  - assert_correlation: 0.5    
+
+---
+name: 心率准确度测试 - 20261028-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-28-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-28-2-zl-1-999-singlesensor_无增益-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate"
+  - assert_accuracy: 0.8  
+
+---
+name: 心率相关性测试 - 20261028-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-28-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-28-2-zl-1-999-singlesensor_无增益-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate"
+  - assert_correlation: 0.5   
+
+---
+name: 心率准确度测试 - 20261029-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-29-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-29-2-zl-1-999-singlesensor_无增益-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate"
+  - assert_accuracy: 0.8   
+
+---
+name: 心率相关性测试 - 20261029-zl
+steps:
+  - get_heart_rate:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-29-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-29-2-zl-1-999-singlesensor_无增益-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate"
+  - assert_correlation: 0.5   

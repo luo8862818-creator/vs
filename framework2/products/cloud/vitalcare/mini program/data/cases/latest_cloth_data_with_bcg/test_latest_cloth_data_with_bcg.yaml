@@ -1,0 +1,173 @@
+name: latest_cloth_data_with_bcg_zone_8_success
+mark:
+- live
+steps:
+- request:
+    api: latest_cloth_data_with_bcg
+    auth: login
+    body:
+      userId: '$self_user_id'
+      zoneId: 8
+- response:
+    json:
+      success: true
+      message: 查询成功
+      code: 200
+- assert_required_fields:
+    fields:
+    - result.temp
+    - result.sweat
+    - result.hr
+    - result.resp
+    - result.stress
+    - result.tiredness
+    - result.highBpRiskIndex
+    - result.bcgStatus
+    - result.electricQuantity
+    - result.mode
+    - result.mac
+    - result.time
+    - result.onlineNum
+    - result.statusName
+    - result.statusNameEn
+    - result.pic
+    array_items:
+    - path: result.deviceBat
+      min_length: 1
+      fields:
+      - mac
+      - bat
+      - version
+      - wearFlag
+      - currMode
+- save_output: {}
+---
+name: latest_cloth_data_with_bcg_zone_5_success
+mark:
+- live
+steps:
+- request:
+    api: latest_cloth_data_with_bcg
+    auth: login
+    body:
+      userId: '$self_user_id'
+      zoneId: 5
+- response:
+    json:
+      success: true
+      code: 200
+- assert_required_fields:
+    fields:
+    - result.temp
+    - result.sweat
+    - result.hr
+    - result.resp
+    - result.stress
+    - result.tiredness
+    - result.highBpRiskIndex
+    - result.bcgStatus
+    - result.electricQuantity
+    - result.mode
+    - result.mac
+    - result.time
+    - result.onlineNum
+    array_items:
+    - path: result.deviceBat
+      min_length: 1
+      fields:
+      - mac
+      - bat
+      - version
+      - wearFlag
+      - currMode
+- save_output: {}
+---
+name: latest_cloth_data_with_bcg_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: latest_cloth_data_with_bcg
+    auth: login
+    body:
+      zoneId: 8
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: latest_cloth_data_with_bcg_missing_zone_id
+mark:
+- live
+steps:
+- request:
+    api: latest_cloth_data_with_bcg
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: latest_cloth_data_with_bcg_invalid_user_id
+mark:
+- live
+steps:
+- request:
+    api: latest_cloth_data_with_bcg
+    auth: login
+    body:
+      userId: '999999999'
+      zoneId: 8
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: latest_cloth_data_with_bcg_invalid_zone_id
+mark:
+- live
+steps:
+- request:
+    api: latest_cloth_data_with_bcg
+    auth: login
+    body:
+      userId: '2009563602028052482'
+      zoneId: abc
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_cloth_data_with_bcg_no_token
+mark:
+- live
+steps:
+- request:
+    api: latest_cloth_data_with_bcg
+    body:
+      userId: '$self_user_id'
+      zoneId: 8
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: latest_cloth_data_with_bcg_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: latest_cloth_data_with_bcg
+    body:
+      userId: '$self_user_id'
+      zoneId: 8
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

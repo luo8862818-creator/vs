@@ -1,0 +1,22 @@
+name: c1 filter # 拼写错误
+mark:
+    - parametrize:
+        - i, key, e, mark
+        - [
+            [i1, calc, 1, random], 
+            [i2, clac, 0, 0],
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.log::log.filter
+        pattern: .*${key}.*
+        debug: true
+
+    - dct::get:
+        path: 'output'
+        debug: true
+    - data::type_to:
+        type: has_key
+        expected:
+            value: ${e}
+        debug: true

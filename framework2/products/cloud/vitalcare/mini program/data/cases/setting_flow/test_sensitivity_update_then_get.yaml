@@ -1,0 +1,165 @@
+name: setting_flow_update_1_then_get
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 1
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+- request:
+    api: setting_get_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      message: ''
+      code: 200
+      result.userId: '$self_user_id'
+      result.sensitivity: 1
+- save_output: {}
+---
+name: setting_flow_update_2_then_get
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 2
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+- request:
+    api: setting_get_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      message: ''
+      code: 200
+      result.userId: '$self_user_id'
+      result.sensitivity: 2
+- save_output: {}
+---
+name: setting_flow_update_3_then_get
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 3
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+- request:
+    api: setting_get_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      message: ''
+      code: 200
+      result.userId: '$self_user_id'
+      result.sensitivity: 3
+- save_output: {}
+---
+name: setting_flow_update_0_invalid_then_get_unchanged
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 3
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 0
+- response:
+    json:
+      success: false
+      message: 灵敏度最小值为1;
+      code: 500
+- request:
+    api: setting_get_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      message: ''
+      code: 200
+      result.userId: '$self_user_id'
+      result.sensitivity: 3
+- save_output: {}
+---
+name: setting_flow_invalid_update_then_get_unchanged
+mark:
+- live
+steps:
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: 3
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+- request:
+    api: setting_update_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+      sensitivity: -20
+- response:
+    json:
+      success: false
+      code: 500
+- request:
+    api: setting_get_sensitivity
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      message: ''
+      code: 200
+      result.userId: '$self_user_id'
+      result.sensitivity: 3
+- save_output: {}

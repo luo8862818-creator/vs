@@ -1,0 +1,124 @@
+﻿name: app_cancel_user_no_token
+mark:
+- live
+steps:
+- request:
+    api: app_login
+    body:
+      username: $test_phone
+      password: $login_password
+      type: sp_ios
+      lang: EN
+      zoneId: 8.0
+- response:
+    json:
+      success: true
+      code: 200
+    token_required: true
+- extract:
+    app_user_id: result.userInfo.id
+- request:
+    api: app_cancel_user
+    token: ''
+    body:
+      userId: $app_user_id
+- response:
+    json:
+      success: false
+- save_output: {}
+
+---
+name: app_cancel_user_not_exist_user_id
+mark:
+- live
+steps:
+- request:
+    api: app_login
+    body:
+      username: $test_phone
+      password: $login_password
+      type: sp_ios
+      lang: EN
+      zoneId: 8.0
+- response:
+    json:
+      success: true
+      code: 200
+    token_required: true
+- extract:
+    app_token: result.token
+- request:
+    api: app_cancel_user
+    token: $app_token
+    body:
+      userId: '00007552513333333333'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+
+---
+name: app_cancel_user_empty_user_id
+mark:
+- live
+steps:
+- request:
+    api: app_login
+    body:
+      username: $test_phone
+      password: $login_password
+      type: sp_ios
+      lang: EN
+      zoneId: 8.0
+- response:
+    json:
+      success: true
+      code: 200
+    token_required: true
+- extract:
+    app_token: result.token
+- request:
+    api: app_cancel_user
+    token: $app_token
+    body:
+      userId: ''
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+
+---
+name: app_cancel_user_success
+mark:
+- live
+steps:
+- request:
+    api: app_login
+    body:
+      username: $test_phone
+      password: $login_password
+      type: sp_ios
+      lang: EN
+      zoneId: 8.0
+- response:
+    json:
+      success: true
+      code: 200
+    token_required: true
+- extract:
+    app_token: result.token
+    app_user_id: result.userInfo.id
+- request:
+    api: app_cancel_user
+    token: $app_token
+    body:
+      userId: $app_user_id
+- response:
+    json:
+      success: true
+      code: 200
+      message: 注销成功
+- save_output: {}
+

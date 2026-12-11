@@ -1,0 +1,12 @@
+# -*- coding: utf-8 -*-
+# 呼吸暂停检测用例（从 test_organized_demo.yaml 独立出来）
+# 说明：呼吸暂停检测必须把呼吸增益调到8（默认硬件档位），通用 get_respiration 内部
+# 把呼吸增益固定为1，测不出呼吸暂停，因此本用例使用 get_respiration_with_gain 显式指定增益。
+
+---
+name: 合成呼吸数据(呼吸增益8)呼吸暂停检测
+steps:
+  - get_respiration_with_gain:
+      file_path: E:/work/bcg_hr_rr/datas/organized_datas/legal_datas/resp_bcg_14位ADC_20260723_75_8-0_64_120.txt
+      device_type: 1
+      resp_gain: 8

@@ -1,0 +1,63 @@
+---
+name: 睡眠阶段分类测试 - 20260626-zl
+steps:
+  - get_sleep_stage:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-26-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - assert_sleep_stage_result:
+
+---
+name: 睡眠阶段分类测试 - 20260630-zl
+steps:
+  - get_sleep_stage:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-06-30-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - assert_sleep_stage_result:
+
+---
+name: 睡眠阶段分类测试 - 20261015-zl
+steps:
+  - get_sleep_stage:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-15-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_sleep_stage_result:
+
+---
+name: 睡眠阶段分类测试 - 20261016-zl
+steps:
+  - get_sleep_stage:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-16-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_sleep_stage_result:
+
+---
+name: 睡眠阶段分类测试 - 20261020-zl
+steps:
+  - get_sleep_stage:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-20-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_sleep_stage_result:  
+
+---
+name: 睡眠阶段分类测试 - 20261027-zl
+steps:
+  - get_sleep_stage:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-27-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_sleep_stage_result:  
+
+---
+name: 睡眠阶段分类测试 - 20261028-zl
+steps:
+  - get_sleep_stage:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-28-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_sleep_stage_result:    
+
+---
+name: 睡眠阶段分类测试 - 20261029-zl
+steps:
+  - get_sleep_stage:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-29-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_sleep_stage_result:

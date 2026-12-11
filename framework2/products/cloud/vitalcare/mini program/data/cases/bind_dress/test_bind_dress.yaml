@@ -1,0 +1,39 @@
+name: bind_dress_success
+mark:
+- live
+steps:
+- request:
+    api: bind_dress
+    auth: login
+    body:
+      mac:
+      - 485200d00000
+      userId: '$self_user_id'
+      name: 衣服
+      idx: 10
+      lang: CN
+- response:
+    json:
+      success: true
+      code: 200
+- save_output: {}
+---
+name: bind_dress_invalid_mac
+mark:
+- live
+steps:
+- request:
+    api: bind_dress
+    auth: login
+    body:
+      mac:
+      - -485200d00000
+      userId: '$self_user_id'
+      name: 衣服
+      idx: 10
+      lang: CN
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}

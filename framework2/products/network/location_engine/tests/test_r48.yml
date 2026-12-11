@@ -1,0 +1,97 @@
+name: mm
+mark:
+    - full_auto
+    - to_optimize
+    - usefixtures:
+        - proc_restart
+        # - proc_kill
+        # - log_line_a
+    - parametrize:
+        - i, max_process_num, mark
+        # - [1, 2, 3, 4]
+        # - [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        - [
+            [i1, 1,  random], # 1
+            [i2, 5,  random], # 1
+            [i3, 10, 0], 
+            [i4, 15, random], # 1
+        ]
+    - parametrize:
+        - core_num
+        # - [4, 48]
+        - [48]
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: AUTHENTICATION
+        value: False
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: MAX_PROCESS_NUM
+        value: ${max_process_num}
+
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.L.MAC.Y}'}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - common::sleep:
+        seconds: 30
+
+    - common::ssh: # total count
+        step: location_engine.src.log::log.filter
+        pattern: .*total count.*
+        reverse: true  # 反着来，即从下往上；不反，则正，即默认的从上往下
+        debug: 1
+    - dct::get:
+        path: 'output'
+        debug: 1
+    - data::type_to:
+        type: has_key
+        expected:
+            value: 1
+        debug: 1
+
+    # 性能≈(100-200)*MAX_PROCESS_NUM
+        # 高于下限
+        # clear;tail -f output.log | grep -Ei count
+    - common::ssh:
+        step: location_engine.src.log::log.filter
+        pattern: .*calc count.*
+        reverse: true
+        debug: 1
+    - dct::get:
+        path: 'output'
+        debug: 1
+    - u::result.extract:
+        pattern: :\s*(\d+)/
+        debug: 1
+    - data::type_to:
+        type: int
+        expected:
+            operator: gt
+            value: 100 * ${max_process_num}
+        debug: 1
+
+    # CPU占用率≈(MAX_PROCESS_NUM+2)/总CPU核数
+    - common::ssh: # performance
+        step: u::performance_svr
+        debug: 1
+    - dct::get:
+        path: 'output'
+        debug: 1
+    - u::result.extract:
+        pattern: 当前CPU总占用率:\s*(\d+\.?\d*) # %
+        debug: 1
+    - data::type_to:
+        type: float
+        expected:
+            operator: lt
+            value: ((${max_process_num} + 2) / ${core_num}) * 100 + 5 # %, 上浮5%
+        debug: 1

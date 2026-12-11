@@ -1,0 +1,34 @@
+# -*- coding: utf-8 -*-
+# 湿度业务测试用例
+
+---
+name: 获取湿度 - 正常范围
+steps:
+  - get_humi:
+      username: "test_user"
+  - assert_ge: 0
+  - assert_le: 100
+
+---
+name: 获取湿度历史记录
+steps:
+  - get_humi_history:
+      username: "test_user"
+  - assert_ge: 0
+
+---
+name: 获取指定时间湿度
+steps:
+  - get_humi_by_ts:
+      username: "test_user"
+      ts: 1735689600
+  - assert_ge: 0
+  - assert_le: 100
+
+---
+name: 获取出汗量（别名方法）
+steps:
+  - get_sweat:
+      username: "test_user"
+  - assert_ge: 0
+  - assert_le: 100

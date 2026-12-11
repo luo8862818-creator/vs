@@ -1,0 +1,34 @@
+name: family_follow_invalid_qrcode
+mark:
+- live
+steps:
+- request:
+    api: family_follow
+    auth: login
+    body:
+      code: '123'
+      userId: '123'
+      lang: CN
+      targetId: ''
+- response:
+    json:
+      success: false
+      message: 二维码错误
+      code: 500
+- save_output: {}
+---
+name: family_follow_invalid_json
+mark:
+- live
+steps:
+- request:
+    api: family_follow
+    auth: login
+    raw_body: "{\n  \"code\":\"\",\n  \"userId\":\"\",\n  \"lang\":\"\",\n  \"targetId\"\
+      :\"\",\n}\n"
+- response:
+    json:
+      success: false
+      code: 500
+    message_contains: JSON parse error
+- save_output: {}

@@ -1,0 +1,31 @@
+name: family_invite_confirm_invalid_id
+mark:
+- live
+steps:
+- request:
+    api: family_invite_confirm
+    auth: login
+    body:
+      id: 2c982700010
+      action: 0
+- response:
+    json:
+      success: false
+      message: 该消息不存在
+      code: 500
+- save_output: {}
+---
+name: family_invite_confirm_empty_body
+mark:
+- live
+steps:
+- request:
+    api: family_invite_confirm
+    auth: login
+    body: {}
+- response:
+    json:
+      success: false
+      message: 消息ID不能为空;
+      code: 500
+- save_output: {}

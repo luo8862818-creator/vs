@@ -1,0 +1,589 @@
+name: 运动姿态状态 - 安静-静止 - 6.25Hz - 20251022
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/quiet/sr-5-20251022-155108-test-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-静止 - 12.5Hz - 20251022
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/quiet/sr-10-20251022-155108-test-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 走路 - 6.25Hz - 20250804
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/unknown/sr-6.25-20250804-213741-nqc-walk-step-494.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路 - 12.5Hz - 20250806
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/unknown/sr-12.5-20250806-094831-chb-walk-step-556.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 跑步 - 6.25Hz - 20250807
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/run/normal/unknown/sr-6.25-20250807-105123-mrh-run-step-481.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "跑步"
+
+---
+name: 运动姿态状态 - 跑步 - 12.5Hz - 20250807
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/run/normal/unknown/sr-12.5-20250807-105651-dj-run-step-477.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "跑步"
+
+---
+name: 运动姿态状态 - 倒立 - 6.25Hz - 20251022
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/handstand/sr-5-20251022-155405-test-handstand-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "倒立"
+
+---
+name: 运动姿态状态 - 倒立 - 12.5Hz - 20251022
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/handstand/sr-10-20251022-155405-test-handstand-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "倒立"
+
+---
+name: 运动姿态状态 - 跌倒-侧向 - 6.25Hz - 20251204
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/fall/sr-6.25-20251204-163011-dj-fall-side-fall.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "跌倒"
+
+---
+name: 运动姿态状态 - 跌倒-仰倒 - 6.25Hz - 20260318
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/fall/sr-6-20260318-145523-lxm-fall-back-fall.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "跌倒"
+
+---
+name: 运动姿态状态 - 跌倒-正向 - 6.25Hz - 20260318
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/fall/sr-6-20260318-150804-dj-fall-front-fall.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "跌倒"
+
+---
+name: 运动姿态状态 - 未知状态 - 6.25Hz
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/unknown/sr-6.25-unknown-invalid.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "未知状态"
+
+---
+name: 运动姿态状态 - 未知状态 - 12.5Hz
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/unknown/sr-12.5-unknown-invalid_10.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "未知状态"
+
+---
+name: 运动姿态状态 - 躺下-对照 - 6.25Hz - 20260611
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/lie/sr-6.25-20260611-172554-test-lie.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 右侧身 - 12.5Hz - 20251022
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/rightside/sr-10-20251022-154810-test-right-side-step-0.txt"
+  - assert_eq: "躺下"  
+
+---
+name: 躺姿状态 - 躺下-对照 - 6.25Hz - 20260611
+steps:
+  - get_lie_status:
+      sr: 6.25
+      path: "./datas/lie/sr-6.25-20260611-172554-test-lie.txt"
+  - assert_eq: "平躺"
+
+---
+name: 躺姿状态 - 躺下-对照 - 12.5Hz - 20260611
+steps:
+  - get_lie_status:
+      sr: 12.5
+      path: "./datas/lie/sr-12.5-20260611-172554-test-lie.txt"
+  - assert_eq: "平躺" 
+
+---
+name: 躺姿状态 - 趴着 - 6.25Hz - 20251022
+steps:
+  - get_lie_status:
+      sr: 6.25
+      path: "./datas/prone/sr-6.25-20251022-154216-test-prone-step-0.txt"
+  - assert_eq: "趴着"
+
+---
+name: 躺姿状态 - 趴着 - 12.5Hz - 20251022
+steps:
+  - get_lie_status:
+      sr: 12.5
+      path: "./datas/prone/sr-12.5-20251022-154216-test-prone-step-0.txt"
+  - assert_eq: "趴着"
+
+---
+name: 躺姿状态 - 左侧身 - 6.25Hz - 20251022
+steps:
+  - get_lie_status:
+      sr: 6.25
+      path: "./datas/leftside/sr-5-20251022-154612-test-left-side-step-0.txt"
+  - assert_eq: "左侧身"
+
+---
+name: 躺姿状态 - 左侧身 - 12.5Hz - 20251022
+steps:
+  - get_lie_status:
+      sr: 12.5
+      path: "./datas/leftside/sr-10-20251022-154612-test-left-side-step-0.txt"
+  - assert_eq: "左侧身"
+
+---
+name: 躺姿状态 - 右侧身 - 6.25Hz - 20251022
+steps:
+  - get_lie_status:
+      sr: 6.25
+      path: "./datas/rightside/sr-5-20251022-154810-test-right-side-step-0.txt"
+  - assert_eq: "右侧身"
+
+---
+name: 躺姿状态 - 右侧身 - 12.5Hz - 20251022
+steps:
+  - get_lie_status:
+      sr: 12.5
+      path: "./datas/rightside/sr-10-20251022-154810-test-right-side-step-0.txt"
+  - assert_eq: "右侧身"
+
+---
+name: 运动姿态状态 - 躺下 - 6.25Hz - 20260807-1738
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/lie/liedown/sr-6-20260807-173813-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 6.25Hz - 20260807-1739
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/lie/liedown/sr-6-20260807-173939-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 6.25Hz - 20260807-1741
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/lie/liedown/sr-6-20260807-174142-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 6.25Hz - 20260807-1744
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/lie/liedown/sr-6-20260807-174421-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 6.25Hz - 20260807-1746
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/lie/liedown/sr-6-20260807-174610-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 12.5Hz - 20260807-1738
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/lie/liedown/sr-13-20260807-173813-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 12.5Hz - 20260807-1739
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/lie/liedown/sr-13-20260807-173939-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 12.5Hz - 20260807-1741
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/lie/liedown/sr-13-20260807-174142-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 12.5Hz - 20260807-1744
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/lie/liedown/sr-13-20260807-174421-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 躺下 - 12.5Hz - 20260807-1746
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/lie/liedown/sr-13-20260807-174610-zhangsan-lie-step-0.txt"
+  - assert_eq: "躺下"
+
+---
+name: 运动姿态状态 - 安静-生活 - 6.25Hz - 20260807
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/quiet/takethelife/sr-6-20260807-173701-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-生活 - 12.5Hz - 20260807
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/quiet/takethelife/sr-13-20260807-173701-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 6.25Hz - 20260807-1749
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/quiet/work/sr-6-20260807-174948-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 6.25Hz - 20260807-1753
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/quiet/work/sr-6-20260807-175313-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 6.25Hz - 20260807-1757
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/quiet/work/sr-6-20260807-175709-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 6.25Hz - 20260807-1800
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/quiet/work/sr-6-20260807-180013-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 6.25Hz - 20260807-1803
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/quiet/work/sr-6-20260807-180322-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 12.5Hz - 20260807-1749
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/quiet/work/sr-13-20260807-174948-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 12.5Hz - 20260807-1753
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/quiet/work/sr-13-20260807-175313-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 12.5Hz - 20260807-1757
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/quiet/work/sr-13-20260807-175709-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 12.5Hz - 20260807-1800
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/quiet/work/sr-13-20260807-180013-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 安静-办公 - 12.5Hz - 20260807-1803
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/quiet/work/sr-13-20260807-180322-zhangsan-quiet-step-0.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 运动姿态状态 - 走路-正常走 - 6.25Hz - 20260807-1725
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/medium/sr-6-20260807-172524-zhangsan-normal-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+
+---
+name: 运动姿态状态 - 走路-正常走 - 6.25Hz - 20260807-1729
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/medium/sr-6-20260807-172941-zhangsan-normal-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-正常走 - 6.25Hz - 20260807-1731
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/medium/sr-6-20260807-173126-zhangsan-normal-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-正常走 - 6.25Hz - 20260807-1734
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/medium/sr-6-20260807-173421-zhangsan-normal-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-正常走 - 12.5Hz - 20260807-1725
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/medium/sr-13-20260807-172524-zhangsan-normal-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-正常走 - 12.5Hz - 20260807-1729
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/medium/sr-13-20260807-172941-zhangsan-normal-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-正常走 - 12.5Hz - 20260807-1731
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/medium/sr-13-20260807-173126-zhangsan-normal-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-正常走 - 12.5Hz - 20260807-1734
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/medium/sr-13-20260807-173421-zhangsan-normal-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 6.25Hz - 20260807-1659
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/slow/sr-6-20260807-165935-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 6.25Hz - 20260807-1704
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/slow/sr-6-20260807-170431-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 6.25Hz - 20260807-1709
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/slow/sr-6-20260807-170901-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 6.25Hz - 20260807-1714
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/slow/sr-6-20260807-171407-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 6.25Hz - 20260807-1719
+steps:
+  - get_status:
+      sample_rate: 6.25
+      file_path: "./datas/walk/normal/slow/sr-6-20260807-171903-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 12.5Hz - 20260807-1659
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/slow/sr-13-20260807-165935-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 12.5Hz - 20260807-1704
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/slow/sr-13-20260807-170431-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 12.5Hz - 20260807-1709
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/slow/sr-13-20260807-170901-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 12.5Hz - 20260807-1714
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/slow/sr-13-20260807-171407-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 运动姿态状态 - 走路-慢走 - 12.5Hz - 20260807-1719
+steps:
+  - get_status:
+      sample_rate: 12.5
+      file_path: "./datas/walk/normal/slow/sr-13-20260807-171903-zhangsan-slow-walk-step-200.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"

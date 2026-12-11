@@ -1,0 +1,28 @@
+# -*- coding: utf-8 -*-
+# 实时运动强度业务测试用例
+
+---
+name: 获取实时运动强度 - 安静状态 - 6.25hz采样率
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/quiet/2025-10-22 15-51-08-test-4851000013AA-sr-5-step-0-kcal-0-acc.txt"
+  - assert_eq: []
+
+---
+name: 获取实时运动强度 - 走路 - 6.25hz采样率
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/walk/2025-08-04 21-37-41-nqc-step-494-kcal-24-4851000013AA-sr-5-acc.txt"
+  - assert_in: 1
+  - assert_in: 2
+
+---
+name: 获取实时运动强度 - 跑步 - 6.25hz采样率
+steps:
+  - get_realtime_intensity:
+      sr: 6.25
+      path: "./datas/run/2025-08-07 10-51-23-mrh-4851000013AA-sr-5-step-481-kcal-21-acc.txt"
+  - assert_in: 4
+  - assert_in: 5

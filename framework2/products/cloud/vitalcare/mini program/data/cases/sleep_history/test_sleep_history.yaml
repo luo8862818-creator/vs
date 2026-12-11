@@ -1,0 +1,161 @@
+name: sleep_history_day_success
+mark:
+- live
+steps:
+- request:
+    api: sleep_history
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-09-12'
+      dateEnd: '2026-09-12'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_sleep_history:
+    fields:
+    - userId
+    - score
+    - sleepTs
+    - awakeTs
+    - sleepDuration
+    - awake
+    - turns
+    - awakePercent
+    - remPercent
+    - lightPercent
+    - deepPercent
+    - awakeDuration
+    - remDuration
+    - lightDuration
+    - deepDuration
+    lists:
+    - name: sleepStage
+      min_length: 1
+      fields:
+      - startTime
+      - endTime
+      - stage
+- save_output: {}
+---
+name: sleep_history_duration_week_invalid
+mark:
+- live
+steps:
+- request:
+    api: sleep_history
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: week
+      dateStart: '2026-06-01'
+      dateEnd: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: sleep_history_date_start_after_date_end
+mark:
+- live
+steps:
+- request:
+    api: sleep_history
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-06-02'
+      dateEnd: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: sleep_history_missing_user_id
+mark:
+- live
+steps:
+- request:
+    api: sleep_history
+    auth: login
+    query:
+      duration: day
+      dateStart: '2026-06-01'
+      dateEnd: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: sleep_history_missing_date_start
+mark:
+- live
+steps:
+- request:
+    api: sleep_history
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: day
+      dateEnd: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: sleep_history_missing_date_end
+mark:
+- live
+steps:
+- request:
+    api: sleep_history
+    auth: login
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-06-01'
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}
+---
+name: sleep_history_no_token
+mark:
+- live
+steps:
+- request:
+    api: sleep_history
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-06-01'
+      dateEnd: '2026-06-01'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: sleep_history_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: sleep_history
+    query:
+      userId: $self_user_id
+      duration: day
+      dateStart: '2026-06-01'
+      dateEnd: '2026-06-01'
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

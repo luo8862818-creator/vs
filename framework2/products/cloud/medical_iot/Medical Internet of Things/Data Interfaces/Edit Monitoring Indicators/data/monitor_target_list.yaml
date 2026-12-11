@@ -1,0 +1,30 @@
+response:
+  code: 200
+  msg: "操作成功"
+  data: true
+
+targets:
+  - id: 1
+    targetID: "hr"
+    targetName: "心率"
+    open: 1
+  - id: 2
+    targetID: "bp"
+    targetName: "血压"
+    open: 0
+  - id: 3
+    targetID: "br"
+    targetName: "呼吸"
+    open: 1
+  - id: 4
+    targetID: "tp"
+    targetName: "体温"
+    open: 1
+  - id: 5
+    targetID: "bs"
+    targetName: "血糖"
+    open: 1
+  - id: 6
+    targetID: "ua"
+    targetName: "尿酸"
+    open: 0

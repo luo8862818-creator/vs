@@ -1,0 +1,115 @@
+# https://devops.aliyun.com/testhub/case/RFQE-515# 《按加速度判定动静》
+
+name: mm
+mark:
+    - half_auto
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+
+    - parametrize:
+        - i, setup_env, acceleration, still,    check_log, e1,  test_status, prompt, o2, url
+        - [
+            [i1, 1, a,   a,                     1, 1,           0, .,           .,  .], # 日志报错 √（边界/类型 ×）
+            [i2, 1, 0,   100,                   1, 0,           1, 'move tag',  gt, '${url_beacon1()}'], # !移动 √
+            [i3, 1, 100, 0,                     1, 0,           1, 'still tag', eq, '${url_beacon1()}'], # 静止 ×
+        ]
+
+    # - parametrize: # 过程裁剪
+    #     - i1, setup_env, check_log, test_status
+    #     - [
+    #         [i11, 1, 1, 0],
+    #         [i12, 1, 0, 1],
+    #     ]
+    # - parametrize: # 配置参数
+    #     - i2, acceleration, still # × 缺少状态获取接口
+    #     - [
+    #         [i2,  0,     0,   ],
+    #         [i2,  0.1,   0.1, ],
+    #         [i23, 1,     100, ], # !√ 移动（坐标x有变动）
+    #         [i2,  10.1,  6,   ], # 研发自测
+    #         [i2,  100,   100, ],
+    #         [i26, 100,   1,   ], # !√ 静止（坐标x无变动）
+    #         [i2,  10000, 10000],
+
+    #         [i28, a,     a    ], # ! 报错
+    #     ]
+    # - parametrize: # 预期 # 两种状态
+    #     - i3, prompt, o, url
+    #     - [
+    #         [i31, .,           .,  .                 ],
+    #         [i32, 'move tag',  gt, '${url_beacon1()}'], # 移动
+    #         [i33, 'still tag', eq, '${url_beacon1()}'], # 静止（考虑url_beacon2,全自动）（还是要就1个信标,手工切换状态）
+    #     ]
+    # - when: # 默认全skip, 逐步放开(调整i1/i2/i3)
+    #     i1: i1
+    #   skip:
+    # - when:
+    #     i2: i2
+    #   skip:
+    # - when:
+    #     i3: i3
+    #   skip:
+    # - comment:
+    #     # i11 and i28 and i31：√ 日志报错
+    #     # i12 and i26 and i32: × 移动
+    #     # i12 and i26 and i33: √ 静止
+steps:
+    - common::ssh: # BEACON_ACCELERATION
+        step: location_engine.src.ini::set
+        section: POST
+        key: BEACON_ACCELERATION
+        value: ${acceleration}
+        run: ${setup_env}
+    - common::ssh: # ACCELERATION_STILL_NUM
+        step: location_engine.src.ini::set
+        section: POST
+        key: ACCELERATION_STILL_NUM
+        value: ${still}
+        run: ${setup_env}
+    - common::ssh: # restart
+        step: proc::run
+        name: svr_restart
+        run: ${setup_env}
+
+    - common::ssh: # filter_u
+        step: location_engine.src.log::log.filter_u
+        debug: True
+        debug_ssh: False
+        run: ${check_log}
+    - data::type_to:
+        type: has_err
+        expected:
+            operator: eq
+            value: ${e1}
+        debug: True
+        run: ${check_log}
+
+    - common::manual: # 激活标签
+        prompt: 激活标签
+        run: ${test_status}
+    - http::gets_pre: # 获取
+        url: ${url_beacon1()}
+        run: ${test_status}
+    - common::manual: # 移动/静置标签
+        prompt: ${prompt}
+        run: ${test_status}
+    - common::sleep: # 稍等
+        seconds: 20
+        run: ${test_status}
+    - http::gets:
+        url: ${url}
+        interval: 5
+        timeout: 30
+        run: ${test_status}
+    - dcts::get:
+        path: 'x'
+        debug: True
+        run: ${test_status}
+    - lst::update: # 检查（通过x的变化情况判定状态）
+        expected:
+            operator: ${o2}
+            value: 0
+        debug: True
+        run: ${test_status}

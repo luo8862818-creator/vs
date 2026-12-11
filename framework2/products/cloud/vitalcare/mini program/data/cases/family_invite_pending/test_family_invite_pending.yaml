@@ -1,0 +1,26 @@
+name: family_invite_pending_wrong_id
+mark:
+- live
+steps:
+- request:
+    api: family_invite_pending
+    auth: login
+    query:
+      id: '000'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: family_invite_pending_missing_id
+mark:
+- live
+steps:
+- request:
+    api: family_invite_pending
+    auth: login
+    query: {}
+- response:
+    json:
+      success: false
+- save_output: {}

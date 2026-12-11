@@ -1,0 +1,29 @@
+name: music_flow_add_loved_then_query
+mark:
+- live
+steps:
+- request:
+    api: music_add_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '10'
+- response:
+    json:
+      success: true
+      message: 收藏成功
+      code: 200
+- request:
+    api: music_get_list
+    auth: login
+    body:
+      userId: '$self_user_id'
+      lang: CN
+- response:
+    json:
+      success: true
+      code: 200
+- assert_music_loved:
+    musicId: '10'
+    isLoved: 1
+- save_output: {}

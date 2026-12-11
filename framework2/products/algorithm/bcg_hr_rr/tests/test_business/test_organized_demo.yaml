@@ -1,0 +1,38 @@
+# -*- coding: utf-8 -*-
+# 旧版合成测试数据迁移后的可视化+断言用例：跑边界数据，结果折线图自动挂入 Allure
+# 数据源：旧版 organized_datas（已转成新版 CSV 格式迁入 datas/organized_datas/）
+
+---
+name: 阶梯心率数据(100-120-140-160-180)结果序列图
+steps:
+  - get_heart_rate:
+      file_path: E:/work/bcg_hr_rr/datas/organized_datas/legal_datas/heart_bcg_14位ADC_20260723_100-120-140-160-180_18_64_600.txt
+      device_type: 1
+
+---
+name: 边界低心率(39bpm低于下限)-全程判无效
+steps:
+  - get_heart_rate:
+      file_path: E:/work/bcg_hr_rr/datas/organized_datas/legal_datas/heart_bcg_14位ADC_20260206_39_18_64_60.txt
+      device_type: 1
+  - assert_all_values_eq: -1
+
+---
+name: 边界低心率(45bpm)-稳态45
+steps:
+  - get_heart_rate:
+      file_path: E:/work/bcg_hr_rr/datas/organized_datas/legal_datas/heart_bcg_14位ADC_20260722_45_18_64_300.txt
+      device_type: 1
+  - assert_last_value_between:
+      min: 43
+      max: 47
+
+---
+name: 边界高呼吸(130rpm超上限)-末值区间
+steps:
+  - get_respiration:
+      file_path: E:/work/bcg_hr_rr/datas/organized_datas/legal_datas/resp_bcg_14位ADC_20260206_130_110_64_60.txt
+      device_type: 1
+  - assert_last_value_between:
+      min: 15
+      max: 50

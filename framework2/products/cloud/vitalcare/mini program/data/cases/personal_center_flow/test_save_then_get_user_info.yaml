@@ -1,0 +1,44 @@
+name: save_then_get_user_info_compare
+mark:
+- live
+steps:
+- request:
+    api: save_user_info
+    auth: login
+    body:
+      userId: '$self_user_id'
+      tall: 183
+      age: ''
+      weight: 200
+      sex: '1'
+      zoneId: -8.0
+      nickName: new_nickname
+      avatar: dfrevevedfdfsdfdsfsdfsfdsfsd
+      sleepTime: 18
+      awakeTime: 10
+      sensitivity: 5
+- response:
+    json:
+      success: true
+      message: 保存成功
+      code: 200
+      result: 保存成功
+- request:
+    api: get_user_info
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- assert_user_info:
+    expected:
+      tall: 183
+      weight: 200
+      sex: 1
+    fields:
+    - tall
+    - weight
+    - sex
+- save_output: {}

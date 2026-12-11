@@ -1,0 +1,6 @@
+flask
+pytest
+pyyaml
+requests
+allure-pytest
+psutil

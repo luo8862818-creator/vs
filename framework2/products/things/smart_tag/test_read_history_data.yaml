@@ -1,0 +1,14 @@
+test_name: BLE read history data test
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+    notify_uuid: '0000fff9-0000-1000-8000-00805f9b34fb'
+- ble::read_history:
+    timeout: 30
+    path: total_records
+    expected:
+      operator: gt
+      value: 0
+- ble::disconnect: {}

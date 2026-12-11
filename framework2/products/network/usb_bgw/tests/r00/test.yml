@@ -1,0 +1,28 @@
+name: p
+mark:
+    - parametrize:
+        - s, start, pub, sub
+        - !include steps.yml
+    - parametrize:
+        - c, topic_p, payload, topic_s, timeout
+        - !combos paras.yml
+steps:
+    - mqtt::start:
+        run: ${start}
+
+    - mqtt::publish:
+        topic: ${topic_p}
+        payload: ${payload}
+        timeout: 0
+        run: ${pub}
+
+    - mqtt::subscribe:
+        topic: ${topic_s}
+        run: ${sub}
+    - mqtt::message_loop:
+        timeout: ${timeout}
+        stop_on_message: true
+        run: ${sub}
+    - mqtt::stop:
+        debug: true
+        run: ${sub}

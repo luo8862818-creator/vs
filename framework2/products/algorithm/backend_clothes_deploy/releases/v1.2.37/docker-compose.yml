@@ -1,0 +1,15 @@
+services:
+  calorie-alg:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        ARCH: ${CALORIE_ALG_ARCH:-linux_x86_64}
+    image: calorie-alg-server:latest
+    container_name: calorie-alg-server
+    restart: unless-stopped
+    ports:
+      - "50051:50051"
+    environment:
+      - PYTHONUNBUFFERED=1
+    command: ["python3", "/app/python/server.py", "--host", "0.0.0.0", "--port", "50051", "--workers", "10"]

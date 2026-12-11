@@ -1,0 +1,386 @@
+# -*- coding: utf-8 -*-
+# HRV业务测试用例
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 0
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\0\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 1
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\1\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 2
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 3
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\3\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 4
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\4\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 5
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\5\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 6
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\6\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 7
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\7\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 8
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\8\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 9
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\9\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 10
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\10\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 11
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\11\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 12
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\12\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 13
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\13\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 14
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\14\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 15
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\15\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 16
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\16\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 17
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\17\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 18
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\18\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 19
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\19\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 20
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\20\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 21
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\21\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 22
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\22\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 23
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\23\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 24
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\24\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 25
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\25\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 26
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\26\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 27
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\27\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 28
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\28\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 29
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\29\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 30
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\30\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 31
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\31\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 32
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\32\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 33
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\33\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 34
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\34\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 35
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\35\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 36
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\36\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 37
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\37\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 38
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\38\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - BCG_ECG_14bit_64hz - 39
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\39\\BCG.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - 20260626 - zl
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2026-06-26-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - 20260630 - zl
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2026-06-30-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - 20261015 - zl
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2026-10-15-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - 20261016 - zl
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2026-10-16-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_hrv_result:  
+
+---
+name: HRV测试 - 20261020 - zl
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2026-10-20-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_hrv_result:    
+
+---
+name: HRV测试 - 20261027 - zl
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2026-10-27-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_hrv_result:
+
+---
+name: HRV测试 - 20261028 - zl
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2026-10-28-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_hrv_result:     
+
+---
+name: HRV测试 - 20261029 - zl
+steps:
+  - get_hrv:
+      file_path: "e:\\work\\bcg_hr_rr\\datas\\BCG_ECG_14bit_64hz\\2026-10-29-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_hrv_result:   

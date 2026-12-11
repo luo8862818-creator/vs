@@ -1,0 +1,74 @@
+# https://devops.aliyun.com/testhub/case/RFQE-487# 《基站新增信标流量控制功能》
+
+name: mm 
+mark:
+    - half_auto # × 可自动化需求
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+    - parametrize:
+        - i, flow_ctrl, timeout, interval, o, e # timeout(gets), e: 0 5002不显示
+        - [
+            [i0000, 0,    1, 5, eq, 13], # 解除流量管控
+
+            #       -1 √
+            #       1  √
+
+            [i0002, 2,    1, 5, eq, 13], # min
+            [i0003, 3,    1, 5, eq, 12],
+            [i0004, 4,    1, 5, eq, 12],
+            [i0005, 5,    1, 5, eq, 8],
+            [i0006, 6,    1, 5, eq, 0], 
+            [i0007, 7,    1, 5, eq, 0],
+            [i0008, 8,    1, 5, eq, 0],
+            [i0010, 10,   1, 5, eq, 0],
+            [i0020, 20,   1, 5, eq, 0],
+            [i0050, 50,   1, 5, eq, 0],
+            [i0100, 100,  1, 5, eq, 0],
+            [i1000, 1000, 1, 5, eq, 0],  # max
+
+            # 0   2   3   4   5   6   7   8
+            # 13  13  13  11  11  10  9   7
+
+            #       1001 √
+
+            #       3.5  ×
+            #       a    ×
+        ]
+steps:
+    - common::ssh: # 先停引擎
+        step: proc::run
+        name: svr_stop
+    - common::sleep: # 等30s (否则设置流量管控会失败 Setting up Filter failed on VMC)
+        seconds: 30
+
+    # 信标流量控制 (转换成flow_ctrl)
+        # -- VMC > 设置流量管控(~1~1000~)/解除流量管控
+    - common::manual:
+        prompt: '提取信标MAC前4位, 在VMC上设置流控 ${flow_ctrl}, 直到设置成功'
+
+    - common::ssh: # csv.clr
+        step: location_engine.src.csv::clr
+    - common::ssh: # csv.add
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.1.Y}'}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+        timeout: 60 * 3
+
+    - http::gets:
+        url: ${url_beacon1()}
+        interval: ${interval}
+        timeout: '60 * ${timeout} + 5'
+    - dcts::get:
+        path: 'updatedAt'
+    - lst::update:
+        expected:
+            operator: ${o}
+            value: ${e}
+        debug: true

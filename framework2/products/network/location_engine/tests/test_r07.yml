@@ -1,0 +1,7 @@
+# https://devops.aliyun.com/projex/req/VRGH-7# 《支持私有信道，蓝牙1和81通道》
+
+name: c1
+mark:
+    - challenging
+steps:
+    - ~:

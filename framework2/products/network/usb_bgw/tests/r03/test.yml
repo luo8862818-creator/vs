@@ -1,0 +1,43 @@
+name: p
+mark:
+    - parametrize:
+        - s, start, sub
+        - !include steps.yml
+    - parametrize:
+        - c, topic_s, mac_pre, timeout
+        - !combos paras.yml
+steps:
+    - mqtt::start:
+        run: ${start}
+
+    - mqtt::subscribe:
+        topic: ${topic_s}
+        run: ${sub}
+    - mqtt::message_loop:
+        timeout: ${timeout}
+        stop_on_message: true
+        run: ${sub}
+    - mqtt::stop:
+        run: ${sub}
+
+    # 检查
+    - dct::get:
+        path: device
+    - dcts::filter:
+        key: mac
+        value: .*${mac_pre}.*
+    - lst::first:
+        expected:
+            # 有数据
+            -
+                operator: ne
+                value: []
+            # 数据全
+            -
+                operator: in
+                value: rssi
+            -
+                operator: in
+                value: adv
+            # 数据正确
+        debug: true

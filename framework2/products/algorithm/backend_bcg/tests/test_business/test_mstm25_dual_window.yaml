@@ -1,0 +1,332 @@
+# 本文件由 gen_mstm_yamls.py 扫描 datas/ 自动生成，每条 ecg 数据 = 一条用例
+# MSTM-25 双窗方案无异常：实时窗正常出值；t_end>=300s 时 5 分钟结算窗 hrv_5m 必须出
+- name: MSTM-25-双窗方案无异常-付高宇-仰卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 付高宇-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-001"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-付高宇-右侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 付高宇-右侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-002"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-付高宇-左侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 付高宇-左侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-003"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姜玉莲-仰卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 姜玉莲-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-004"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姜玉莲-右侧卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 姜玉莲-右侧卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-005"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姜玉莲-左侧卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 姜玉莲-左侧卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-006"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-宁炜明-仰卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 宁炜明-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-007"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-宁炜明-右侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 宁炜明-右侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-008"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-宁炜明-左侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 宁炜明-左侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-009"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-李慧刚-仰卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 李慧刚-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-010"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-李慧刚-右侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 李慧刚-右侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-011"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-李慧刚-左侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 李慧刚-左侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-012"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-王培龙-仰卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 王培龙-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-013"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-王培龙-右侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 王培龙-右侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-014"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-王培龙-左侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 王培龙-左侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-015"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-董松鑫-仰卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 董松鑫-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-016"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-董松鑫-右侧躺-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 董松鑫-右侧躺-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-017"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-董松鑫-左侧躺-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 董松鑫-左侧躺-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-018"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陈程-仰卧-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 陈程-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-019"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陈程-右侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 陈程-右侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-020"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陈程-左侧身-床垫-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921床垫/2026-09-21 陈程-左侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-021"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-付高宇-仰卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 付高宇-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-022"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-付高宇-右侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 付高宇-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-023"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-付高宇-左侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 付高宇-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-024"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姜玉莲-仰卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 姜玉莲-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-025"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姜玉莲-右侧卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 姜玉莲-右侧卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-026"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姜玉莲-左侧卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 姜玉莲-左侧卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-027"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-宁炜明-仰卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 宁炜明-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-028"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-宁炜明-右侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 宁炜明-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-029"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-宁炜明-左侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 宁炜明-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-030"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-李慧刚-仰卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 李慧刚-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-031"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-李慧刚-右侧卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 李慧刚-右侧卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-032"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-李慧刚-左侧卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 李慧刚-左侧卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-033"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-王培龙-仰卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 王培龙-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-034"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-王培龙-右侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 王培龙-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-035"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-王培龙-左侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 王培龙-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-036"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-董松鑫-仰卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 董松鑫-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-037"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-董松鑫-右侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 董松鑫-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-038"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-董松鑫-左侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 董松鑫-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-039"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陈程-仰卧-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 陈程-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-040"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陈程-右侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 陈程-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-041"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陈程-左侧身-枕头-20260921
+  steps:
+    - load_ecg: {path: "datas/20260921/20260921枕头/2026-09-21 陈程-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-042"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姚龙洋-仰卧-床垫-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923床垫/2026-09-23 姚龙洋-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-043"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姚龙洋-右侧身-床垫-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923床垫/2026-09-23 姚龙洋-右侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-044"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姚龙洋-左侧身-床垫-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923床垫/2026-09-23 姚龙洋-左侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-045"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-钮旗超-仰卧-床垫-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923床垫/2026-09-23 钮旗超-仰卧-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-046"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-钮旗超-右侧身-床垫-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923床垫/2026-09-23 钮旗超-右侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-047"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-钮旗超-左侧身-床垫-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923床垫/2026-09-23 钮旗超-左侧身-床垫-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-048"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姚龙洋-仰卧-枕头-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923枕头/2026-09-23 姚龙洋-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-049"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姚龙洋-右侧身-枕头-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923枕头/2026-09-23 姚龙洋-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-050"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-姚龙洋-左侧身-枕头-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923枕头/2026-09-23 姚龙洋-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-051"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-钮旗超-仰卧-枕头-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923枕头/2026-09-23 钮旗超-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-052"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-钮旗超-右侧身-枕头-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923枕头/2026-09-23 钮旗超-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-053"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-钮旗超-左侧身-枕头-20260923
+  steps:
+    - load_ecg: {path: "datas/20260923/20260923枕头/2026-09-23 钮旗超-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-054"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-付高宇-仰卧-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 付高宇-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-055"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-付高宇-右侧身-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 付高宇-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-056"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-付高宇-左侧身-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 付高宇-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-057"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-叶泓妤-仰卧-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 叶泓妤-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-058"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-叶泓妤-右侧身-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 叶泓妤-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-059"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-叶泓妤-左侧身-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 叶泓妤-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-060"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-朱莉-仰卧-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 朱莉-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-061"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-朱莉-右侧身-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 朱莉-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-062"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-朱莉-左侧身-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 朱莉-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-063"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陆扬-仰卧-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 陆扬-仰卧-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-064"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陆扬-右侧身-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 陆扬-右侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-065"}
+    - assert_dual_window: {}
+- name: MSTM-25-双窗方案无异常-陆扬-左侧身-枕头-20260924
+  steps:
+    - load_ecg: {path: "datas/20260924/20260924枕头/2026-09-24 陆扬-左侧身-枕头-ecg.txt"}
+    - run_push_raw_data: {user_id: "m25-066"}
+    - assert_dual_window: {}

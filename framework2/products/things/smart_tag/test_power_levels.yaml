@@ -1,0 +1,19 @@
+test_name: BLE power level test
+mark:
+- parametrize:
+    keys: cmd, pwr_name, expected_pwr
+    vals:
+    - ['01020302', PWR_n15dBm, -15]
+    - ['01020304', PWR_n6dBm, -6]
+    - ['01020317', PWR_p5dBm, 5]
+steps:
+- ble::connect:
+    mac: '48:51:00:48:05:00'
+    service_uuid: '0000fff0-0000-1000-8000-00805f9b34fb'
+    write_uuid: '0000fff5-0000-1000-8000-00805f9b34fb'
+- ble::write:
+    data: ${cmd}
+- ble::disconnect: {}
+- ble::scan:
+    mac: '48:51:00:48:05:00'
+    duration: 30

@@ -1,0 +1,5 @@
+# https://devops.aliyun.com/projex/req/NVAB-7# 《2.06 支持OTA升级智能床垫、衣服标签版本》
+# 下发 > 响应（下载/升级）
+
+# s, start, pub, sub
+- [s3, 1, 1, 1] # 发布/订阅

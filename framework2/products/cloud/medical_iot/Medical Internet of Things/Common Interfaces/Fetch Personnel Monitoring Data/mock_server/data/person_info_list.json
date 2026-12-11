@@ -1,0 +1,60 @@
+{
+  "msg": "操作成功",
+  "code": 200,
+  "data": [
+    {
+      "id": 93,
+      "sn": "222",
+      "name": "333",
+      "startTime": "1743609600000",
+      "stopTime": "1747584000000",
+      "state": 1,
+      "createTime": 1745286024308,
+      "roomId": "444",
+      "bedCount": 2,
+      "bed": null,
+      "temp": 36.1125,
+      "sweat": 11,
+      "status": "WORK",
+      "updateTime": 1747991747512,
+      "hr": 78,
+      "action": "安静",
+      "actionCode": 2,
+      "actionImg": null,
+      "resp": null,
+      "emotion": "激动",
+      "emotionCode": 2,
+      "mentalStress": 79,
+      "steps": 27,
+      "dressState": "unknown",
+      "serverNo": "4",
+      "loc": [3.65, 3.8, 1.5],
+      "mapId": "map1",
+      "wsUrl": "http://192.168.3.80:18181/ws-voltage",
+      "warnReason": null,
+      "leaveBed": null,
+      "leaveBedTime": 0,
+      "recordTime": null,
+      "alertInfo": {
+        "alert_type": ["EMOTION_BAD"],
+        "hr": -1,
+        "resp": -1,
+        "body_temp": -1,
+        "pressure": -1,
+        "sleep_score": -1,
+        "status": -1,
+        "emotion": -1
+      },
+      "bp": [73, 113],
+      "lienTime": null,
+      "level": null,
+      "dataList": [
+        {"targetID": "hr", "targetName": "心率", "targetData": "78", "normal": 0, "open": 1},
+        {"targetID": "bp", "targetName": "血压", "targetData": "73/113", "normal": null, "open": 1},
+        {"targetID": "br", "targetName": "呼吸", "targetData": null, "normal": null, "open": 1},
+        {"targetID": "tp", "targetName": "体温", "targetData": "36.1125", "normal": 1, "open": 0},
+        {"targetID": "bs", "targetName": "血糖", "targetData": null, "normal": null, "open": 0}
+      ]
+    }
+  ]
+}

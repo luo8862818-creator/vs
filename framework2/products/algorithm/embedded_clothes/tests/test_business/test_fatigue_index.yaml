@@ -1,0 +1,17 @@
+name: 疲劳指数序列 - 走路 - 6.25Hz - 20250804
+steps:
+  - get_fatigue_index_list:
+      sr: 6.25
+      path: "./datas/walk/normal/unknown/sr-6.25-20250804-213741-nqc-walk-step-494.txt"
+      interval_seconds: 30
+  - assert_fatigue_non_decreasing:
+      tolerance: 0.05
+---
+name: 疲劳指数序列 - 跑步 - 6.25Hz - 20250807
+steps:
+  - get_fatigue_index_list:
+      sr: 6.25
+      path: "./datas/run/normal/unknown/sr-6.25-20250807-105123-mrh-run-step-481.txt"
+      interval_seconds: 30
+  - assert_fatigue_non_decreasing:
+      tolerance: 0.05

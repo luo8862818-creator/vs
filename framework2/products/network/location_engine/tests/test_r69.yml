@@ -1,0 +1,74 @@
+# https://devops.aliyun.com/testhub/case/RFQE-511# 《按RSSI过滤》
+
+name: mm
+mark:
+    - full_auto
+    - parametrize:
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+    - parametrize:
+        - i, rssi, check_log, has_err
+        - [
+            [i-1,   -1,    1, 1], # × 非法未报错
+
+            # × 合法取值类型和范围不明确
+            [i000l, 0,     1, 0], # 含log检查
+            [i000f, 0,     1, 0], # 在i000基础上，仅检查过滤情况
+            [i001,  1,     1, 0], # ×! 一定被过滤
+            [i009,  9,     0, 0],
+            [i010,  10,    0, 0],
+            [i011,  11,    0, 0],
+            [i065,  65,    0, 0], 
+            [i100,  100,   1, 0], 
+            [i119,  119,   1, 0],
+            [i120,  120,   1, 0],
+            [i120,  120,   1, 0],
+            [i121,  121,   1, 0],
+            [i10000,10000, 1, 0], # ×
+
+            # × 非法提示不准确
+            [i0.1,  0.1,   1, 1],
+            [i10.1, 10.1,  1, 1],
+            [iabc,  abc,   1, 1],
+        ]
+steps:
+    - common::ssh: # LOCATION_RSSI
+        step: location_engine.src.ini::set
+        section: POST
+        key: LOCATION_RSSI
+        value: ${rssi}
+    - common::ssh: # restart
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh: # filter_u
+        step: location_engine.src.log::log.filter_u
+        debug: true
+        run: ${check_log}
+    - data::type_to: # has_err
+        type: has_err
+        expected:
+            operator: eq
+            value: ${has_err}
+        debug: true
+        run: ${check_log}
+
+    # beacons过滤?定位漂移长度?
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+        interval: 5
+        timeout: 50 # × 40
+    - http::gets:
+        url: ${url_beacon1()}
+        interval: 5
+        timeout: 5 * 3
+        debug: true
+        run: 0
+    - dcts::get:
+        path: 'rssi'
+        debug: true
+        run: 0
+    - lst::average:
+        debug: true
+        run: 0

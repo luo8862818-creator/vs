@@ -1,0 +1,15 @@
+name: 翻身次数 - 躺下-对照 - 6.25Hz - 20260611
+steps:
+  - get_turnover_times:
+      sr: 6.25
+      path: "./datas/lie/sr-6.25-20260611-172554-test-lie.txt"
+  - assert_turnover_zero:
+      actual_turnover_times: 0
+---
+name: 翻身次数 - 躺下-对照 - 12.55Hz - 20260611
+steps:
+  - get_turnover_times:
+      sr: 12.55
+      path: "./datas/lie/sr-12.5-20260611-172554-test-lie.txt"
+  - assert_turnover_zero:
+      actual_turnover_times: 0      

@@ -1,0 +1,55 @@
+name: family_list_wx_success
+mark:
+- live
+steps:
+- request:
+    api: family_list_wx
+    auth: login
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- save_output: {}
+---
+name: family_list_wx_empty_user_id
+mark:
+- live
+steps:
+- request:
+    api: family_list_wx
+    auth: login
+    body:
+      userId: ''
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: family_list_wx_wrong_user_id
+mark:
+- live
+steps:
+- request:
+    api: family_list_wx
+    auth: login
+    body:
+      userId: '000'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: family_list_wx_no_token
+mark:
+- live
+steps:
+- request:
+    api: family_list_wx
+    body:
+      userId: '$self_user_id'
+- response:
+    json:
+      success: false
+- save_output: {}

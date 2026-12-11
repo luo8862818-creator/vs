@@ -1,0 +1,40 @@
+test_name: BCG advert interval test
+mark:
+- parametrize:
+    keys: cmd, name, expected_interval
+    vals:
+    - ['E0020302', 'interval_0.5s', 0.5]
+    - ['E0020304', 'interval_0.25s', 0.25]
+    - ['E002030a', 'interval_0.1s', 0.1]
+steps:
+- ble::connect:
+    mac: 'C4:D1:01:02:03:04'
+    service_uuid: '07830001-8535-b5a0-7140-a304d2495cb7'
+    write_uuid: '07830002-8535-b5a0-7140-a304d2495cb7'
+    notify_uuid: '07830003-8535-b5a0-7140-a304d2495cb7'
+- ble::write:
+    data: ${cmd}
+    response: false
+- ble::disconnect: {}
+- ble::connect:
+    mac: 'C4:D1:01:02:03:04'
+    service_uuid: '07830001-8535-b5a0-7140-a304d2495cb7'
+    write_uuid: '07830002-8535-b5a0-7140-a304d2495cb7'
+    notify_uuid: '07830003-8535-b5a0-7140-a304d2495cb7'
+- ble::write:
+    data: 'E20702000000000000'
+    response: false
+- ble::disconnect: {}
+- u::sleep:
+    seconds: 15
+- ble::scan:
+    mac: 'C4:D1:01:02:03:04'
+    duration: 120
+    collect: intervals
+    expected_interval: ${expected_interval}
+    allowed_multipliers: [1, 2, 3, 4, 5]
+    allowed_error: 0.2
+    path: validated
+    expected:
+      operator: eq
+      value: true

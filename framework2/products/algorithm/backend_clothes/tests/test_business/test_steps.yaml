@@ -1,0 +1,54 @@
+# -*- coding: utf-8 -*-
+# 步数业务测试用例
+
+---
+name: 获取步数 - 安静状态 - 6.25hz采样率
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/quiet/2025-10-22 15-51-08-test-4851000013AA-sr-5-step-0-kcal-0-acc.txt"
+  - assert_eq: 0
+
+---
+name: 获取步数 - 安静状态 - 12.5hz采样率
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/quiet/2025-10-22 15-51-08-test-4851000013AA-sr-10-step-0-kcal-0-acc.txt"
+  - assert_eq: 0
+
+---
+name: 获取步数 - 走路 - 6.25hz采样率
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/walk/2025-08-04 21-37-41-nqc-step-494-kcal-24-4851000013AA-sr-5-acc.txt"
+  - assert_ge: 480
+  - assert_le: 520
+
+---
+name: 获取步数 - 走路 - 12.5hz采样率
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/walk/2025-08-06 09-48-31-chb-4851000013AA-sr-10-step-556-kcal-23-acc.txt"
+  - assert_ge: 540
+  - assert_le: 580
+
+---
+name: 获取步数 - 跑步 - 6.25hz采样率
+steps:
+  - get_steps:
+      sr: 6.25
+      path: "./datas/run/2025-08-07 10-51-23-mrh-4851000013AA-sr-5-step-481-kcal-21-acc.txt"
+  - assert_ge: 460
+  - assert_le: 500
+
+---
+name: 获取步数 - 跑步 - 12.5hz采样率
+steps:
+  - get_steps:
+      sr: 12.5
+      path: "./datas/run/2025-08-07 10-56-51-dj-4851000013AA-sr-10-step-477-kcal-26-acc.txt"
+  - assert_ge: 460
+  - assert_le: 500

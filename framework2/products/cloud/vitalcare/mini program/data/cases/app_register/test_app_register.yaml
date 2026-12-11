@@ -1,0 +1,111 @@
+name: app_register_wrong_smscode
+mark:
+- live
+steps:
+- request:
+    api: app_register
+    body:
+      phone: $test_phone
+      smscode: '122345'
+      password: $password
+      lang: EN
+- response:
+    json:
+      success: false
+      code: 500
+      message: 验证码错误
+- save_output: {}
+
+---
+name: app_register_success
+mark:
+- live
+steps:
+- request:
+    api: app_sms
+    body:
+      mobile: $test_phone
+      smsmode: 1
+      type: 'null'
+      lang: CN
+- response:
+    json_any:
+    - success: true
+      code: 200
+    - success: false
+      code: 0
+- redis_sms_code:
+    mobile: $test_phone
+    save_as: sms_code
+- request:
+    api: app_register
+    body:
+      phone: $test_phone
+      smscode: $sms_code
+      password: $password
+      lang: EN
+- response:
+    json:
+      success: true
+      code: 200
+      message: Registration successful
+- save_output: {}
+
+---
+name: app_register_registered_phone
+mark:
+- live
+steps:
+- request:
+    api: app_sms
+    body:
+      mobile: $test_phone
+      smsmode: 1
+      type: 'null'
+      lang: CN
+- response:
+    json_any:
+    - success: true
+      code: 200
+    - success: false
+      code: 0
+- redis_sms_code:
+    mobile: $test_phone
+    save_as: sms_code
+- request:
+    api: app_register
+    body:
+      phone: $test_phone
+      smscode: $sms_code
+      password: $password
+      lang: EN
+- response:
+    json:
+      success: false
+      code: 0
+      message: Username already registered
+- save_output: {}
+
+# ---
+# name: app_register_expired_smscode   验证码失效
+# mark:
+# - live
+# steps:
+# - redis_sms_code:
+#     mobile: '15968301825'
+#     save_as: expired_sms_code
+#     allow_missing: true
+#     fallback: '123456'
+# - request:
+#     api: app_register
+#     body:
+#       phone: $test_phone
+#       smscode: $expired_sms_code
+#       password: $password
+#       lang: EN
+# - response:
+#     json:
+#       success: false
+#       code: 0
+#       message: SMS verification code has expired, please get it again
+# - save_output: {}

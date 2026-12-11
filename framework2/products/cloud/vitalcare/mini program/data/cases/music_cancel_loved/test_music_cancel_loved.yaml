@@ -1,0 +1,356 @@
+name: music_cancel_loved_music_8_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '8'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_9_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '9'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_14_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '14'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_13_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '13'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_12_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '12'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_11_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '11'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_10_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '10'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_26_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '26'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_25_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '25'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_24_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '24'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_23_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '23'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_22_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '22'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_21_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '21'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_20_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '20'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_19_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '19'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_18_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '18'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_17_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '17'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_16_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '16'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_music_15_success
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: '15'
+- response:
+    json:
+      success: true
+      message: 取消成功
+      code: 200
+- save_output: {}
+---
+name: music_cancel_loved_not_loved_music
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: '$self_user_id'
+      musicId: e645132e-d5e7-4d81-8ea5-2c518b7ea3d3
+- response:
+    json:
+      success: false
+      message: 取消失败，不存在该记录
+      code: 500
+- save_output: {}
+---
+name: music_cancel_loved_empty_user_id
+mark:
+- live
+steps:
+- request:
+    api: music_cancel_loved
+    auth: login
+    body:
+      userId: ''
+      musicId: '10'
+- response:
+    json:
+      success: false
+      message: 用户ID不能为空;
+      code: 500
+- save_output: {}

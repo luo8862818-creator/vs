@@ -1,0 +1,35 @@
+name: unbind_dress_success
+mark:
+- live
+steps:
+- request:
+    api: unbind_dress
+    auth: login
+    body:
+      userId: '$self_user_id'
+      mac:
+      - 485200d00000
+- response:
+    json:
+      success: true
+      message: 解绑成功
+      code: 200
+      result: 解绑成功
+- save_output: {}
+---
+name: unbind_dress_not_found
+mark:
+- live
+steps:
+- request:
+    api: unbind_dress
+    auth: login
+    body:
+      userId: '78'
+      mac:
+      - 485200d000
+- response:
+    json:
+      success: false
+      code: 500
+- save_output: {}

@@ -1,0 +1,57 @@
+# 标签过滤支持大小写
+
+name: c1_null
+mark:
+    - to_env
+steps:
+    # 先松绑
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.L.MAC.Y}'}
+
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: FILTER_TAG
+        value: ${FILTER.TAG.NULL}
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - common::sleep:
+        seconds: 10
+
+    - http::gets_pre: 
+        url: ${url_beacons()}/${BEACON.CASE}
+---
+name: c2_upperlower
+mark:
+    - to_env
+    - parametrize:
+        - filter_tag
+        - ['${FILTER.TAG.UPPER}', '${FILTER.TAG.LOWER}', '${FILTER.TAG.MIXED}']
+steps:
+    # 先松绑
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.R.MAC.Y}'}
+
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: SYSTEM
+        key: FILTER_TAG
+        value: ${filter_tag}
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - http::gets_pre: 
+        url: ${url_beacons()}/${BEACON.CASE}
+
+    # beacons有, 但mapID为null(调用返回none, 地图上不显示)
+    - http::gets:
+        url: ${url_beacons()}/${BEACON.CASE}
+    - dct::get:
+        path: mapID

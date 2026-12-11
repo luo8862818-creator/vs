@@ -1,0 +1,34 @@
+name: 获取状态统计信息(二代标签) - 正常睡眠
+steps:
+  - get_status_statistic:
+      username: "test_user"
+      file_path: "./datas/sleep/second_generation_label/nomal/zxy_20251211_4852001d0100_start_ts=1765473180-end_ts=1765497300.csv"
+  - assert_status_statistic:
+      expected_status: "安静"
+
+---
+name: 获取状态统计信息(二代标签) - 床上玩手机+睡眠+床上玩手机
+steps:
+  - get_status_statistic:
+      username: "test_user"
+      file_path: "./datas/sleep/second_generation_label/nomal/jyl_20260728_485202000336_start_ts=1785252600-end_ts=1785280680.txt"
+  - assert_status_statistic:
+      expected_status: "安静"
+
+---
+name: 获取状态统计信息(二代标签) - 无人穿着
+steps:
+  - get_status_statistic:
+      username: "test_user"
+      file_path: "./datas/sleep/second_generation_label/nobody/nobody_20260726_485200ba0600_start_ts=0-end_ts=0.txt"
+  - assert_status_statistic:
+      expected_status: "安静"
+
+---
+name: 获取状态统计信息(二代标签) - 日常活动
+steps:
+  - get_status_statistic:
+      username: "test_user"
+      file_path: "./datas/sleep/second_generation_label/nomal/zl_20260731_485201000d26_start_ts=0-end_ts=0.txt"
+  - assert_status_statistic:
+      expected_status: "安静"

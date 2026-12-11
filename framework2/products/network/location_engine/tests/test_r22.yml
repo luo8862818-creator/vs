@@ -1,0 +1,96 @@
+name: mm flow_control
+mark:
+    - random # 1-3 1.5-2/3 5-3
+    - timing
+    # - parametrize: # to debug
+        # - i, filter_time, interval, operator
+        # - ${TEST.flowControl.1} # 事不过三
+    - parametrize:
+        - ii, e, margin # 笛卡尔mark, 太复杂了, 低优先级研究(后续); margin timeout余量
+        - [
+            [ii1, 1, 5], 
+            [ii2, 2, 5], 
+            [ii3, 3, 10], # random i3ii3: x2
+        ]
+steps:
+    - common::ssh:
+        step: location_engine.src.csv::clr
+    - common::ssh:
+        step: location_engine.src.csv::add
+        new_line: {'stationMAC': '${BS.L.MAC.Y}'}
+    - common::ssh:
+        step: location_engine.src.csv::mod
+        bs_mac: ${BS.L.MAC.Y}
+        field: beaconMAC
+        value: ${BEACON.1.Y},${BEACON.2.Y}
+
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'FILTER_TAG'
+        value: ${beacon1_filter()}
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'FILTER_TIME'
+        value: ${filter_time}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+    - http::gets_pre: 
+        url: ${url_beacon1()}
+
+    - http::gets: # 取结果判定
+        url: ${url_beacon1()}
+        interval: ${interval}
+        timeout: '60 * ${filter_time} * ${e} + ${margin}' # 留点余量，以防边界
+    - dcts::get:
+        path: 'updatedAt'
+        debug: true
+    - lst::update:
+        expected:
+            operator: ${operator}
+            value: ${e}
+        debug: true
+---
+name: c3 validate_args
+mark:
+    - usefixtures:
+        - ini_init_m
+    - parametrize:
+        - i, filter_time, e, mark
+        - [
+            [i1, -1,     1, bound],
+
+            [i2, 0,      0, 0],
+            [i3, 1,      0, 0],
+            [i4, 2,      0, 0],
+            [i5, 3,      0, 0],
+
+            [i6, 1.5,    0, 0],
+            [i7, 3.5,    0, 0],
+
+            [i8, 'a',    1, 0], # 需先pull成功 
+            [i9, '一',   1, 0], # \u4e00
+            [i10, '#',   1, 0], # \* \@
+        ] 
+steps:
+    - common::ssh:
+        step: location_engine.src.ini::set
+        section: 'SYSTEM'
+        key: 'FILTER_TIME'
+        value: ${filter_time}
+
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh:
+        step: location_engine.src.log::log.filter
+    - dct::get:
+        path: 'output'
+    - data::type_to:
+        type: has_key
+        expected:
+            value: ${e}

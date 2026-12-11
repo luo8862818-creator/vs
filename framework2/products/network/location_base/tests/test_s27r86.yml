@@ -1,0 +1,78 @@
+# https://devops.aliyun.com/testhub/case/RFQE-510# 《S27/86 支持配置广播数据上报速率》
+
+name: mm
+mark:
+    - full_auto
+    - parametrize: 
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+    - parametrize:
+        - i, broadcast_rate, o, e, desc
+        - [
+            [i11, -1, ge, 1, √],
+
+            [i12, 0,  eq, 1, √],
+            [i13, 1,  eq, 2, √],
+            [i14, 2,  eq, 3, x√],
+            [i15, 3,  eq, 4, √],
+            [i16, 4,  eq, 5, √],
+            [i17, 5,  eq, 6, √],
+            [i18, 6,  eq, 7, x√],
+            
+            [i21, 19, gt, 1, √],
+            [i22, 20, gt, 1, √],
+
+            [i23, 21, gt, 1, √],
+
+            [i31, a,  ge, 1, √], 
+                # 非法, 应业务正常 (不改变当前业务状态<与之前状态比>) (准确实现应使用 data1 框架实现)
+                # https://devops.aliyun.com/projex/bug/NBXV-87# 《广播速率设置非法值，对当前业务有影响》（已解决）
+
+            [i32, +,  ge, 1, √],
+        ]
+    - parametrize:
+        - bsn, bsy
+        - [
+            ["${BS.L.MAC.N}", "${BS.L.MAC.Y}"],
+            # ["${BS.R.MAC.N}", "${BS.R.MAC.Y}"],
+        ]
+steps:
+    # 先网关上线(上电)
+
+    - mqtt::start:
+        #
+    - mqtt::publish:
+        # topic: MP/CONFIG
+        # payload: {"bs_mac": "${bsn}", "broadcast_rate": '${broadcast_rate}'}
+
+        # M64S36接口变更
+        topic: MP/${bsn}/CONFIG
+        payload: {"bs_mac": "${bsn}", "broadcast_rate": '${broadcast_rate}'}
+ 
+        interval: 0 
+        timeout: 0
+        #
+    - common::sleep:
+        seconds: 10
+    - mqtt::subscribe:
+        topic: BS/BROADCAST
+        #
+    - mqtt::userdata_set:
+        filter: ${bsy}
+    - mqtt::message_loop:
+        timeout: 1
+        stop_on_message: true
+        #
+    - mqtt::stop:
+
+    - lst::first:
+        debug: true
+    - dct::get:
+        path: device
+    - data::count_key:
+        key: mac
+        expected:
+            operator: ${o}
+            value: ${e}
+        debug: true

@@ -1,0 +1,28 @@
+# -*- coding: utf-8 -*-
+# 算法直接输出结果(result文件)的心率准确度测试
+# result文件格式：时间戳, 心率结果, 呼吸结果, ...（不喂BCG给DLL，直接对标watch）
+
+---
+name: 直接心率结果准确度 - 20261029-zl无增益
+steps:
+  - load_direct_hr_result:
+      file_path: "E:/work/bcg_hr_rr/datas/BCG_ECG_14bit_64hz/2026-10-29-2-zl-1-999-singlesensor_无增益-result.txt"
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-29-2-zl-1-999-singlesensor_无增益-watch-hr.txt"
+  - calculate_accuracy:
+      save_plot: true
+      error_threshold: 0.1
+      title_prefix: "heart_rate_direct"
+  - assert_accuracy: 0.8
+
+---
+name: 直接心率结果相关性 - 20261029-zl无增益
+steps:
+  - load_direct_hr_result:
+      file_path: "E:/work/bcg_hr_rr/datas/BCG_ECG_14bit_64hz/2026-10-29-2-zl-1-999-singlesensor_无增益-result.txt"
+  - get_ref_data_for_heart:
+      file_path: "E:\\work\\数据_测试集\\BCG睡眠采集数据\\解析数据\\2026-10-29-2-zl-1-999-singlesensor_无增益-watch-hr.txt"
+  - calculate_correlation:
+      save_plot: false
+      title_prefix: "heart_rate_direct"
+  - assert_correlation: 0.5

@@ -1,0 +1,139 @@
+# -*- coding: utf-8 -*-
+# BCG呼吸状态业务测试用例（与 test_bcg_status.yaml 同一批采集数据）
+# 呼吸状态枚举：0-未知(数据不足), 1-呼吸, 2-呼吸暂停
+# 断言：状态序列在有效范围[0,2]内；呼吸状态时序图挂入Allure，暂停时段由人工看图判断
+
+---
+name: BCG呼吸状态测试 - 2026-10-15 16-02-07-在离位
+steps:
+  - get_bcg_resp_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 16-02-07-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-15 16-17-30-在离位
+steps:
+  - get_bcg_resp_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 16-17-30-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-15 16-33-33-在离位
+steps:
+  - get_bcg_resp_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 16-33-33-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-15 17-03-22-在离位
+steps:
+  - get_bcg_resp_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 17-03-22-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-15 17-14-37-在离位
+steps:
+  - get_bcg_resp_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 17-14-37-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-15 17-33-08-在离位
+steps:
+  - get_bcg_resp_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 17-33-08-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-15 17-38-32-在离位
+steps:
+  - get_bcg_resp_status:
+      file_path: "E:\\work\\bcg_hr_rr\\datas\\switch\\2026-10-15 17-38-32-张三-在离位.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-20-zl
+steps:
+  - get_bcg_resp_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-20-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-16-zl
+steps:
+  - get_bcg_resp_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-16-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-15-zl
+steps:
+  - get_bcg_resp_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-15-2-zl-1-999-singlesensor_zengyi.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-06-30-zl
+steps:
+  - get_bcg_resp_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-06-30-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-06-26-zl
+steps:
+  - get_bcg_resp_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-06-26-2-zl-1-999-singlesensor_zengyi-set.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-27-zl
+steps:
+  - get_bcg_resp_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-27-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-28-zl
+steps:
+  - get_bcg_resp_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-28-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"
+
+---
+name: BCG呼吸状态测试 - 2026-10-29-zl
+steps:
+  - get_bcg_resp_status:
+      file_path: "datas/BCG_ECG_14bit_64hz/2026-10-29-2-zl-1-999-singlesensor_无增益.txt"
+      device_type: 1
+  - assert_bcg_status_result:
+      status_type: "resp"

@@ -1,0 +1,46 @@
+# https://devops.aliyun.com/testhub/case/RFQE-512# 《按移动速度过滤》
+
+name: mm
+mark:
+    - to_debug
+    - parametrize: 
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+    - parametrize: 
+        - i, speed, has_err
+        - [
+            [i-1,   -1,   True],
+
+            [i0000, 0,    False], # × 合法取值范围
+            [i0001, 1,    False],
+            [i0100, 100,  False],
+            [i0101, 101,  False],
+            [i1000, 1000, False],
+            [i1001, 1001, False],
+
+            [i1.1,  1.1,  False],
+            [ia,    a,    True],
+          ]
+steps:
+    - common::ssh: # set
+        step: location_engine.src.ini::set
+        section: POST
+        key: BEACON_SPEED
+        value: ${speed}
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart
+
+    - common::ssh: # filter_u
+        step: location_engine.src.log::log.filter_u
+    - data::type_to:
+        type: has_err
+        expected:
+            operator: eq
+            value: ${has_err}
+
+    - http::gets_pre: # beacon是否被过滤掉
+        url: ${url_beacon1()}
+        interval: 5
+        timeout: 60

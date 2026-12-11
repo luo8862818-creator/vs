@@ -1,0 +1,12 @@
+# 含单步调试工具
+
+name: any2
+mark:
+    - parametrize: 
+        - push, pull
+        - [[{'run': 0}, {'run': 1, 'debug': 0}]]
+        - True
+steps:
+    - common::ssh: # start
+        step: proc::run
+        name: svr_restart

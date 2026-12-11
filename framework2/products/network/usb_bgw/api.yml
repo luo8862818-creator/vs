@@ -1,0 +1,22 @@
+升级:
+    - VS/DOWNLINK/GE/OTA/MAC(⼤写)
+    - VS/UPLINK/GE/OTA/RSP/MAC(⼤写)
+
+配置:
+    - VS/DOWNLINK/GE/CONFIG/MAC(大写)
+    - VS/UPLINK/GE/CONFIG/RSP/MAC(大写)
+
+功能:
+    - 透传:
+        - 广播数据:
+            - VS/UPLINK/GE/BROADCAST/#
+            - VS/UPLINK/GE/BROADCAST/${USB}
+        - 原始数据: 
+            # https://devops.aliyun.com/projex/Req/d04e4d6123c92dffbfdc94bc49# 《2.03 支持透传智能床垫、智能服装标签原始数据》
+            - VS/DOWNLINK/GE/CONNECT/${USB}
+            - VS/UPLINK/GE/CONNECT/RSP/${USB}
+            - VS/UPLINK/GE/CONNECT/DATA/${USB}
+        - 睡眠数据:
+            - VS/UPLINK/GE/SYNC/DATA/${USB}
+    - 环境:
+        - VS/UPLINK/GE/ENVIRONMENT/DATA/${USB}

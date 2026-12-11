@@ -1,0 +1,63 @@
+# BCG 真实数据独有的基础通路验证（仅保留 MSTM 覆盖不到的用例）
+# 数据：datas/20260921 付高宇-仰卧-床垫-ecg.txt + CMS50E vitals.txt（conftest 内置默认路径）
+# 步骤词汇表见根目录 conftest.py 顶部文档。
+#
+# 本文件仅放 MSTM 系列没覆盖的独特场景：
+#   ① 三条数据加载器单测（无服务依赖，fast）
+#   ② AnalyzeSegment 整段离线通路（通路 1，MSTM 全走 PushRawData hex 通路）
+#   ③ PushWave 裸波形实时通路（通路 2，MSTM 没人测 PushWave）
+#   ④ PushRawData 的 assert_monotonic（通路 3，MSTM 各条推一次，无法断言单调）
+#
+# MSTM-22/23/25 已全覆盖 PushRawData 通路的"至少出值"语义；
+# MSTM-24 已全覆盖 HR vs CMS50E 交叉验证；
+# 这两类已从本文件删除，避免重复。
+
+# ==================== 数据加载（无服务依赖） ====================
+
+- name: y-load-ecg文件解析
+  steps:
+    - load_ecg: {default: true}
+    - assert_ecg_hexes: {min_total: 100, has_hr: true, has_algo: true}
+
+- name: y-load-vitals参考真值解析
+  steps:
+    - load_vitals: {default: true}
+    - assert_vitals: {min_n: 100, hr_min: 30, hr_max: 180, mean_hr_min: 50, mean_hr_max: 120}
+
+- name: y-load-心率波形抽取形状
+  steps:
+    - load_ecg: {default: true}
+    - extract_hr_wave: {}
+    - assert_wave: {min_points: 1000, min_seconds: 20}
+
+# ==================== 通路 1：AnalyzeSegment（整段离线，唯一覆盖） ====================
+
+- name: y-real-整段离线分析真实波形
+  steps:
+    - load_ecg: {default: true}
+    - extract_hr_wave: {}
+    - run_segment: {}
+    - assert_ok: true
+    - assert_field: {field: n_beats, op: ge, value: 30}
+    - assert_range: {field: hr_bpm, min: 40, max: 180}
+
+# ==================== 通路 2：SetFs + PushWave（裸波形实时，唯一覆盖） ====================
+
+- name: y-real-裸波形通路实时累积
+  steps:
+    - load_ecg: {default: true}
+    - extract_hr_wave: {}
+    - run_push_wave: {user_id: y-real-wave, chunk_s: 2.0}
+    - assert_updates: {min: 1}
+    - assert_field: {field: t_end, op: gt, value: 0}
+    - assert_field: {field: n_beats, op: ge, value: 10}
+    - assert_range: {field: hr_eff, min: 40, max: 180}
+
+# ==================== 通路 3：PushRawData 的 assert_monotonic（MSTM 每条推一次，无法断言） ====================
+
+- name: y-real-原始报文通路t_end单调
+  steps:
+    - load_ecg: {default: true}
+    - run_push_raw_data: {user_id: y-real-monotonic}
+    - assert_updates: {min: 2}
+    - assert_monotonic: true

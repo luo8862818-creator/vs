@@ -1,0 +1,140 @@
+"222":
+  id: 93
+  sn: "222"
+  name: "张三"
+  startTime: "1743609600000"
+  stopTime: "1747584000000"
+  state: 1
+  createTime: 1745286024308
+  roomId: "444"
+  bedCount: 2
+  bed: null
+  temp: 36.140915
+  sweat: 12
+  status: "WORK"
+  updateTime: 1747988055838
+  hr: 77
+  action: "安静"
+  actionCode: 2
+  actionImg: null
+  resp: null
+  emotion: "激动"
+  emotionCode: 2
+  mentalStress: 79
+  steps: 27
+  dressState: "unknown"
+  serverNo: "4"
+  loc: [3.65, 3.8, 1.5]
+  mapId: "map1"
+  wsUrl: "http://192.168.3.80:18181/ws-voltage"
+  warnReason: null
+  leaveBed: null
+  leaveBedTime: 0
+  recordTime: null
+  alertInfo:
+    alert_type: ["EMOTION_BAD"]
+    hr: -1
+    resp: -1
+    body_temp: -1
+    pressure: -1
+    sleep_score: -1
+    status: -1
+    emotion: -1
+  bp: [73, 113]
+  lienTime: "50天16小时"
+  level: 2
+  dataList: []
+
+"333":
+  id: 94
+  sn: "333"
+  name: "李四"
+  startTime: "1743609600000"
+  stopTime: "1747584000000"
+  state: 1
+  createTime: 1745286024310
+  roomId: "445"
+  bedCount: 1
+  bed: null
+  temp: 36.5
+  sweat: 10
+  status: "WORK"
+  updateTime: 1747988055840
+  hr: 80
+  action: "走动"
+  actionCode: 3
+  actionImg: null
+  resp: null
+  emotion: "平静"
+  emotionCode: 1
+  mentalStress: 60
+  steps: 50
+  dressState: "dressed"
+  serverNo: "4"
+  loc: [4.0, 3.5, 1.2]
+  mapId: "map1"
+  wsUrl: "http://192.168.3.80:18181/ws-voltage"
+  warnReason: null
+  leaveBed: null
+  leaveBedTime: 0
+  recordTime: null
+  alertInfo:
+    alert_type: ["NONE"]
+    hr: -1
+    resp: -1
+    body_temp: -1
+    pressure: -1
+    sleep_score: -1
+    status: -1
+    emotion: -1
+  bp: [75, 115]
+  lienTime: "30天10小时"
+  level: 1
+  dataList: []
+
+"444":
+  id: 95
+  sn: "444"
+  name: "王五"
+  startTime: "1743609600000"
+  stopTime: "1747584000000"
+  state: 1
+  createTime: 1745286024312
+  roomId: "446"
+  bedCount: 3
+  bed: null
+  temp: 36.8
+  sweat: 8
+  status: "WORK"
+  updateTime: 1747988055842
+  hr: 75
+  action: "坐着"
+  actionCode: 1
+  actionImg: null
+  resp: null
+  emotion: "紧张"
+  emotionCode: 3
+  mentalStress: 85
+  steps: 10
+  dressState: "unknown"
+  serverNo: "4"
+  loc: [3.2, 4.1, 1.0]
+  mapId: "map1"
+  wsUrl: "http://192.168.3.80:18181/ws-voltage"
+  warnReason: null
+  leaveBed: null
+  leaveBedTime: 0
+  recordTime: null
+  alertInfo:
+    alert_type: ["EMOTION_BAD"]
+    hr: -1
+    resp: -1
+    body_temp: -1
+    pressure: -1
+    sleep_score: -1
+    status: -1
+    emotion: -1
+  bp: [70, 110]
+  lienTime: "40天12小时"
+  level: 2
+  dataList: []

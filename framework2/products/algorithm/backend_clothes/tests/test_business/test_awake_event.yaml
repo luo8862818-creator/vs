@@ -1,0 +1,594 @@
+# -*- coding: utf-8 -*-
+# 睡醒事件业务测试用例
+name: 获取睡醒事件 - lie_duration_1800000_walk_duration_60000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_60000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_60000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_1800000_walk_duration_180000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_180000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_180000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_1800000_walk_duration_300000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_300000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_300000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_1800000_walk_duration_420000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_420000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_420000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_1800000_walk_duration_540000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_540000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_1800000_walk_duration_540000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2100000_walk_duration_60000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_60000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_60000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2100000_walk_duration_180000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_180000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_180000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2100000_walk_duration_300000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_300000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_300000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2100000_walk_duration_420000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_420000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_420000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2100000_walk_duration_540000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_540000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2100000_walk_duration_540000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2400000_walk_duration_60000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_60000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_60000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2400000_walk_duration_180000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_180000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_180000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2400000_walk_duration_300000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_300000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_300000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2400000_walk_duration_420000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_420000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_420000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2400000_walk_duration_540000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_540000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2400000_walk_duration_540000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2700000_walk_duration_60000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_60000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_60000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2700000_walk_duration_180000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_180000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_180000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2700000_walk_duration_300000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_300000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_300000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2700000_walk_duration_420000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_420000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_420000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_2700000_walk_duration_540000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_540000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_2700000_walk_duration_540000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3000000_walk_duration_60000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_60000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_60000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3000000_walk_duration_180000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_180000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_180000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3000000_walk_duration_300000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_300000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_300000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3000000_walk_duration_420000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_420000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_420000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3000000_walk_duration_540000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_540000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3000000_walk_duration_540000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3300000_walk_duration_60000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_60000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_60000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3300000_walk_duration_180000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_180000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_180000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3300000_walk_duration_300000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_300000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_300000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3300000_walk_duration_420000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_420000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_420000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3300000_walk_duration_540000_step_max_num_None_0
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_540000_step_max_num_None_0.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3300000_walk_duration_540000_step_max_num_None_0.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3600000_walk_duration_180000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3600000_walk_duration_180000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3600000_walk_duration_180000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3600000_walk_duration_300000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3600000_walk_duration_300000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3600000_walk_duration_300000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3600000_walk_duration_420000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3600000_walk_duration_420000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3600000_walk_duration_420000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3600000_walk_duration_540000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3600000_walk_duration_540000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3600000_walk_duration_540000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3900000_walk_duration_180000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3900000_walk_duration_180000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3900000_walk_duration_180000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3900000_walk_duration_300000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3900000_walk_duration_300000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3900000_walk_duration_300000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3900000_walk_duration_420000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3900000_walk_duration_420000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3900000_walk_duration_420000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_3900000_walk_duration_540000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_3900000_walk_duration_540000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_3900000_walk_duration_540000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4200000_walk_duration_180000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4200000_walk_duration_180000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4200000_walk_duration_180000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4200000_walk_duration_300000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4200000_walk_duration_300000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4200000_walk_duration_300000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4200000_walk_duration_420000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4200000_walk_duration_420000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4200000_walk_duration_420000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4200000_walk_duration_540000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4200000_walk_duration_540000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4200000_walk_duration_540000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4500000_walk_duration_180000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4500000_walk_duration_180000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4500000_walk_duration_180000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4500000_walk_duration_300000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4500000_walk_duration_300000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4500000_walk_duration_300000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4500000_walk_duration_420000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4500000_walk_duration_420000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4500000_walk_duration_420000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4500000_walk_duration_540000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4500000_walk_duration_540000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4500000_walk_duration_540000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4800000_walk_duration_180000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4800000_walk_duration_180000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4800000_walk_duration_180000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4800000_walk_duration_300000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4800000_walk_duration_300000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4800000_walk_duration_300000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4800000_walk_duration_420000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4800000_walk_duration_420000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4800000_walk_duration_420000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_4800000_walk_duration_540000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_4800000_walk_duration_540000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_4800000_walk_duration_540000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_5100000_walk_duration_180000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_5100000_walk_duration_180000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_5100000_walk_duration_180000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_5100000_walk_duration_300000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_5100000_walk_duration_300000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_5100000_walk_duration_300000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_5100000_walk_duration_420000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_5100000_walk_duration_420000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_5100000_walk_duration_420000_step_max_num_None_1.txt
+- assert_awake_event: {}
+
+---
+
+name: 获取睡醒事件 - lie_duration_5100000_walk_duration_540000_step_max_num_None_1
+steps:
+- get_awake_event_label:
+    filename: ./datas/sleep/construct_awake/awake_event_lie_duration_5100000_walk_duration_540000_step_max_num_None_1.txt
+- get_awake_event:
+    username: test_user
+    file_path: ./datas/sleep/construct_awake/awake_event_lie_duration_5100000_walk_duration_540000_step_max_num_None_1.txt
+- assert_awake_event: {}
+

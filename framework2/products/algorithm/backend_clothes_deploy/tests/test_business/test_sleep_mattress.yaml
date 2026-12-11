@@ -1,0 +1,325 @@
+# AGLW-4 床垫睡眠（每文件一条 yaml，云效导入时合并）
+- name: "AGLW-4-1001 床垫[1/63] zl_20260512_c4d10400000d_start_ts=1778520360-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m000", file_path: "datas/sleep_band/zl_20260512_c4d10400000d_start_ts=1778520360-end_ts=1778547720.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1002 床垫[2/63] zl_20260513_c4d10400000d_start_ts=1778613960-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m001", file_path: "datas/sleep_band/zl_20260513_c4d10400000d_start_ts=1778613960-end_ts=1778634540.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1003 床垫[3/63] zl_20260625_c4d10400000d_start_ts=1782326220-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m002", file_path: "datas/sleep_band/zl_20260625_c4d10400000d_start_ts=1782326220-end_ts=1782349560.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1004 床垫[4/63] zl_20260626_c4d10400000d_start_ts=1782409517-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m003", file_path: "datas/sleep_band/zl_20260626_c4d10400000d_start_ts=1782409517-end_ts=1782435527.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1005 床垫[5/63] zl_20260715_c4d10400000d_start_ts=1784050860-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m004", file_path: "datas/sleep_band/zl_20260715_c4d10400000d_start_ts=1784050860-end_ts=1784077200.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1006 床垫[6/63] zl_20260715_c4d10400000d_start_ts=1784090460-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m005", file_path: "datas/sleep_band/zl_20260715_c4d10400000d_start_ts=1784090460-end_ts=1784092860.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1007 床垫[7/63] zl_20260717_c4d10400000d_start_ts=1784229360-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m006", file_path: "datas/sleep_band/zl_20260717_c4d10400000d_start_ts=1784229360-end_ts=1784250720.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1008 床垫[8/63] zl_20260804_c4d10400000d_start_ts=1785777420-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m007", file_path: "datas/sleep_band/zl_20260804_c4d10400000d_start_ts=1785777420-end_ts=1785805980.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1009 床垫[9/63] zl_20260805_c4d10400000d_start_ts=1785866400-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m008", file_path: "datas/sleep_band/zl_20260805_c4d10400000d_start_ts=1785866400-end_ts=1785890520.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1010 床垫[10/63] zl_20260806_c4d10400000d_start_ts=1785991740-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m009", file_path: "datas/sleep_band/zl_20260806_c4d10400000d_start_ts=1785991740-end_ts=1785994200.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1011 床垫[11/63] zl_20260807_c4d10400000d_start_ts=1786040040-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m010", file_path: "datas/sleep_band/zl_20260807_c4d10400000d_start_ts=1786040040-end_ts=1786065120.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1012 床垫[12/63] zl_20260811_c4d10400000d_start_ts=1786385127-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m011", file_path: "datas/sleep_band/zl_20260811_c4d10400000d_start_ts=1786385127-end_ts=1786410000.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1013 床垫[13/63] zl_20260811_c4d10400000d_start_ts=1786385100-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m012", file_path: "datas/sleep_band/zl_20260811_c4d10400000d_start_ts=1786385100-end_ts=1786410000.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1014 床垫[14/63] zl_20260812_c4d10400000d_start_ts=1786473660-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m013", file_path: "datas/sleep_band/zl_20260812_c4d10400000d_start_ts=1786473660-end_ts=1786495800.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1015 床垫[15/63] zl_20260813_c4d10400000d_start_ts=1786557000-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m014", file_path: "datas/sleep_band/zl_20260813_c4d10400000d_start_ts=1786557000-end_ts=1786583220.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1016 床垫[16/63] zl_20260814_c4d10400000d_start_ts=1786641960-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m015", file_path: "datas/sleep_band/zl_20260814_c4d10400000d_start_ts=1786641960-end_ts=1786668720.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1017 床垫[17/63] zl_20260817_c4d10400000d_start_ts=1786902120-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m016", file_path: "datas/sleep_band/zl_20260817_c4d10400000d_start_ts=1786902120-end_ts=1786928460.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1018 床垫[18/63] zl_20260818_c4d10400000d_start_ts=1786991220-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m017", file_path: "datas/sleep_band/zl_20260818_c4d10400000d_start_ts=1786991220-end_ts=1787014800.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1019 床垫[19/63] zl_20260820_c4d10400000d_start_ts=1787155380-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m018", file_path: "datas/sleep_band/zl_20260820_c4d10400000d_start_ts=1787155380-end_ts=1787186820.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1020 床垫[20/63] zl_20260821_c4d10400000d_start_ts=1787247120-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m019", file_path: "datas/sleep_band/zl_20260821_c4d10400000d_start_ts=1787247120-end_ts=1787274060_2.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1021 床垫[21/63] zl_20260821_c4d10400000d_start_ts=1787247120-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m020", file_path: "datas/sleep_band/zl_20260821_c4d10400000d_start_ts=1787247120-end_ts=1787274060.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1022 床垫[22/63] zl_20260825_c4d10400000d_start_ts=1787589240-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m021", file_path: "datas/sleep_band/zl_20260825_c4d10400000d_start_ts=1787589240-end_ts=1787619600.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1023 床垫[23/63] zl_20260901_c4d10400000d_start_ts=1788199920-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m022", file_path: "datas/sleep_band/zl_20260901_c4d10400000d_start_ts=1788199920-end_ts=1788222720.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1024 床垫[24/63] zl_20260903_c4d10400000d_start_ts=1788370500-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m023", file_path: "datas/sleep_band/zl_20260903_c4d10400000d_start_ts=1788370500-end_ts=1788396360.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1025 床垫[25/63] zl_20260904_c4d10400000d_start_ts=1788455640-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m024", file_path: "datas/sleep_band/zl_20260904_c4d10400000d_start_ts=1788455640-end_ts=1788483600.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1026 床垫[26/63] zl_20260907_c4d10400000d_start_ts=1788715560-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m025", file_path: "datas/sleep_band/zl_20260907_c4d10400000d_start_ts=1788715560-end_ts=1788741120.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1027 床垫[27/63] zl_20260908_c4d10400000d_start_ts=1788800040-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m026", file_path: "datas/sleep_band/zl_20260908_c4d10400000d_start_ts=1788800040-end_ts=1788827220.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1028 床垫[28/63] zl_20260909_c4d10400000d_start_ts=1788890700-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m027", file_path: "datas/sleep_band/zl_20260909_c4d10400000d_start_ts=1788890700-end_ts=1788915600.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1029 床垫[29/63] zl_20260910_c4d10400000d_start_ts=1788974280-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m028", file_path: "datas/sleep_band/zl_20260910_c4d10400000d_start_ts=1788974280-end_ts=1789002000.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1030 床垫[30/63] zl_20260911_c4d10400000d_start_ts=1789060920-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m029", file_path: "datas/sleep_band/zl_20260911_c4d10400000d_start_ts=1789060920-end_ts=1789087560.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1031 床垫[31/63] zl_20260912_c4d10400000d_start_ts=1789152120-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m030", file_path: "datas/sleep_band/zl_20260912_c4d10400000d_start_ts=1789152120-end_ts=1789181160.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1032 床垫[32/63] zl_20260913_c4d10400000d_start_ts=1789238880-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m031", file_path: "datas/sleep_band/zl_20260913_c4d10400000d_start_ts=1789238880-end_ts=1789261380.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1033 床垫[33/63] zl_20260914_c4d10400000d_start_ts=1789320420-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m032", file_path: "datas/sleep_band/zl_20260914_c4d10400000d_start_ts=1789320420-end_ts=1789346700.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1034 床垫[34/63] zl_20260915_c4d10400000d_start_ts=1789405980-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m033", file_path: "datas/sleep_band/zl_20260915_c4d10400000d_start_ts=1789405980-end_ts=1789434660.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1035 床垫[35/63] zl_20260916_c4d10400000d_start_ts=1789494360-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m034", file_path: "datas/sleep_band/zl_20260916_c4d10400000d_start_ts=1789494360-end_ts=1789518720.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1036 床垫[36/63] zl_20260917_c4d10400000d_start_ts=1789583520-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m035", file_path: "datas/sleep_band/zl_20260917_c4d10400000d_start_ts=1789583520-end_ts=1789607100.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1037 床垫[37/63] zl_20260918_c4d10400000d_start_ts=1789665000-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m036", file_path: "datas/sleep_band/zl_20260918_c4d10400000d_start_ts=1789665000-end_ts=1789693200.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1038 床垫[38/63] zl_20260919_c4d10400000d_start_ts=1789763880-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m037", file_path: "datas/sleep_band/zl_20260919_c4d10400000d_start_ts=1789763880-end_ts=1789785720.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1039 床垫[39/63] zl_20260920_c4d10400000d_start_ts=1789838880-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m038", file_path: "datas/sleep_band/zl_20260920_c4d10400000d_start_ts=1789838880-end_ts=1789864620.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1040 床垫[40/63] zl_20260921_c4d10400000d_start_ts=1789928160-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m039", file_path: "datas/sleep_band/zl_20260921_c4d10400000d_start_ts=1789928160-end_ts=1789953000.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1041 床垫[41/63] zl_20260922_c4d10400000d_start_ts=1790016480-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m040", file_path: "datas/sleep_band/zl_20260922_c4d10400000d_start_ts=1790016480-end_ts=1790037120.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1042 床垫[42/63] zl_20260923_c4d10400000d_start_ts=1790104500-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m041", file_path: "datas/sleep_band/zl_20260923_c4d10400000d_start_ts=1790104500-end_ts=1790124360.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1043 床垫[43/63] zl_20260929_c4d10400000d_start_ts=1790620200-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m042", file_path: "datas/sleep_band/zl_20260929_c4d10400000d_start_ts=1790620200-end_ts=1790643780.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1044 床垫[44/63] zl_20261008_c4d10400000d_start_ts=1791396780-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m043", file_path: "datas/sleep_band/zl_20261008_c4d10400000d_start_ts=1791396780-end_ts=1791421200.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1045 床垫[45/63] zl_20261009_c4d10400000d_start_ts=1791481980-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m044", file_path: "datas/sleep_band/zl_20261009_c4d10400000d_start_ts=1791481980-end_ts=1791507600.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1046 床垫[46/63] zl_20261010_c4d10400000d_start_ts=1791570120-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m045", file_path: "datas/sleep_band/zl_20261010_c4d10400000d_start_ts=1791570120-end_ts=1791594240.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1047 床垫[47/63] zl_20261011_c4d10400000d_start_ts=1791653220-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m046", file_path: "datas/sleep_band/zl_20261011_c4d10400000d_start_ts=1791653220-end_ts=1791683820.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1048 床垫[48/63] zl_20261012_c4d10400000d_start_ts=1791739560-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m047", file_path: "datas/sleep_band/zl_20261012_c4d10400000d_start_ts=1791739560-end_ts=1791766200.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1049 床垫[49/63] zl_20261013_c4d10400000d_start_ts=1791830700-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m048", file_path: "datas/sleep_band/zl_20261013_c4d10400000d_start_ts=1791830700-end_ts=1791853440.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1050 床垫[50/63] zl_20261015_c4d10400000d_start_ts=1791995940-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m049", file_path: "datas/sleep_band/zl_20261015_c4d10400000d_start_ts=1791995940-end_ts=1792026000.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1051 床垫[51/63] zl_20261018_c4d10400000d_start_ts=1792270380-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m050", file_path: "datas/sleep_band/zl_20261018_c4d10400000d_start_ts=1792270380-end_ts=1792296480.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1052 床垫[52/63] zl_20261019_c4d10400000d_start_ts=1792348260-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m051", file_path: "datas/sleep_band/zl_20261019_c4d10400000d_start_ts=1792348260-end_ts=1792369860.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1053 床垫[53/63] zl_20261020_c4d10400000d_start_ts=1792435860-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m052", file_path: "datas/sleep_band/zl_20261020_c4d10400000d_start_ts=1792435860-end_ts=1792458480.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1054 床垫[54/63] zl_20261021_c4d10400000d_start_ts=1792523280-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m053", file_path: "datas/sleep_band/zl_20261021_c4d10400000d_start_ts=1792523280-end_ts=1792544700.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1055 床垫[55/63] zl_20261022_c4d10400000d_start_ts=1792603920-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m054", file_path: "datas/sleep_band/zl_20261022_c4d10400000d_start_ts=1792603920-end_ts=1792630620.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1056 床垫[56/63] zl_20261023_c4d10400000d_start_ts=1792686420-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m055", file_path: "datas/sleep_band/zl_20261023_c4d10400000d_start_ts=1792686420-end_ts=1792717320.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1057 床垫[57/63] zl_20261026_c4d10400000d_start_ts=1792950660-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m056", file_path: "datas/sleep_band/zl_20261026_c4d10400000d_start_ts=1792950660-end_ts=1792976400.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1058 床垫[58/63] zl_20261027_c4d10400000d_start_ts=1793036400-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m057", file_path: "datas/sleep_band/zl_20261027_c4d10400000d_start_ts=1793036400-end_ts=1793062860.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1059 床垫[59/63] zl_20261028_c4d10400000d_start_ts=1793120220-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m058", file_path: "datas/sleep_band/zl_20261028_c4d10400000d_start_ts=1793120220-end_ts=1793149260.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1060 床垫[60/63] zl_20261029_c4d10400000d_start_ts=1793213040-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m059", file_path: "datas/sleep_band/zl_20261029_c4d10400000d_start_ts=1793213040-end_ts=1793235240.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1061 床垫[61/63] zl_20261103_c4d10400000d_start_ts=1793634240-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m060", file_path: "datas/sleep_band/zl_20261103_c4d10400000d_start_ts=1793634240-end_ts=1793666640.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1062 床垫[62/63] zl_20261104_c4d10400000d_start_ts=1793727900-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m061", file_path: "datas/sleep_band/zl_20261104_c4d10400000d_start_ts=1793727900-end_ts=1793750640.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-1063 床垫[63/63] zl_20261105_c4d10400000d_start_ts=1793814840-end_t..."
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_m062", file_path: "datas/sleep_band/zl_20261105_c4d10400000d_start_ts=1793814840-end_ts=1793840580.csv"}
+    - assert_field: {field: "ret", op: "le", value: 0}
+
+- name: "AGLW-4-01 床垫睡眠接口可调"
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_base", file_path: "datas/sleep_band/zl_20260512_c4d10400000d_start_ts=1778520360-end_ts=1778547720.csv"}
+    - assert_field: {field: "ret", op: "eq", value: 0}
+
+- name: "AGLW-4-02 床垫正常夜晚分布合理性"
+  steps:
+    - get_sleep_for_mattress: {username: "yw4_dist", file_path: "datas/sleep_band/zl_20260512_c4d10400000d_start_ts=1778520360-end_ts=1778547720.csv"}
+    - assert_sleep_ok: {min_stages: 1}

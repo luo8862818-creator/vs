@@ -1,0 +1,68 @@
+# -*- coding: utf-8 -*-
+# 设备类型 set/get 往返契约（1.1.6 setBcgAlgDeviceTypeAPI / 1.1.15 getBcgAlgDeviceTypeAPI）
+# 对应旧版 test_device_type.py
+# 设备类型枚举：0-圆凳 1-椅子 2-床垫 3-方凳 4-未知
+
+---
+name: 默认设备类型为圆凳(0)
+steps:
+  - get_default_device_type:
+  - assert_eq: 0
+
+---
+name: 设置合法设备类型0-圆凳，读回一致
+steps:
+  - set_and_get_device_type:
+      value: 0
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 0}
+
+---
+name: 设置合法设备类型1-椅子，读回一致
+steps:
+  - set_and_get_device_type:
+      value: 1
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 1}
+
+---
+name: 设置合法设备类型2-床垫，读回一致
+steps:
+  - set_and_get_device_type:
+      value: 2
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 2}
+
+---
+name: 设置合法设备类型3-方凳，读回一致
+steps:
+  - set_and_get_device_type:
+      value: 3
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 3}
+
+---
+name: 设置合法设备类型4-未知，读回一致
+steps:
+  - set_and_get_device_type:
+      value: 4
+  - assert_result_field: {field: set_ret, expected: 0}
+  - assert_result_field: {field: get_val, expected: 4}
+
+---
+name: 设置非法设备类型5被拒绝，读回保持基线2
+steps:
+  - set_and_get_device_type:
+      value: 5
+      baseline: 2
+  - assert_result_field: {field: set_ret, expected: -1}
+  - assert_result_field: {field: get_val, expected: 2}
+
+---
+name: 设置非法设备类型-1被拒绝，读回保持基线3
+steps:
+  - set_and_get_device_type:
+      value: -1
+      baseline: 3
+  - assert_result_field: {field: set_ret, expected: -1}
+  - assert_result_field: {field: get_val, expected: 3}

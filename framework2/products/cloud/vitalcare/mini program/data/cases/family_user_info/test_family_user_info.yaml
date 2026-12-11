@@ -1,0 +1,56 @@
+name: family_user_info_success
+mark:
+- live
+steps:
+- request:
+    api: family_user_info
+    auth: login
+    body:
+      id: '$friend_user_id'
+- response:
+    json:
+      success: true
+      code: 200
+- save_output: {}
+---
+name: family_user_info_empty_id
+mark:
+- live
+steps:
+- request:
+    api: family_user_info
+    auth: login
+    body:
+      id: ''
+- response:
+    json:
+      success: false
+      message: 查询失败
+- save_output: {}
+---
+name: family_user_info_no_token
+mark:
+- live
+steps:
+- request:
+    api: family_user_info
+    body:
+      id: '$friend_user_id'
+- response:
+    json:
+      success: false
+- save_output: {}
+---
+name: family_user_info_wrong_token
+mark:
+- live
+steps:
+- request:
+    api: family_user_info
+    body:
+      id: '$friend_user_id'
+    token: wrong-token
+- response:
+    json:
+      success: false
+- save_output: {}

@@ -1,0 +1,13 @@
+# func.get 的 module 配置
+    # 确保 key 唯一（避免出现不同目录下同名文件冲突问题）
+        # key, 即 "step前缀"
+
+        # common: products.product_type.product1.src
+        # src.common: products.product_type.product1
+
+        # 尽量短的key (平衡:方便使用/唯一前提)
+        # 默认 src.common
+
+        # 个人独立维护（工作解耦）
+
+product1.src.example: framework2.products.product_type # product1大概率是唯一的（实在不行再加上product_type）

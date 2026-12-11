@@ -1,0 +1,216 @@
+# -*- coding: utf-8 -*-
+# 运动状态业务测试用例
+
+---
+name: 获取运动姿态状态 - 安静 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/quiet/2025-10-22 15-51-08-test-4851000013AA-sr-5-step-0-kcal-0-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 获取运动姿态状态 - 安静 - 12.5hz采样率
+steps:
+  - get_status:
+      sr: 12.5
+      path: "./datas/quiet/2025-10-22 15-51-08-test-4851000013AA-sr-10-step-0-kcal-0-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "安静"
+
+---
+name: 获取运动姿态状态 - 走路 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/walk/2025-08-04 21-37-41-nqc-step-494-kcal-24-4851000013AA-sr-5-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 获取运动姿态状态 - 走路 - 12.5hz采样率
+steps:
+  - get_status:
+      sr: 12.5
+      path: "./datas/walk/2025-08-06 09-48-31-chb-4851000013AA-sr-10-step-556-kcal-23-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "走路"
+
+---
+name: 获取运动姿态状态 - 跑步 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/run/2025-08-07 10-51-23-mrh-4851000013AA-sr-5-step-481-kcal-21-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "跑步"
+
+---
+name: 获取运动姿态状态 - 跑步 - 12.5hz采样率
+steps:
+  - get_status:
+      sr: 12.5
+      path: "./datas/run/2025-08-07 10-56-51-dj-4851000013AA-sr-10-step-477-kcal-26-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "跑步"
+
+---
+name: 获取运动姿态状态 - 倒立 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/handstand/2025-10-22 15-54-05-test-4851000013AA-sr-5-step-0-kcal-0-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "倒立"
+
+---
+name: 获取运动姿态状态 - 倒立 - 12.5hz采样率
+steps:
+  - get_status:
+      sr: 12.5
+      path: "./datas/handstand/2025-10-22 15-54-05-test-4851000013AA-sr-10-step-0-kcal-0-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "倒立"
+
+---
+name: 获取运动姿态状态 - 侧向跌倒 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/fall/2025-12-04 16-30-11-dj-485200400000-侧向跌倒+起来-44-1.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "跌倒"
+
+---
+name: 获取运动姿态状态 - 仰倒 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/fall/sr-6-2026-03-18 14-55-23-lxm-yangdao-2-4852004A0600-仰倒-1.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "跌倒"
+
+---
+name: 获取运动姿态状态 - 正向跌倒 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/fall/sr-6-2026-03-18 15-08-04-dj-zhengxiangdiedao-3-4852004A0600-正向跌倒-1.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "跌倒"
+
+---
+name: 获取运动姿态状态 - 未知状态 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/unknown/invalid_acc_data.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "未知状态"
+
+---
+name: 获取运动姿态状态 - 未知状态 - 12.5hz采样率
+steps:
+  - get_status:
+      sr: 12.5
+      path: "./datas/unknown/invalid_acc_data_10.txt"
+      level: 5
+      is_fall: true
+  - assert_eq: "未知状态"
+
+---
+name: 获取运动姿态状态 - 躺下 - 6.25hz采样率
+steps:
+  - get_status:
+      sr: 6.25
+      path: "./datas/lie/sr-6-2026-06-11 17-25-54-test-485201000046.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "躺下"
+
+---
+name: 获取运动姿态状态 - 躺下 - 12.5hz采样率
+steps:
+  - get_status:
+      sr: 12.5
+      path: "./datas/rightside/2025-10-22 15-48-10-test-4851000013AA-sr-10-step-0-kcal-0-acc.txt"
+      level: 5
+      is_fall: false
+  - assert_eq: "躺下"
+
+---
+name: 获取躺姿状态 - 平躺 - 6.25hz采样率
+steps:
+  - get_lie_status:
+      sr: 6.25
+      path: "./datas/lie/sr-6-2026-06-11 17-25-54-test-485201000046.txt"
+  - assert_eq: "平躺"
+
+---
+name: 获取躺姿状态 - 平躺 - 12.5hz采样率
+steps:
+  - get_lie_status:
+      sr: 12.5
+      path: "./datas/lie/sr-13-2026-06-11 17-25-54-test-485201000046.txt"
+  - assert_eq: "平躺"
+
+---
+name: 获取躺姿状态 - 趴着 - 6.25hz采样率
+steps:
+  - get_lie_status:
+      sr: 6.25
+      path: "./datas/prone/2025-10-22 15-42-16-test-4851000013AA-sr-5-step-0-kcal-0-acc.txt"
+  - assert_eq: "趴着"
+
+---
+name: 获取躺姿状态 - 趴着 - 12.5hz采样率
+steps:
+  - get_lie_status:
+      sr: 12.5
+      path: "./datas/prone/2025-10-22 15-42-16-test-4851000013AA-sr-10-step-0-kcal-0-acc.txt"
+  - assert_eq: "趴着"
+
+---
+name: 获取躺姿状态 - 左侧身 - 6.25hz采样率
+steps:
+  - get_lie_status:
+      sr: 6.25
+      path: "./datas/leftside/2025-10-22 15-46-12-test-4851000013AA-sr-5-step-0-kcal-0-acc.txt"
+  - assert_eq: "左侧身"
+
+---
+name: 获取躺姿状态 - 左侧身 - 12.5hz采样率
+steps:
+  - get_lie_status:
+      sr: 12.5
+      path: "./datas/leftside/2025-10-22 15-46-12-test-4851000013AA-sr-10-step-0-kcal-0-acc.txt"
+  - assert_eq: "左侧身"
+
+---
+name: 获取躺姿状态 - 右侧身 - 6.25hz采样率
+steps:
+  - get_lie_status:
+      sr: 6.25
+      path: "./datas/rightside/2025-10-22 15-48-10-test-4851000013AA-sr-5-step-0-kcal-0-acc.txt"
+  - assert_eq: "右侧身"
+
+---
+name: 获取躺姿状态 - 右侧身 - 12.5hz采样率
+steps:
+  - get_lie_status:
+      sr: 12.5
+      path: "./datas/rightside/2025-10-22 15-48-10-test-4851000013AA-sr-10-step-0-kcal-0-acc.txt"
+  - assert_eq: "右侧身"
